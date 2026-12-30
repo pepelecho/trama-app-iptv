@@ -43,17 +43,41 @@ object SportsEventSorter {
         sportPriority = priorities
     }
 
+    /**
+     * Orden: deporte (el que elija el usuario), día y liga; dentro de la liga, prioridad del evento y
+     * hora. Cada liga va entera y ocupa el puesto de su evento de más prioridad (a igualdad, el
+     * que empiece antes).
+     */
     fun sortBySportPriority(
         events: List<SportsEventRecord>,
         priorities: Map<String, Int> = sportPriority
-    ): List<SportsEventRecord> =
-        events.sortedWith(
-            compareBy(
+    ): List<SportsEventRecord> {
+        val best = compareBy<SportsEventRecord>(
+            { eventPriority(it.fechaInicio) },
+            { parseDate(it.fechaInicio) }
+        )
+        val leagueLead = events.groupBy(::leagueKey).mapValues { (_, league) -> league.minWith(best) }
+        return events.sortedWith(
+            compareBy<SportsEventRecord>(
                 { priorities[it.deporte] ?: Int.MAX_VALUE },
                 { it.deporte },
-                { parseDate(it.fechaInicio) }
+                { it.fechaInicio.take(10) }
             )
+                .thenBy(best) { leagueLead.getValue(leagueKey(it)) }
+                .thenBy { it.liga }
+                .then(best)
         )
+    }
+
+    private fun leagueKey(event: SportsEventRecord) =
+        Triple(event.deporte, event.fechaInicio.take(10), event.liga)
+
+    /**
+     * Play Arena publica la prioridad del evento en los segundos de la hora de inicio (no se ven
+     * en pantalla): 0 primer nivel en televisión, 1 primer nivel, 2 en televisión, 3 el resto.
+     */
+    private fun eventPriority(dateString: String): Int =
+        dateString.substringBefore('.').substringAfterLast(':').toIntOrNull() ?: 0
 
     // SimpleDateFormat no es thread-safe: se cachea uno por hilo en vez de crear una
     // instancia nueva en cada comparación de orden (parseDate se llama en el comparador
