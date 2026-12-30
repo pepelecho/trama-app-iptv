@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Campo de texto TV: la fila recibe focus; OK abre teclado (lógica en código). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_tv_options_field"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical"
+    android:minHeight="72dp"
+    android:paddingHorizontal="20dp"
+    android:paddingVertical="14dp">
+
+    <TextView
+        android:id="@+id/tvOptionsFieldLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_medium"
+        android:textColor="@color/text_muted"
+        android:textSize="13sp"
+        tools:text="Nombre de prueba" />
+
+    <com.trama.trama.ui.androidtv.options.TvFieldEditText
+        android:id="@+id/etOptionsFieldValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@null"
+        android:cursorVisible="false"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:fontFamily="@font/fira_sans_regular"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:minHeight="40dp"
+        android:textColor="@color/text_light"
+        android:textColorHint="@color/text_muted"
+        android:textSize="17sp"
+        tools:ignore="LabelFor,TouchTargetSizeCheck"
+        tools:text="Valor de ejemplo" />
+</LinearLayout>

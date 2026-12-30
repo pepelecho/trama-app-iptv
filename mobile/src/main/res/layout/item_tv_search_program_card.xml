@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de programa EPG del buscador TV: misma información que la fila de móvil
+     (item de ProgramAdapter: fecha, título, hora · canal, logo) en formato tarjeta D-pad.
+     Foco = tinte oscuro + borde verde (bg_tv_options_field), igual que los campos de Opciones. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/tv_search_program_card_width"
+    android:layout_height="@dimen/tv_search_program_card_height"
+    android:layout_margin="6dp"
+    android:background="@drawable/bg_tv_options_field"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="14dp">
+
+    <ImageView
+        android:id="@+id/programChannelLogo"
+        android:layout_width="@dimen/tv_search_program_logo_size"
+        android:layout_height="@dimen/tv_search_program_logo_size"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/programDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_medium"
+            android:maxLines="1"
+            android:textColor="@color/clr_primary"
+            android:textSize="12sp"
+            tools:text="Hoy" />
+
+        <TextView
+            android:id="@+id/programTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/fira_sans_extrabold"
+            android:maxLines="2"
+            android:textColor="@color/text_light"
+            android:textSize="15sp"
+            tools:text="Avatar: el sentido del agua" />
+
+        <TextView
+            android:id="@+id/programTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/fira_sans_regular"
+            android:maxLines="1"
+            android:textColor="@color/text_muted"
+            android:textSize="12sp"
+            tools:text="22:00h - 00:45h · Movistar Estrenos" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila final "Programar grabación" del panel TV: verde de marca de normal (acción principal),
+     oscura con foco (el fondo de la fila pasa a claro; ver epg_schedule_row_background). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:color="@color/epg_schedule_row_label_focused_text" />
+    <item android:color="@color/clr_primary" />
+</selector>

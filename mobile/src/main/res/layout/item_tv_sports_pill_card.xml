@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_view"
+    android:layout_width="@dimen/tv_sports_pill_card_width"
+    android:layout_height="@dimen/tv_sports_pill_card_height"
+    android:layout_margin="@dimen/tv_sports_event_card_margin"
+    android:background="@drawable/gradient_green"
+    android:focusable="true"
+    android:foreground="@drawable/bg_tv_channel_card_focus_selector"
+    android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/card_icon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentEnd="true"
+            android:contentDescription="@string/trophy_or_sport"
+            android:scaleType="fitCenter"
+            android:src="@drawable/trophy"
+            app:tint="#fff" />
+
+        <TextView
+            android:id="@+id/card_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/card_icon"
+            android:layout_centerInParent="true"
+            android:layout_marginTop="18dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/fira_sans_extrabold"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textAllCaps="true"
+            android:textColor="@android:color/white"
+            android:textSize="22sp"
+            tools:text="Fútbol" />
+
+</RelativeLayout>

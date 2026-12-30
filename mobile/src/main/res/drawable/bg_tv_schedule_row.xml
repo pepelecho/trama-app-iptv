@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de fila TV (grabaciones / Mi lista): mismos tonos que las filas de Opciones TV
+     (bg_tv_options_row): tarjeta tv_options_card y, con foco, relleno oscuro tintado de verde con
+     anillo verde brillante de 3dp. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tv_options_focus_fill" />
+            <stroke android:width="3dp" android:color="@color/tv_options_focus" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tv_options_card" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+</selector>

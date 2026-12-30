@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="5dp"
+    android:background="@drawable/bg_rounded_4"
+    android:minHeight="@dimen/touch_target_min"
+    android:orientation="horizontal"
+    android:padding="@dimen/playlist_item_padding">
+
+    <ImageView
+        android:contentDescription="@string/reorganize"
+        android:id="@+id/ivDrag"
+        android:layout_width="@dimen/playlist_item_drag_icon_size"
+        android:layout_height="@dimen/playlist_item_drag_icon_size"
+        android:layout_gravity="center_vertical"
+        android:layout_margin="6dp"
+        android:src="@drawable/ic_drag" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_medium"
+            android:textColor="@color/text_light"
+            android:textSize="@dimen/playlist_item_title_text_size"
+            tools:text="Mi lista IPTV" />
+
+        <TextView
+            android:id="@+id/tvType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/playlist_item_subtitle_text_size"
+            tools:text="XTREAM" />
+
+    </LinearLayout>
+
+    <Switch
+        android:id="@+id/swEnabled"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:minWidth="@dimen/playlist_item_switch_min_width"
+        android:minHeight="@dimen/playlist_item_switch_min_height"
+        android:thumbTint="@color/switch_thumb_dark"
+        android:trackTint="@color/switch_thumb_dark"
+        tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+</LinearLayout>

@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ficha de detalle TV. Dos capas: el backdrop horizontal FIJO a pantalla completa (con sus
+     degradados y un velo que se oscurece al bajar) y, encima, el contenido que se desplaza.
+     Ningún bloque del contenido lleva fondo opaco: todo sube sobre la imagen fija. -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/detailsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <ImageView
+        android:id="@+id/detailsBackdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/movies_image"
+        android:scaleType="centerCrop" />
+
+    <!-- Solo cuando el fondo es la carátula vertical: fundido del ancho exacto de la carátula
+         (se fija por código), pegado a la derecha igual que ella. -->
+    <View
+        android:id="@+id/detailsPosterFade"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="@drawable/gradient_tv_details_poster_fade"
+        android:visibility="gone" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/gradient_tv_details_left" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/gradient_top" />
+
+    <!-- Velo: alpha 0 arriba; sube con el scroll para que las filas se lean sobre la imagen. -->
+    <View
+        android:id="@+id/detailsScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="@android:color/black" />
+
+    <com.trama.trama.ui.androidtv.catalog.TvDetailsScrollView
+        android:id="@+id/detailsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/detailsContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingBottom="40dp">
+
+            <!-- Primera pantalla: información. Su alto mínimo se fija por código a una fracción
+                 de la pantalla para que la siguiente sección asome por abajo. -->
+            <LinearLayout
+                android:id="@+id/detailsHero"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="bottom"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/tv_details_horizontal_padding"
+                android:paddingTop="40dp"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:id="@+id/detailsTitle"
+                    android:layout_width="@dimen/tv_details_info_width"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/fira_sans_extrabold"
+                    android:maxLines="2"
+                    android:shadowColor="#000"
+                    android:shadowDx="0"
+                    android:shadowDy="2"
+                    android:shadowRadius="6"
+                    android:textColor="@color/text_light"
+                    android:textSize="@dimen/tv_details_title_text_size"
+                    tools:text="Título de la película" />
+
+                <LinearLayout
+                    android:layout_width="@dimen/tv_details_info_width"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/detailsRating"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/rounded_green"
+                        android:fontFamily="@font/fira_sans_semibold"
+                        android:paddingHorizontal="7dp"
+                        android:paddingVertical="3dp"
+                        android:textColor="@color/text_light"
+                        android:textSize="13sp"
+                        tools:text="7.8" />
+
+                    <TextView
+                        android:id="@+id/detailsYear"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:textColor="@color/text_light"
+                        android:textSize="@dimen/tv_details_meta_text_size"
+                        tools:text="2024" />
+
+                    <TextView
+                        android:id="@+id/detailsMetadataSeparator"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="10dp"
+                        android:text="@string/metadata_separator"
+                        android:textColor="#99FFFFFF"
+                        android:textSize="@dimen/tv_details_meta_text_size"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/detailsMinutes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:textColor="@color/text_light"
+                        android:textSize="@dimen/tv_details_meta_text_size"
+                        android:visibility="gone"
+                        tools:text="120 min" />
+
+                    <TextView
+                        android:id="@+id/detailsSeasons"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:textColor="@color/text_light"
+                        android:textSize="@dimen/tv_details_meta_text_size"
+                        android:visibility="gone"
+                        tools:text="3 temporadas" />
+
+                    <TextView
+                        android:id="@+id/detailsGenreSeparator"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="10dp"
+                        android:text="@string/metadata_separator"
+                        android:textColor="#99FFFFFF"
+                        android:textSize="@dimen/tv_details_meta_text_size"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/detailsGenre"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:maxLines="1"
+                        android:textColor="@color/text_light"
+                        android:textSize="@dimen/tv_details_meta_text_size"
+                        android:visibility="gone"
+                        tools:text="Acción, Aventura" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/detailsDirector"
+                    android:layout_width="@dimen/tv_details_info_width"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:maxLines="1"
+                    android:textColor="@color/text_light"
+                    android:textSize="14sp"
+                    android:visibility="gone"
+                    tools:text="Director: Nombre Apellido" />
+
+                <TextView
+                    android:id="@+id/detailsCast"
+                    android:layout_width="@dimen/tv_details_info_width"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:maxLines="1"
+                    android:textColor="@color/text_light"
+                    android:textSize="14sp"
+                    android:visibility="gone"
+                    tools:text="Reparto: Nombre Apellido, Nombre Apellido" />
+
+                <TextView
+                    android:id="@+id/detailsSynopsis"
+                    android:layout_width="@dimen/tv_details_info_width"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:lineSpacingMultiplier="1.15"
+                    android:maxLines="3"
+                    android:textColor="@color/text_body"
+                    android:textSize="@dimen/tv_details_synopsis_text_size"
+                    tools:text="Sinopsis de la película o serie." />
+
+                <!-- Solo visible si la sinopsis no cabe en 3 líneas: abre el diálogo completo. -->
+                <TextView
+                    android:id="@+id/detailsSynopsisMore"
+                    android:layout_width="38dp"
+                    android:layout_height="18dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_tv_details_more_button"
+                    android:clickable="true"
+                    android:contentDescription="@string/see_more"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.15"
+                    android:text="•••"
+                    android:textColor="@color/tv_primary_btn_text"
+                    android:textSize="11sp"
+                    android:visibility="gone"
+                    tools:ignore="HardcodedText,TouchTargetSizeCheck"
+                    tools:visibility="visible" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/detailsWatchButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/tv_hero_button_height"
+                        android:layout_marginEnd="14dp"
+                        android:background="@drawable/bg_tv_hero_button_focus_selector"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="@font/fira_sans_medium"
+                        android:gravity="center"
+                        android:paddingHorizontal="26dp"
+                        android:text="@string/ver_ahora"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/tv_hero_button_text_size"
+                        tools:ignore="TextContrastCheck" />
+
+                    <ImageView
+                        android:id="@+id/detailsAlternateEngineButton"
+                        android:layout_width="@dimen/tv_hero_button_height"
+                        android:layout_height="@dimen/tv_hero_button_height"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/bg_tv_details_icon_button"
+                        android:clickable="true"
+                        android:contentDescription="@string/catalog_option_alternate_engine"
+                        android:focusable="true"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_movie_play_outline"
+                        app:tint="@android:color/white" />
+
+                    <ImageView
+                        android:id="@+id/detailsExternalPlayerButton"
+                        android:layout_width="@dimen/tv_hero_button_height"
+                        android:layout_height="@dimen/tv_hero_button_height"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/bg_tv_details_icon_button"
+                        android:clickable="true"
+                        android:contentDescription="@string/catalog_option_external_player"
+                        android:focusable="true"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_open_in_new"
+                        app:tint="@android:color/white" />
+
+                    <ImageView
+                        android:id="@+id/detailsTrailerButton"
+                        android:layout_width="@dimen/tv_hero_button_height"
+                        android:layout_height="@dimen/tv_hero_button_height"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/bg_tv_details_icon_button"
+                        android:clickable="true"
+                        android:contentDescription="@string/catalog_option_trailer"
+                        android:focusable="true"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_filmstrip"
+                        app:tint="@android:color/white" />
+
+                    <ImageView
+                        android:id="@+id/detailsMyListButton"
+                        android:layout_width="@dimen/tv_hero_button_height"
+                        android:layout_height="@dimen/tv_hero_button_height"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/bg_tv_details_icon_button"
+                        android:clickable="true"
+                        android:contentDescription="@string/catalog_option_add_to_list"
+                        android:focusable="true"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_bookmark"
+                        app:tint="@android:color/white" />
+
+                    <!-- Solo visible si el título tiene historial de reproducción (ver
+                         TvCatalogDetailsActivity.updateRemoveHistoryButton). -->
+                    <ImageView
+                        android:id="@+id/detailsRemoveHistoryButton"
+                        android:layout_width="@dimen/tv_hero_button_height"
+                        android:layout_height="@dimen/tv_hero_button_height"
+                        android:background="@drawable/bg_tv_details_icon_button"
+                        android:clickable="true"
+                        android:contentDescription="@string/catalog_option_remove_from_history"
+                        android:focusable="true"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_delete_outline"
+                        android:visibility="gone"
+                        app:tint="@android:color/white"
+                        tools:visibility="visible" />
+                </LinearLayout>
+
+                <!-- Descripción del icono enfocado. La franja tiene alto fijo y siempre ocupa su
+                     sitio: el texto solo aparece/desaparece y se centra bajo el icono por código,
+                     así nada del resto del contenido se mueve. -->
+                <FrameLayout
+                    android:id="@+id/detailsActionLabelStrip"
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="6dp"
+                    android:clipChildren="false">
+
+                    <TextView
+                        android:id="@+id/detailsActionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_medium"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:shadowColor="#000"
+                        android:shadowDy="1"
+                        android:shadowRadius="4"
+                        android:textColor="@color/text_light"
+                        android:textSize="12sp"
+                        android:visibility="invisible"
+                        tools:text="Ver en reproductor externo"
+                        tools:visibility="visible" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/detailsSeasonsSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <HorizontalScrollView
+                    android:id="@+id/detailsSeasonScroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="@dimen/tv_details_horizontal_padding"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/detailsSeasonContainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/detailsEpisodeRecycler"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:paddingStart="@dimen/tv_details_horizontal_padding"
+                    android:paddingEnd="40dp"
+                    android:paddingVertical="6dp"
+                    tools:listitem="@layout/item_tv_episode_card" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/detailsSimilarSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/detailsSimilarLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/tv_details_horizontal_padding"
+                    android:layout_marginTop="22dp"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/fira_sans_extrabold"
+                    android:text="@string/catalog_similar"
+                    android:textColor="@color/text_light"
+                    android:textSize="18sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/detailsSimilarRecycler"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:paddingStart="47dp"
+                    android:paddingEnd="40dp"
+                    android:paddingVertical="6dp"
+                    tools:listitem="@layout/item_tv_poster_card" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.trama.trama.ui.androidtv.catalog.TvDetailsScrollView>
+
+    <com.trama.trama.ui.widgets.LoadingDotsView
+        android:id="@+id/detailsLoading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+</FrameLayout>

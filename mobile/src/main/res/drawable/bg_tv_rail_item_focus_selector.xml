@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sin fondo/pill propio: el único indicador de foco/selección del rail es el color del
+     icono, la línea y la etiqueta (ver tv_rail_icon_tint / tv_rail_label_text_tint). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@android:color/transparent" />
+</shape>

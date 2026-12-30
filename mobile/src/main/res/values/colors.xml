@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="clr_primary">#50c878</color>
+    <color name="clr_primary_50">#8050c878</color>
+    <color name="clr_secondary">#36bb9c</color>
+    <color name="btn_login">#256B42</color>
+    <color name="spinner_background_dark">#0e1113</color>
+    <color name="spinner_dropdown_background_dark">#15191c</color>
+    <color name="text_light">#FFFFFF</color>
+    <color name="switch_thumb_dark">#50C878</color>
+    <color name="text_muted">#AAAAAA</color>
+    <color name="text_secondary">#B0B0B0</color>
+    <color name="input_surface">#242424</color>
+    <color name="input_stroke">#333333</color>
+    <color name="surface_elevated">#121212</color>
+    <color name="surface_stroke">#1F1F1F</color>
+    <color name="chip_selected_bg">#1A2E22</color>
+    <!-- Opciones TV: anillo de foco (verde brillante TRAMA) + relleno oscuro con tinte verde. -->
+    <color name="tv_options_focus">#3DDC84</color>
+    <color name="tv_options_focus_fill">#16241C</color>
+    <color name="tv_options_card">#14171B</color>
+    <color name="tv_options_card_selected">#20242C</color>
+    <!-- Notas aclaratorias de Opciones TV (bg_tv_options_note / item_tv_options_note): azul. -->
+    <color name="tv_options_note_fill">#111826</color>
+    <color name="tv_options_note_stroke">#334D9FFF</color>
+    <color name="tv_options_note_icon">#4D9FFF</color>
+    <color name="tv_options_note_text">#C3CEDF</color>
+    <color name="error_soft">#20FF5555</color>
+    <color name="error_stroke">#40FF5555</color>
+    <color name="btn_danger">#D32F2F</color>
+    <color name="info_text">#B8C4BC</color>
+    <color name="warning_banner_fill">#1A1814</color>
+    <color name="warning_banner_stroke">#33E6B422</color>
+    <color name="warning_text">#D4C89A</color>
+    <color name="text_body">#D5D5D5</color>
+    <color name="stream_button_tint">#50C878</color>
+    <color name="overlay_pure_black">#000000</color>
+    <color name="tmdb_unavailable_overlay">#80000000</color>
+    <color name="icon_muted">#D7D7D7</color>
+    <color name="catalog_category_playlist_separator">#666666</color>
+    <color name="player_osd_label">#66FFFFFF</color>
+    <color name="player_osd_title">#F5FFFFFF</color>
+    <color name="player_osd_body">#CCE8ECE9</color>
+    <color name="player_osd_meta">#99B8C4BC</color>
+    <color name="player_osd_divider">#1FFFFFFF</color>
+    <color name="player_error_accent">#FF50C878</color>
+    <color name="player_error_card_stroke">#33FFFFFF</color>
+    <color name="player_error_icon_bg_start">#4050C878</color>
+    <color name="player_error_icon_bg_end">#1A36BB9C</color>
+    <color name="player_error_icon_stroke">#3350C878</color>
+    <color name="btn_selected">@color/chip_selected_bg</color>
+    <color name="btn_non_selected">@color/surface_elevated</color>
+    <!-- Fondo del aviso "Reproducir siguiente episodio" en reposo (gris oscuro). -->
+    <color name="player_next_episode_prompt_bg">#3A3A3C</color>
+    <!-- Filas TV de grabaciones / Mi lista: superficies en capas sobre negro -->
+    <color name="tv_row_start">#17191D</color>
+    <color name="tv_row_end">#101215</color>
+    <color name="tv_row_stroke">#262A30</color>
+    <color name="tv_row_focus_start">#17603A</color>
+    <color name="tv_row_focus_center">#173F2B</color>
+    <color name="tv_row_focus_end">#14171B</color>
+    <color name="tv_row_inset">#0B0D10</color>
+    <color name="tv_row_date_bg">#16323A</color>
+    <color name="tv_row_date_text">#89BFC4</color>
+    <color name="tv_row_status_bg">#143222</color>
+    <color name="tv_row_time_text">#AEB4BB</color>
+    <!-- Pastillas de estado de las grabaciones: fondo oscuro tintado + texto claro del mismo tono. -->
+    <color name="tv_pill_recording_bg">#3A1A1D</color>
+    <color name="tv_pill_recording_text">#F87171</color>
+    <color name="tv_pill_pending_bg">#14283D</color>
+    <color name="tv_pill_pending_text">#7DB7F0</color>
+    <color name="tv_pill_completed_bg">#143222</color>
+    <color name="tv_pill_completed_text">#3DD68C</color>
+    <color name="tv_pill_neutral_bg">#23272D</color>
+    <color name="tv_pill_neutral_text">#9AA3AD</color>
+    <color name="tv_pill_failed_bg">#3A2A12</color>
+    <color name="tv_pill_failed_text">#F5B14A</color>
+    <!-- Diálogos flotantes de TV (drawable-television/bg_tv_dialog_surface) -->
+    <color name="tv_dialog_surface_start">#181C21</color>
+    <color name="tv_dialog_surface_end">#14171B</color>
+    <color name="tv_section_current_text">#FFFFFF</color>
+    <color name="tv_section_focus_pill">#F1F3F4</color>
+    <color name="tv_dialog_focus_veil">#29FFFFFF</color>
+    <color name="tv_section_current_bg">#995A5E62</color>
+    <color name="tv_dialog_row">#22272E</color>
+    <color name="tv_dialog_row_selected">#2A3038</color>
+    <color name="tv_dialog_surface_stroke">#2A3038</color>
+    <!-- Gestor de archivos: línea divisoria y texto secundario (móvil; TV los cambia en values-television/colors.xml) -->
+    <color name="fm_divider">#FF2A2A2A</color>
+    <color name="fm_text_secondary">#FFB0B0B0</color>
+    <!-- Verde de acento del reproductor (OSD y ajustes). Móvil: el de siempre. -->
+    <color name="player_accent">#50c878</color>
+</resources>

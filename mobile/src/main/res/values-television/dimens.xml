@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dimens solo TV. Compacta Opciones sin tocar la densidad móvil. -->
+<resources>
+    <dimen name="tv_rail_expanded_width">420dp</dimen>
+    <dimen name="tv_rail_group_gap">18dp</dimen>
+    <dimen name="tv_menu_logo_shift">58dp</dimen>
+    <dimen name="tv_brand_mono_width">28dp</dimen>
+    <dimen name="tv_brand_mono_start">42dp</dimen>
+    <dimen name="tv_brand_mono_top">30.5dp</dimen>
+    <!-- Centra el ítem de 34dp dentro de la franja reservada antes del contenido
+         (tv_content_start_inset = 100dp): (100-34)/2. -->
+    <dimen name="tv_rail_icon_start_padding">33dp</dimen>
+    <dimen name="tv_rail_label_margin_start">10dp</dimen>
+    <dimen name="tv_rail_label_text_size">16sp</dimen>
+    <dimen name="tv_hero_button_text_size">15sp</dimen>
+    <dimen name="tv_home_row_tmdb_logo_width">100dp</dimen>
+    <dimen name="tv_poster_card_number_size">36dp</dimen>
+    <!-- Logo Trama del Hero: más discreto que el default 120dp. -->
+    <dimen name="tv_hero_logo_width">88dp</dimen>
+
+    <!-- Opciones TV más densas (filas legibles, menos “tarjeta enorme”). -->
+    <dimen name="form_section_padding">8dp</dimen>
+    <dimen name="settings_inner_section_spacing">6dp</dimen>
+    <dimen name="settings_field_spacing">6dp</dimen>
+    <dimen name="settings_subsection_header_margin_top">12dp</dimen>
+    <dimen name="settings_subsection_header_margin_bottom">6dp</dimen>
+    <dimen name="form_input_min_height">36dp</dimen>
+    <dimen name="form_field_spacing">6dp</dimen>
+    <dimen name="touch_target_min">36dp</dimen>
+    <dimen name="accordion_section_padding_horizontal">10dp</dimen>
+    <dimen name="accordion_header_padding_vertical">6dp</dimen>
+    <dimen name="accordion_header_min_height">36dp</dimen>
+    <dimen name="accordion_content_padding">8dp</dimen>
+    <dimen name="accordion_section_spacing">6dp</dimen>
+    <dimen name="accordion_block_spacing">4dp</dimen>
+
+    <!-- Fila de lista (Opciones > Listas): más compacta que móvil. -->
+    <dimen name="playlist_item_padding">12dp</dimen>
+    <dimen name="playlist_item_title_text_size">15sp</dimen>
+    <dimen name="playlist_item_subtitle_text_size">12sp</dimen>
+    <dimen name="playlist_item_switch_min_width">44dp</dimen>
+    <dimen name="playlist_item_switch_min_height">36dp</dimen>
+
+    <!-- Selector de categorías del editor de listas: más compacto que móvil. -->
+    <dimen name="category_selector_min_height">40dp</dimen>
+    <dimen name="category_selector_text_size">14sp</dimen>
+    <dimen name="category_selector_padding_vertical">8dp</dimen>
+    <dimen name="category_selector_padding_horizontal">12dp</dimen>
+    <dimen name="category_selector_drag_icon_size">22dp</dimen>
+    <dimen name="category_selector_item_margin_vertical">4dp</dimen>
+    <!-- Elevaciones shell TV (referenciadas por activity_tv_main / overlays). -->
+    <dimen name="tv_menu_elevation">8dp</dimen>
+    <dimen name="tv_fullscreen_content_overlay_elevation">16dp</dimen>
+    <dimen name="fm_dialog_padding_h">28dp</dimen>
+    <!-- Flechas de categoria del panel de canales: grandes y tactiles en movil, compactas en TV. -->
+    <dimen name="player_channel_arrow_size">0dp</dimen>
+    <dimen name="player_channel_arrow_text">18sp</dimen>
+</resources>

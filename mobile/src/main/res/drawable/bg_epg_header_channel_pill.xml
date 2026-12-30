@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pastilla del nombre de canal en el encabezado de la Guía TV: azul claro translúcido, sin borde. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#268FB8E8" />
+    <corners android:radius="999dp" />
+</shape>

@@ -1,0 +1,2 @@
+# Las .so (libtramaffmpeg.so por ABI) las produce .github/workflows/build-ffmpeg-min.yml
+# y se colocan aqui en <abi>/. El modulo compila sin ellas.

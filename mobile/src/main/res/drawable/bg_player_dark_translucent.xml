@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV: ajustes, informacion y retardo en gris pizarra oscuro, sin borde. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#E6121820" />
+    <corners android:radius="16dp" />
+</shape>

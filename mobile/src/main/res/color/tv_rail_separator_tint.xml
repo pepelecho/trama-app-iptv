@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sin barra vertical junto a los ítems: el separador conserva su espacio (TvMenuHandler lo
+     cuenta por índice dentro del ítem) pero no se pinta nunca. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@android:color/transparent" />
+</selector>

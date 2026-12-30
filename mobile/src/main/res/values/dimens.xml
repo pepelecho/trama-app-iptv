@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android TV: rail lateral y contenido.
+         El "sw" real de un Google TV Streamer 1080p es ~960x540dp (density 320 = 2x), NO
+         ~1280x720dp como en un mÃ³vil grande â€” todos los dimens de este bloque estÃ¡n calibrados
+         para caber en esos 540dp de alto sin recortarse, confirmado con capturas reales del
+         dispositivo (ver notas de la Fase 3). -->
+    <dimen name="tv_menu_focus_border_width">3dp</dimen>
+    <dimen name="tv_content_horizontal_padding">32dp</dimen>
+    <dimen name="tv_content_vertical_padding">16dp</dimen>
+    <!-- Ancho del rail + margen: inset izquierdo de cualquier texto/tarjeta de contenido, ahora
+         que el contenido ocupa toda la pantalla y el rail flota transparente por encima. -->
+    <dimen name="tv_content_start_inset">100dp</dimen>
+    <dimen name="tv_recordings_rail_bottom_gap">48dp</dimen>
+    <dimen name="tv_section_title_text_size">24sp</dimen>
+    <dimen name="tv_placeholder_text_size">16sp</dimen>
+    <dimen name="tv_home_row_spacing">16dp</dimen>
+    <dimen name="tv_home_row_title_text_size">16sp</dimen>
+
+    <dimen name="tv_rail_item_size">34dp</dimen>
+    <dimen name="tv_rail_item_spacing">5dp</dimen>
+    <dimen name="tv_rail_icon_size">18dp</dimen>
+
+    <!-- Android TV: Hero -->
+    <dimen name="tv_hero_logo_width">120dp</dimen>
+    <dimen name="tv_hero_title_text_size">28sp</dimen>
+    <dimen name="tv_hero_meta_text_size">13sp</dimen>
+    <dimen name="tv_hero_description_text_size">14sp</dimen>
+    <dimen name="tv_hero_button_height">40dp</dimen>
+    <dimen name="tv_hero_dot_size">6dp</dimen>
+    <dimen name="tv_hero_dot_spacing">5dp</dimen>
+
+    <!-- Android TV: tarjetas -->
+    <dimen name="tv_poster_card_focus_border_width">3dp</dimen>
+    <dimen name="tv_poster_card_title_text_size">13sp</dimen>
+    <dimen name="tv_poster_card_number_text_size">22sp</dimen>
+
+    <!-- Android TV: tarjetas de canal (slider en vivo) -->
+    <dimen name="tv_channel_card_width">110dp</dimen>
+    <dimen name="tv_channel_logo_box_height">60dp</dimen>
+    <dimen name="tv_channel_logo_size">40dp</dimen>
+    <dimen name="tv_channel_card_text_size">12sp</dimen>
+
+    <!-- Android TV: Deportes. Proporciones fijadas por el diseño de referencia de TV (NO las de
+         móvil): evento 550x328 (1.677:1), tarjeta de deporte/torneo 550x250 (2.2:1, mismo ancho
+         que el evento) y botón «Más» 113x87 (1.299:1), que va a la IZQUIERDA de los eventos como
+         primer elemento de la misma fila. Esquinas: mismos radios que móvil (item_event.xml 16dp,
+         card_item.xml 8dp). OJO: el evento es a propósito mayor que 1.677:1 (376x236 en vez
+         de 342x204): con título a dos líneas y varios canales el texto no cabía bien, y el
+         usuario pidió más ancho y alto. «Más» también es mayor que la referencia, misma proporción. -->
+    <!-- Aire sobre el primer título ("Tus canales deportivos"): algo más que el
+         tv_content_vertical_padding (16dp) del resto de pantallas TV. -->
+    <dimen name="tv_sports_list_top_padding">23dp</dimen>
+    <dimen name="tv_sports_event_card_width">376dp</dimen>
+    <dimen name="tv_sports_event_card_height">236dp</dimen>
+    <!-- Mi lista > eventos: ancho de referencia de la celda (la tarjeta rellena su celda); no afecta a Deportes ni a "Más". -->
+    <dimen name="tv_my_list_sports_card_width">520dp</dimen>
+    <!-- Mi lista > eventos: margen inferior extra de los iconos/etiqueta pegados al borde de abajo de la tarjeta. -->
+    <dimen name="tv_my_list_sports_card_extra_bottom_inset">6dp</dimen>
+    <!-- Separación entre tarjetas de evento: el foco las amplía un 3 % (unos 6dp por lado), así
+         que con 10dp de margen la tarjeta enfocada no pisa el hueco con la vecina. -->
+    <dimen name="tv_sports_event_card_margin">10dp</dimen>
+    <dimen name="tv_sports_event_card_corner_radius">16dp</dimen>
+    <!-- tv_content_start_inset (100dp) menos el paddingEnd de la fila (16dp): ver
+         item_tv_sports_empty_tile. -->
+    <dimen name="tv_sports_empty_tile_center_offset">84dp</dimen>
+    <dimen name="tv_sports_empty_panel_width">380dp</dimen>
+    <dimen name="tv_sports_more_tile_width">104dp</dimen>
+    <dimen name="tv_sports_more_tile_height">80dp</dimen>
+    <dimen name="tv_sports_more_tile_corner_radius">5dp</dimen>
+    <dimen name="tv_sports_focus_border_width">4dp</dimen>
+    <!-- Buscador TV (fragment_tv_search): campo de búsqueda y tarjeta de programa EPG. -->
+    <dimen name="tv_search_title_text_size">21sp</dimen>
+    <dimen name="tv_search_field_height">56dp</dimen>
+    <dimen name="tv_search_field_text_size">20sp</dimen>
+    <dimen name="tv_search_program_card_width">320dp</dimen>
+    <dimen name="tv_search_program_card_height">112dp</dimen>
+    <dimen name="tv_search_program_logo_size">64dp</dimen>
+    <dimen name="tv_sports_event_channel_logo_size">32dp</dimen>
+    <dimen name="tv_sports_event_title_text_size">18sp</dimen>
+    <dimen name="tv_sports_event_meta_text_size">14sp</dimen>
+    <dimen name="tv_sports_event_small_text_size">12sp</dimen>
+    <dimen name="tv_sports_event_action_icon_size">28dp</dimen>
+    <dimen name="tv_sports_pill_card_width">341dp</dimen>
+    <dimen name="tv_sports_pill_card_height">155dp</dimen>
+
+    <!-- Android TV: ficha de detalle (película/serie) -->
+    <dimen name="tv_details_horizontal_padding">56dp</dimen>
+    <dimen name="tv_details_info_width">500dp</dimen>
+    <dimen name="tv_details_title_text_size">34sp</dimen>
+    <dimen name="tv_details_meta_text_size">15sp</dimen>
+    <dimen name="tv_details_synopsis_text_size">15sp</dimen>
+    <dimen name="tv_episode_card_width">260dp</dimen>
+    <dimen name="tv_episode_card_height">146dp</dimen>
+    <dimen name="tv_channel_card_time_text_size">10sp</dimen>
+
+    <dimen name="form_section_radius">12dp</dimen>
+    <dimen name="form_input_radius">10dp</dimen>
+    <dimen name="form_input_min_height">48dp</dimen>
+    <dimen name="form_field_spacing">12dp</dimen>
+    <dimen name="form_section_padding">16dp</dimen>
+    <dimen name="form_icon_size">20dp</dimen>
+    <dimen name="wizard_horizontal_padding">32dp</dimen>
+    <dimen name="wizard_embedded_horizontal_padding">12dp</dimen>
+    <!-- Asistente de listas en Android TV (layout-television/content_playlist_wizard y
+         TvCategoryAccordion): columna centrada de ancho fijo y filas de categoría compactas. -->
+    <dimen name="tv_wizard_column_width">600dp</dimen>
+    <dimen name="tv_wizard_continue_width">300dp</dimen>
+    <dimen name="tv_wizard_category_indent">18dp</dimen>
+    <dimen name="tv_wizard_category_row_min_height">46dp</dimen>
+    <dimen name="tv_wizard_category_row_padding_vertical">8dp</dimen>
+    <dimen name="tv_wizard_category_row_spacing">6dp</dimen>
+    <!-- 6 filas visibles: 6 x (46dp de fila + 6dp de separación). Ver TvCategoryAccordion.VISIBLE_ROWS. -->
+    <dimen name="tv_wizard_category_list_height">312dp</dimen>
+    <dimen name="toolbar_height">56dp</dimen>
+    <dimen name="settings_title_margin_with_menu">70dp</dimen>
+    <dimen name="settings_content_padding_horizontal">12dp</dimen>
+    <dimen name="settings_subsection_header_margin_top">20dp</dimen>
+    <dimen name="settings_subsection_header_margin_bottom">8dp</dimen>
+    <dimen name="settings_field_spacing">12dp</dimen>
+    <dimen name="settings_inner_section_spacing">16dp</dimen>
+    <dimen name="catalog_screen_top_padding">70dp</dimen>
+    <dimen name="home_live_section_top_margin_without_carousel">50dp</dimen>
+    <dimen name="accordion_section_padding_horizontal">16dp</dimen>
+    <dimen name="accordion_header_padding_vertical">12dp</dimen>
+    <dimen name="accordion_header_min_height">52dp</dimen>
+    <dimen name="accordion_content_padding">16dp</dimen>
+    <dimen name="accordion_section_spacing">14dp</dimen>
+    <dimen name="accordion_block_spacing">8dp</dimen>
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="icon_button_padding">12dp</dimen>
+    <dimen name="player_play_pause_size">54dp</dimen>
+    <dimen name="player_play_pause_padding">8dp</dimen>
+    <dimen name="catalog_category_title_text_size">21sp</dimen>
+    <dimen name="catalog_category_playlist_text_size">14sp</dimen>
+    <dimen name="catalog_category_toolbar_title_text_size">20sp</dimen>
+    <dimen name="catalog_category_toolbar_playlist_text_size">13sp</dimen>
+    <dimen name="catalog_category_header_gap">4dp</dimen>
+    <dimen name="catalog_category_header_label_gap">2dp</dimen>
+    <dimen name="catalog_category_row_padding_top">22dp</dimen>
+    <dimen name="catalog_poster_title_min_height">40dp</dimen>
+    <dimen name="home_poster_row_height">304dp</dimen>
+    <dimen name="home_live_slider_height">170dp</dimen>
+    <dimen name="home_live_channel_logo_size">44dp</dimen>
+    <dimen name="player_osd_channel_logo_size">48dp</dimen>
+    <dimen name="home_feed_loading_footer_height">88dp</dimen>
+    <dimen name="sports_section_content_start">12dp</dimen>
+    <dimen name="loading_dot_size">8dp</dimen>
+    <dimen name="loading_dot_gap">6dp</dimen>
+    <dimen name="loading_dot_bounce">10dp</dimen>
+    <dimen name="category_selector_min_height">52dp</dimen>
+    <dimen name="category_selector_text_size">17sp</dimen>
+    <dimen name="category_selector_padding_vertical">14dp</dimen>
+    <dimen name="category_selector_padding_horizontal">14dp</dimen>
+    <dimen name="category_selector_drag_icon_size">30dp</dimen>
+    <dimen name="category_selector_item_margin_vertical">6dp</dimen>
+    <dimen name="playlist_item_padding">18dp</dimen>
+    <dimen name="playlist_item_title_text_size">17sp</dimen>
+    <dimen name="playlist_item_subtitle_text_size">14sp</dimen>
+    <dimen name="playlist_item_switch_min_width">56dp</dimen>
+    <dimen name="playlist_item_switch_min_height">52dp</dimen>
+    <dimen name="playlist_item_drag_icon_size">28dp</dimen>
+    <dimen name="playlist_type_chip_height">56dp</dimen>
+    <dimen name="playlist_type_chip_text_size">15sp</dimen>
+    <dimen name="category_editor_list_max_height">240dp</dimen>
+    <dimen name="tv_menu_elevation">8dp</dimen>
+    <dimen name="tv_fullscreen_content_overlay_elevation">16dp</dimen>
+    <dimen name="sync_notice_row_spacing">8dp</dimen>
+    <dimen name="fm_dialog_padding_h">20dp</dimen>
+    <!-- Flechas de categoria del panel de canales: grandes y tactiles en movil, compactas en TV. -->
+    <dimen name="player_channel_arrow_size">58dp</dimen>
+    <dimen name="player_channel_arrow_text">33sp</dimen>
+</resources>

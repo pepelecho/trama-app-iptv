@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso "Reproducir siguiente episodio" en TV: gris oscuro con texto blanco; seleccionado con el
+     mando (lo marca VodPlayerOverlay con isSelected) pasa a blanco. Sin borde de foco: la
+     selección es el propio cambio a blanco. Colores del texto/icono en
+     color/player_next_episode_prompt_content. En móvil se usa bg_player_next_episode_prompt_mobile. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape>
+            <solid android:color="@color/white" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="@color/player_next_episode_prompt_bg" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</selector>

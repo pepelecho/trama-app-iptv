@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texto (e iconos) de los botones verdes claros: blanco en reposo, casi negro cuando el boton
+     esta enfocado, porque entonces el fondo pasa a blanco (ver bg_tv_options_primary_btn y
+     bg_btn_pill_ripple de TV). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:color="#101010" />
+    <item android:color="@color/white" />
+</selector>

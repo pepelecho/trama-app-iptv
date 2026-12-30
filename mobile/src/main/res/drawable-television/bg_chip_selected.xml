@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV: chip ELEGIDO (tipo de lista Xtream/M3U...). Igual que en móvil en reposo; con el foco del
+     mando, anillo verde brillante. El no elegido enfoca en blanco, para distinguirlos de un vistazo. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tv_options_focus_fill" />
+            <stroke
+                android:width="@dimen/tv_menu_focus_border_width"
+                android:color="@color/tv_options_focus" />
+            <corners android:radius="@dimen/form_input_radius" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/chip_selected_bg" />
+            <stroke
+                android:width="1.5dp"
+                android:color="@color/clr_primary" />
+            <corners android:radius="@dimen/form_input_radius" />
+        </shape>
+    </item>
+</selector>

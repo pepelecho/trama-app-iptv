@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foco D-Pad para elementos de contenido simples (p. ej. el mensaje "Próximamente" de las
+     secciones sin funcionalidad todavía). Transparente en reposo. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/chip_selected_bg" />
+            <stroke
+                android:width="@dimen/tv_menu_focus_border_width"
+                android:color="@color/clr_primary" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</selector>

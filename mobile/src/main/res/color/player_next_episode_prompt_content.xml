@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texto e icono del aviso "Reproducir siguiente episodio" en TV: blanco sobre el gris oscuro,
+     negro cuando el botón está seleccionado (blanco). En móvil siempre negro (lo pone el overlay). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/black" android:state_selected="true" />
+    <item android:color="@color/white" />
+</selector>

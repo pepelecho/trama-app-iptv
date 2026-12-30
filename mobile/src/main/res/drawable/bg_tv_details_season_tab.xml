@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pestaña de temporada de la ficha de detalle TV: subrayado verde si es la temporada
+     seleccionada, tinte oscuro + borde verde con foco. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/chip_selected_bg" />
+            <stroke
+                android:width="@dimen/tv_menu_focus_border_width"
+                android:color="@color/clr_primary" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    <item android:state_selected="true">
+        <layer-list>
+            <item
+                android:height="3dp"
+                android:gravity="bottom">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/clr_primary" />
+                    <corners android:radius="2dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</selector>

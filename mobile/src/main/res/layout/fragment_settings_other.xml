@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:overScrollMode="never"
+    android:scrollbars="none"
+    tools:context="com.trama.trama.ui.fragments.SettingsFragment"
+    tools:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/settings_content_padding_horizontal"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="5dp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:paddingBottom="8dp"
+            android:text="@string/settings_section_other"
+            android:textColor="@color/text_light"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/tvRecordingHeader"
+            style="@style/SettingsSection.Subheader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/settings_subsection_header_margin_top"
+            android:layout_marginBottom="4dp"
+            android:text="@string/other_settings_recording_header" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/settings_subsection_header_margin_bottom"
+            android:text="@string/other_settings_recording_description"
+            style="@style/SettingsSection.SubheaderDescription" />
+
+        <LinearLayout
+            android:id="@+id/itemRecordingSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_form_section"
+            android:orientation="vertical"
+            android:padding="@dimen/form_section_padding">
+
+            <TextView
+                android:id="@+id/tvRecordingStartBeforeTitle"
+                style="@style/SettingsSection.ItemTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/other_settings_recording_start_before" />
+
+            <Spinner
+                android:id="@+id/spRecordingStartBefore"
+                style="@style/Widget.Trama.Spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/spinner_background_dark"
+                android:popupBackground="@color/spinner_dropdown_background_dark"
+                android:spinnerMode="dropdown"
+                tools:ignore="TouchTargetSizeCheck" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="@dimen/settings_field_spacing"
+                android:background="@color/surface_stroke" />
+
+            <TextView
+                android:id="@+id/tvRecordingStopAfterTitle"
+                style="@style/SettingsSection.ItemTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/other_settings_recording_stop_after" />
+
+            <Spinner
+                android:id="@+id/spRecordingStopAfter"
+                style="@style/Widget.Trama.Spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/spinner_background_dark"
+                android:popupBackground="@color/spinner_dropdown_background_dark"
+                android:spinnerMode="dropdown"
+                tools:ignore="TouchTargetSizeCheck" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvStorageHeader"
+            style="@style/SettingsSection.Subheader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/settings_subsection_header_margin_top"
+            android:layout_marginBottom="4dp"
+            android:text="@string/other_settings_storage_header" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/settings_subsection_header_margin_bottom"
+            android:text="@string/other_settings_storage_description"
+            style="@style/SettingsSection.SubheaderDescription" />
+
+        <LinearLayout
+            android:id="@+id/itemStorageSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_form_section"
+            android:orientation="vertical"
+            android:padding="@dimen/form_section_padding">
+
+            <TextView
+                android:id="@+id/tvRecordingStorageTypeTitle"
+                style="@style/SettingsSection.ItemTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/other_settings_recording_storage_type" />
+
+            <Spinner
+                android:id="@+id/spRecordingStorageType"
+                style="@style/Widget.Trama.Spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/spinner_background_dark"
+                android:popupBackground="@color/spinner_dropdown_background_dark"
+                android:spinnerMode="dropdown"
+                tools:ignore="TouchTargetSizeCheck" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="@dimen/settings_inner_section_spacing"
+                android:background="@color/surface_stroke" />
+
+            <LinearLayout
+                android:id="@+id/itemRecordingInternalStorage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/SettingsSection.InnerTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/other_settings_recording_internal_section" />
+
+                <TextView
+                    android:id="@+id/tvRecordingFolderStatus"
+                    style="@style/SettingsSection.Status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="Carpeta: Grabaciones" />
+
+                <Button
+                    android:id="@+id/btnSelectRecordingFolder"
+                    style="@style/Widget.Trama.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/settings_field_spacing"
+                    android:text="@string/other_settings_recording_select_folder" />
+
+                <TextView
+                    android:id="@+id/tvRecordingInternalFolderNote"
+                    style="@style/SettingsSection.Note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/other_settings_recording_internal_folder_note" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/itemRecordingSmbStorage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/tvSmbFolderStatus"
+                    style="@style/SettingsSection.Status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/other_settings_recording_smb_folder_default" />
+
+                <Button
+                    android:id="@+id/btnSelectSmbFolder"
+                    style="@style/Widget.Trama.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/settings_field_spacing"
+                    android:text="@string/other_settings_recording_smb_select_folder" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvRemindersHeader"
+            style="@style/SettingsSection.Subheader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/settings_subsection_header_margin_top"
+            android:layout_marginBottom="@dimen/settings_subsection_header_margin_bottom"
+            android:text="@string/other_settings_reminders_header" />
+
+        <LinearLayout
+            android:id="@+id/itemProgramReminderMinutes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/bg_rounded_4"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvProgramReminderTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/fira_sans_semibold"
+                android:text="@string/other_settings_program_reminder_minutes"
+                android:textColor="@color/text_light" />
+
+            <Spinner
+                android:id="@+id/spProgramReminderMinutes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/spinner_background_dark"
+                android:popupBackground="@color/spinner_dropdown_background_dark"
+                android:spinnerMode="dropdown"
+                tools:ignore="TouchTargetSizeCheck" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/itemEventReminderMinutes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/bg_rounded_4"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvEventReminderTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/fira_sans_semibold"
+                android:text="@string/other_settings_event_reminder_minutes"
+                android:textColor="@color/text_light" />
+
+            <TextView
+                android:id="@+id/tvEventReminderDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/other_settings_event_reminder_minutes_description"
+                android:textColor="@color/text_muted"
+                android:textSize="14sp" />
+
+            <Spinner
+                android:id="@+id/spEventReminderMinutes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/spinner_background_dark"
+                android:popupBackground="@color/spinner_dropdown_background_dark"
+                android:spinnerMode="dropdown"
+                tools:ignore="TouchTargetSizeCheck" />
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

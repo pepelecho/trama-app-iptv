@@ -1,0 +1,34 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+/.idea_old/
+/.kotlin/
+*.class
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Build intermediates de módulos (artefactos, no fuente)
+ffmpegmin/build/
+mobile/build/
+media3-ffmpeg/build/
+
+# Checkout local de FFmpeg para el build nativo de :media3-ffmpeg (lo clona el workflow o el
+# dev que compile en local). Las .so resultantes SÍ se versionan, en src/main/jniLibs/.
+media3-ffmpeg/src/main/jni/ffmpeg/
+
+# Firma de release: NUNCA en git (ver mobile/build.gradle.kts)
+keystore.properties
+*.jks
+*.keystore
+
+# Logs de dispositivo y volcados de trabajo (pueden contener URLs de stream con credenciales)
+Claude outputs/
+
+# APK firmado y artefactos del build de release (Android Studio > Generate Signed APK): no se
+# versionan (el APK supera el límite de 100 MB de GitHub).
+mobile/release/

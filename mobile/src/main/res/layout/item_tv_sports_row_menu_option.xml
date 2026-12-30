@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Una opción del menú flotante de un evento de Deportes en TV (TvSportsFloatingMenu). Mismo estilo de
+     fila que el menú flotante de la Guía (popup_epg_program_menu): icono a la izquierda y foco
+     con epg_day_popup_row_background. Texto e icono se fijan en código. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/epg_input_height"
+    android:background="@drawable/epg_day_popup_row_background"
+    android:drawablePadding="12dp"
+    android:drawableTint="@color/epg_input_text"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:fontFamily="@font/fira_sans_regular"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="20dp"
+    android:textColor="@color/epg_input_text"
+    android:textSize="@dimen/epg_input_text_size" />

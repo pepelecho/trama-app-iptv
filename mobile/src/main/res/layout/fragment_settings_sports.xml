@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scrollSportsSettings"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:overScrollMode="never"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:text="@string/settings_section_sports"
+            android:textColor="@color/text_light"
+            android:textSize="18sp" />
+
+        <LinearLayout
+            android:id="@+id/itemSportsNotifications"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_form_section"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/fira_sans_medium"
+                    android:text="@string/sports_settings_notifications_title"
+                    android:textColor="@color/text_light"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/sports_settings_notifications_description"
+                    android:textColor="@color/text_muted"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/switchSportsNotifications"
+                android:layout_width="50dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="12dp"
+                android:minWidth="50dp"
+                android:minHeight="48dp"
+                android:thumbTint="@color/switch_thumb_dark"
+                android:trackTint="@color/switch_thumb_dark"
+                tools:ignore="UseSwitchCompatOrMaterialXml,TouchTargetSizeCheck" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_form_section"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- No se fusiona: el icono es una flecha de acordeón cuyo drawable se cambia en
+                 código al expandir/colapsar, no es un icono decorativo estático. -->
+            <LinearLayout
+                android:id="@+id/headerPrioritySection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp"
+                tools:ignore="UseCompoundDrawables">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/fira_sans_medium"
+                    android:text="@string/sports_settings_priority_title"
+                    android:textColor="@color/text_light"
+                    android:textSize="16sp" />
+
+                <ImageView
+                    android:id="@+id/iconPriorityAccordion"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_arrow_right" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/contentPrioritySection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="8dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/sports_settings_priority_hint"
+                    android:textColor="@color/text_muted"
+                    android:textSize="14sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvSportPriorities"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    tools:itemCount="3"
+                    tools:listitem="@layout/item_sports_settings_row" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvSportPrioritySuggestions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="4dp"
+                    android:nestedScrollingEnabled="true"
+                    android:overScrollMode="never"
+                    android:visibility="gone"
+                    tools:itemCount="2"
+                    tools:listitem="@layout/item_sports_autocomplete"
+                    tools:visibility="visible" />
+
+                <EditText
+                    android:id="@+id/etExtraSportPriority"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_input_container"
+                    android:hint="@string/sports_settings_add_sport_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapWords"
+                    android:minHeight="48dp"
+                    android:padding="12dp"
+                    android:textColor="@color/text_light"
+                    android:textColorHint="@color/text_muted" />
+
+                <Button
+                    android:id="@+id/btnAddSportPriority"
+                    style="@style/Widget.Trama.Button.Primary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/sports_settings_add_sport" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_form_section"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- No se fusiona: el icono es una flecha de acordeón cuyo drawable se cambia en
+                 código al expandir/colapsar, no es un icono decorativo estático. -->
+            <LinearLayout
+                android:id="@+id/headerFeaturedSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp"
+                tools:ignore="UseCompoundDrawables">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/fira_sans_medium"
+                    android:text="@string/sports_settings_featured_title"
+                    android:textColor="@color/text_light"
+                    android:textSize="16sp" />
+
+                <ImageView
+                    android:id="@+id/iconFeaturedAccordion"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_arrow_right" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/contentFeaturedSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="8dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/sports_settings_featured_hint"
+                    android:textColor="@color/text_muted"
+                    android:textSize="14sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvFeaturedRules"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:nestedScrollingEnabled="false"
+                    tools:itemCount="2"
+                    tools:listitem="@layout/item_sports_settings_row" />
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:cardBackgroundColor="@color/surface_elevated"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:fontFamily="@font/fira_sans_medium"
+                            android:text="@string/sports_settings_featured_form_title"
+                            android:textColor="@color/text_light"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:id="@+id/headerAcordeonDeportes"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/deporte_item_bg"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:minHeight="48dp"
+                            android:orientation="horizontal"
+                            android:padding="8dp">
+
+                            <TextView
+                                android:id="@+id/tvToggleDeportes"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/sports_settings_select_sports"
+                                android:textColor="@color/text_light"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <ImageView
+                                android:id="@+id/iconAcordeon"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:contentDescription="@string/sports_settings_select_sports"
+                                android:src="@drawable/ic_arrow_right" />
+                        </LinearLayout>
+
+                        <GridLayout
+                            android:id="@+id/checkboxContainerDeportes"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/checkbox_background"
+                            android:columnCount="2"
+                            android:orientation="horizontal"
+                            android:padding="12dp"
+                            android:visibility="gone" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvTournamentSuggestions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="4dp"
+                            android:nestedScrollingEnabled="true"
+                            android:overScrollMode="never"
+                            android:visibility="gone"
+                            tools:itemCount="2"
+                            tools:listitem="@layout/item_sports_autocomplete"
+                            tools:visibility="visible" />
+
+                        <AutoCompleteTextView
+                            android:id="@+id/inputTorneo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/bg_input_container"
+                            android:completionThreshold="1000"
+                            android:hint="@string/sports_settings_tournament_hint"
+                            android:imeOptions="actionNext"
+                            android:importantForAutofill="no"
+                            android:inputType="text"
+                            android:minHeight="48dp"
+                            android:padding="12dp"
+                            android:textColor="@color/text_light"
+                            android:textColorHint="@color/text_muted"
+                            tools:ignore="VisualLintTextFieldSize" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvTeamSuggestions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:nestedScrollingEnabled="true"
+                            android:overScrollMode="never"
+                            android:visibility="gone"
+                            tools:itemCount="2"
+                            tools:listitem="@layout/item_sports_autocomplete"
+                            tools:visibility="visible" />
+
+                        <AutoCompleteTextView
+                            android:id="@+id/inputEvento"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/bg_input_container"
+                            android:completionThreshold="1000"
+                            android:hint="@string/sports_settings_team_hint"
+                            android:imeOptions="actionDone"
+                            android:importantForAutofill="no"
+                            android:inputType="text"
+                            android:minHeight="48dp"
+                            android:padding="12dp"
+                            android:textColor="@color/text_light"
+                            android:textColorHint="@color/text_muted"
+                            tools:ignore="VisualLintTextFieldSize" />
+
+                        <LinearLayout
+                            android:id="@+id/layoutCheckboxExcluirInferiores"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="vertical">
+
+                            <CheckBox
+                                android:id="@+id/cbExcludeYouth"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/sports_settings_exclude_youth"
+                                android:textColor="@color/text_light" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/layoutCheckboxExcluirFemeninos"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="12dp"
+                            android:orientation="vertical">
+
+                            <CheckBox
+                                android:id="@+id/cbExcludeFemale"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/sports_settings_exclude_female"
+                                android:textColor="@color/text_light" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:baselineAligned="false"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="4dp"
+                            android:paddingTop="8dp"
+                            android:paddingEnd="4dp"
+                            android:paddingBottom="8dp">
+
+                            <TextView
+                                android:id="@+id/tvClearFeaturedForm"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="2"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:fontFamily="@font/fira_sans_medium"
+                                android:gravity="center"
+                                android:paddingVertical="12dp"
+                                android:text="@string/sports_settings_clear_form"
+                                android:textAlignment="center"
+                                android:textColor="@color/btn_danger"
+                                android:textSize="15sp"
+                                tools:ignore="TextContrastCheck" />
+
+                            <FrameLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="3">
+
+                                <Button
+                                    android:id="@+id/btnSaveFeaturedRule"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/bg_btn_primary"
+                                    android:fontFamily="@font/fira_sans_semibold"
+                                    android:paddingStart="20dp"
+                                    android:paddingEnd="20dp"
+                                    android:stateListAnimator="@null"
+                                    android:text="@string/sports_settings_add_featured"
+                                    android:textAllCaps="false"
+                                    android:textColor="@color/tv_primary_btn_text"
+                                    android:textSize="14sp"
+                                    app:backgroundTint="@null"
+                                    tools:ignore="TextContrastCheck" />
+
+                            </FrameLayout>
+
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_form_section"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- No se fusiona: el icono es una flecha de acordeón cuyo drawable se cambia en
+                 código al expandir/colapsar, no es un icono decorativo estático. -->
+            <LinearLayout
+                android:id="@+id/headerChannelsSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp"
+                tools:ignore="UseCompoundDrawables">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/fira_sans_medium"
+                    android:text="@string/sports_settings_channels_title"
+                    android:textColor="@color/text_light"
+                    android:textSize="16sp" />
+
+                <ImageView
+                    android:id="@+id/iconChannelsAccordion"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_arrow_right" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/contentChannelsSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="8dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/sports_settings_channels_hint"
+                    android:textColor="@color/text_muted"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvChannelsEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sports_settings_channels_empty"
+                    android:textColor="@color/text_muted"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvSportsChannels"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

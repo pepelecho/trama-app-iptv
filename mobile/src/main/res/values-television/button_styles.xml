@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary TV: texto blanco en reposo y oscuro al enfocar (fondo blanco del drawable-television). -->
+    <style name="Widget.Trama.Button.Primary" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/bg_btn_pill_ripple</item>
+        <item name="android:textColor">@color/tv_primary_btn_text</item>
+        <item name="android:fontFamily">@font/fira_sans_medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+    </style>
+
+    <!-- Botones del gestor de archivos en TV: celdas de los diálogos (gris / degradado verde) con foco. -->
+    <style name="Widget.Trama.FileManagerButton" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:fontFamily">@font/fira_sans_semibold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:minWidth">120dp</item>
+        <item name="android:paddingHorizontal">22dp</item>
+        <item name="android:paddingVertical">12dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="Widget.Trama.FileManagerButton.Secondary" parent="Widget.Trama.FileManagerButton">
+        <item name="android:background">@drawable/bg_tv_dialog_btn_secondary</item>
+        <item name="android:textColor">@color/text_light</item>
+    </style>
+    <style name="Widget.Trama.FileManagerButton.Primary" parent="Widget.Trama.FileManagerButton">
+        <item name="android:background">@drawable/bg_tv_dialog_btn_primary</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+</resources>

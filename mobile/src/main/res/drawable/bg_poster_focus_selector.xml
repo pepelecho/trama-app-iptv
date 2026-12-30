@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resalte de foco para D-Pad/mando en tarjetas de póster. Solo se activa cuando el sistema
+     está en modo no táctil (Android ya distingue automáticamente state_focused de state_pressed),
+     así que no cambia el aspecto en pantallas táctiles. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <stroke
+                android:width="3dp"
+                android:color="@color/clr_primary" />
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</selector>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Circulo del icono del paso inicial: en reposo, su tono; con la fila enfocada (verde plano), un
+     verde mas profundo que el fondo, para que no quede un disco gris suelto sobre el verde. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="oval">
+            <solid android:color="#176B40" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#1F3F2B" />
+        </shape>
+    </item>
+</selector>

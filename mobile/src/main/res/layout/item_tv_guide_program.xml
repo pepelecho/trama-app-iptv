@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginVertical="4dp">
+
+    <LinearLayout
+        android:id="@+id/programCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_tv_guide_program_card"
+        android:orientation="vertical"
+        android:padding="12dp"
+        tools:ignore="UselessParent">
+
+        <LinearLayout
+            android:id="@+id/programHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/programStartTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_medium"
+                        android:textColor="@color/text_light"
+                        android:textSize="13sp"
+                        tools:text="18:05" />
+
+                    <TextView
+                        android:id="@+id/programCategory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:textAllCaps="true"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp"
+                        tools:text="NATURALEZA" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/programTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/fira_sans_extrabold"
+                    android:maxLines="2"
+                    android:textColor="@color/text_light"
+                    android:textSize="16sp"
+                    tools:text="Una banda muy salvaje" />
+
+                <TextView
+                    android:id="@+id/watchLiveLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/fira_sans_medium"
+                    android:text="@string/tv_watch_live"
+                    android:textColor="@color/clr_primary"
+                    android:textSize="13sp"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <TextView
+                    android:id="@+id/programSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:maxLines="1"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp"
+                    android:visibility="gone"
+                    tools:text="T1 E4 &quot;Mafias y bandas&quot;"
+                    tools:visibility="visible" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnCatchupProgram"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/tv_watch_catchup"
+                android:padding="6dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_history"
+                android:visibility="gone"
+                app:tint="@color/text_light"
+                tools:visibility="visible" />
+
+            <ImageView
+                android:id="@+id/currentProgramIcon"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_tv_icon_ring"
+                android:contentDescription="@null"
+                android:padding="6dp"
+                android:src="@drawable/ic_television_guide"
+                android:visibility="gone"
+                app:tint="@color/text_light"
+                tools:visibility="visible" />
+
+            <ImageButton
+                android:id="@+id/btnExpandProgram"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/accordion_expand"
+                android:src="@drawable/ic_arrow_down"
+                app:tint="@color/text_light"
+                tools:ignore="TouchTargetSizeCheck" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/accordionContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_tv_guide_description"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:id="@+id/programDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/fira_sans_regular"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/text_body"
+                android:textSize="14sp"
+                tools:text="Descripción del programa." />
+
+            <LinearLayout
+                android:id="@+id/programActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="end"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnScheduleRecording"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/tv_schedule_recording"
+                    android:minWidth="52dp"
+                    android:minHeight="52dp"
+                    android:padding="10dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_clock_edit_outline"
+                    android:visibility="gone"
+                    app:tint="@color/text_light"
+                    tools:visibility="visible" />
+
+                <ImageButton
+                    android:id="@+id/btnRecordProgram"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/tv_record_program"
+                    android:minWidth="52dp"
+                    android:minHeight="52dp"
+                    android:padding="10dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_record"
+                    android:visibility="gone"
+                    app:tint="@color/text_light"
+                    tools:visibility="visible" />
+
+                <ImageButton
+                    android:id="@+id/btnAddToMyList"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/tv_add_to_my_list"
+                    android:minWidth="52dp"
+                    android:minHeight="52dp"
+                    android:padding="10dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_bookmark"
+                    app:tint="@color/text_light" />
+
+                <ImageButton
+                    android:id="@+id/btnSetReminder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/tv_set_reminder"
+                    android:minWidth="52dp"
+                    android:minHeight="52dp"
+                    android:padding="10dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_alarm"
+                    android:visibility="gone"
+                    app:tint="@color/text_light"
+                    tools:visibility="visible" />
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnWatchLive"
+                style="@style/Widget.Trama.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/tv_watch_live"
+                android:visibility="gone"
+                tools:ignore="DuplicateSpeakableTextCheck,TextContrastCheck"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/progressSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/progressStartTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp"
+                    tools:text="18:05" />
+
+                <TextView
+                    android:id="@+id/progressEndTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:gravity="end"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11sp"
+                    tools:text="18:25" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/programProgress"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_marginTop="4dp"
+                android:max="100"
+                android:progress="0"
+                android:progressBackgroundTint="#33FFFFFF"
+                android:progressTint="@color/clr_primary" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

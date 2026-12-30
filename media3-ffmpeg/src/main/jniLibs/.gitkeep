@@ -1,0 +1,3 @@
+# libffmpegJNI.so (una por ABI) la produce .github/workflows/build-media3-ffmpeg.yml y se
+# coloca aqui en <abi>/. El modulo compila sin ellas; FfmpegLibrary.isAvailable() = false.
+# Al añadir las .so, cambiar tambien src/main/jni/README-TRAMA.md con el SHA del run.

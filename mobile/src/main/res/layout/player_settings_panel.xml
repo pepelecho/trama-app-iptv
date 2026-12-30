@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/playerSettingsPanel"
+    android:layout_width="280dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_player_dark_translucent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_medium"
+        android:text="@string/player_settings"
+        android:textColor="@color/text_light"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/settingsOptionAspect"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_player_menu_item"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="44dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        app:drawableStartCompat="@drawable/ph_aspect"
+        app:drawableTint="@color/player_accent"
+        android:drawablePadding="16dp"
+        android:fontFamily="@font/fira_sans_regular"
+        android:text="@string/player_menu_aspect"
+        android:textColor="@color/text_light"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/settingsOptionVideo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_player_menu_item"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="44dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        app:drawableStartCompat="@drawable/ph_video"
+        app:drawableTint="@color/player_accent"
+        android:drawablePadding="16dp"
+        android:fontFamily="@font/fira_sans_regular"
+        android:text="@string/player_menu_video"
+        android:textColor="@color/text_light"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/settingsOptionAudio"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_player_menu_item"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="44dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        app:drawableStartCompat="@drawable/ph_audio"
+        app:drawableTint="@color/player_accent"
+        android:drawablePadding="16dp"
+        android:fontFamily="@font/fira_sans_regular"
+        android:text="@string/player_menu_audio"
+        android:textColor="@color/text_light"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/settingsOptionAudioDelay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_player_menu_item"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="44dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        app:drawableStartCompat="@drawable/ph_audio_delay"
+        app:drawableTint="@color/player_accent"
+        android:drawablePadding="16dp"
+        android:fontFamily="@font/fira_sans_regular"
+        android:text="@string/player_audio_delay"
+        android:textColor="@color/text_light"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/settingsOptionSubtitleDelay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_player_menu_item"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="44dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        app:drawableStartCompat="@drawable/ph_closed_captioning"
+        app:drawableTint="@color/player_accent"
+        android:drawablePadding="16dp"
+        android:fontFamily="@font/fira_sans_regular"
+        android:text="@string/player_subtitle_delay"
+        android:textColor="@color/text_light"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/settingsOptionSleep"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_player_menu_item"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="44dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        app:drawableStartCompat="@drawable/ph_clock"
+        app:drawableTint="@color/player_accent"
+        android:drawablePadding="16dp"
+        android:fontFamily="@font/fira_sans_regular"
+        android:text="@string/player_sleep_timer"
+        android:textColor="@color/text_light"
+        android:textSize="16sp" />
+
+</LinearLayout>

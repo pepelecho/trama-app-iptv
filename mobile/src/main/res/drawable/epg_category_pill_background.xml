@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pill de la botonera de categorías (EpgCategoryAdapter/EpgGuideFragment): el foco D-pad (el
+     botón sobre el que se está navegando ahora mismo) manda sobre "activated" y se pinta en verde
+     sólido sin borde; "activated" sin foco marca la categoría en uso (gris claro); el resto, gris
+     oscuro. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/epg_category_pill_focused_bg" />
+            <stroke android:width="1dp" android:color="#46A46A" />
+            <corners android:radius="@dimen/epg_category_pill_radius" />
+        </shape>
+    </item>
+    <item android:state_activated="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/epg_category_pill_activated_bg" />
+            <corners android:radius="@dimen/epg_category_pill_radius" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/epg_category_pill_inactive_bg" />
+            <stroke android:width="1dp" android:color="@color/epg_category_pill_stroke" />
+            <corners android:radius="@dimen/epg_category_pill_radius" />
+        </shape>
+    </item>
+</selector>

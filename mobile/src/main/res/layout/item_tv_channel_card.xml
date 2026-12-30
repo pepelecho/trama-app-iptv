@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/tv_channel_card_width"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:orientation="vertical"
+    android:padding="6dp"
+    android:focusable="true">
+
+    <!-- El foco solo debe resaltar el contenedor del logo, no toda la tarjeta. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tv_channel_logo_box_height"
+        android:background="@drawable/bg_tv_channel_logo_box"
+        android:duplicateParentState="true"
+        android:foreground="@drawable/bg_tv_channel_card_focus_selector">
+
+        <ImageView
+            android:id="@+id/channelLogo"
+            android:layout_width="@dimen/tv_channel_logo_size"
+            android:layout_height="@dimen/tv_channel_logo_size"
+            android:layout_gravity="center"
+            android:contentDescription="@string/slider_image"
+            android:scaleType="fitCenter" />
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:background="#333">
+
+        <View
+            android:id="@+id/channelProgressFill"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/progress_fill_live" />
+
+    </FrameLayout>
+
+    <!-- Marquee vía isSelected en código; no focusable para no robar el D-pad al root. -->
+    <TextView
+        android:id="@+id/channelTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:ellipsize="marquee"
+        android:focusable="false"
+        android:fontFamily="@font/fira_sans_regular"
+        android:gravity="center"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:maxLines="1"
+        android:scrollHorizontally="true"
+        android:singleLine="true"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/tv_channel_card_text_size" />
+
+    <TextView
+        android:id="@+id/channelTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="#B0B0B0"
+        android:textSize="@dimen/tv_channel_card_time_text_size" />
+
+</LinearLayout>

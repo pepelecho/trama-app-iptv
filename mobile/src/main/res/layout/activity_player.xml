@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No se convierte a <merge>: playerRoot se referencia por id en PlayerActivity.kt
+     (PlayerInsetHelper, PlaybackErrorOverlay) — un <merge> no tiene vista propia que referenciar. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/playerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:ignore="MergeRootFrame">
+
+    <!-- Zona de vídeo: pantalla completa en horizontal; en vertical (solo móvil) ocupa un 16:9
+         arriba y el panel gris de abajo muestra la información (ver PlayerActivity.applyLayoutMode).
+         Los paneles de ajustes/canales/info quedan fuera, a pantalla completa. -->
+    <FrameLayout
+        android:id="@+id/playerVideoArea"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="top">
+
+        <!-- V-6.x FASE 2E — el árbol de LibVLC (VLCVideoLayout, crea SurfaceViews nativas al inflarse)
+             solo se infla si el motor activo es LibVLC (ver PlayerActivity.onCreate). Con Media3 el
+             ViewStub queda sin inflar y el vídeo va por media3AspectFrame/media3Surface. -->
+        <ViewStub
+            android:id="@+id/videoLayoutStub"
+            android:layout="@layout/player_vlc_video_host"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:inflatedId="@+id/videoLayout" />
+
+        <!-- V-6: salida de vídeo del motor Media3 (IptvPlaybackEngine). Oculta salvo que el motor
+             activo sea MEDIA3; LibVLC sigue usando videoLayout. La AspectRatioFrameLayout (media3-ui)
+             mantiene la relación de aspecto del contenido: IptvPlaybackEngine ajusta su resizeMode y
+             aspectRatio según AspectRatioMode. -->
+        <androidx.media3.ui.AspectRatioFrameLayout
+            android:id="@+id/media3AspectFrame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:visibility="gone">
+
+            <SurfaceView
+                android:id="@+id/media3Surface"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+        </androidx.media3.ui.AspectRatioFrameLayout>
+
+        <!-- Último fotograma durante zap: tapa el negro de LibVLC hasta el Vout del nuevo canal. -->
+        <ImageView
+            android:id="@+id/zapFrameHold"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+
+        <!-- V-6.x FASE 2C: tapa el ÚLTIMO frame del canal anterior con NEGRO durante la transición de
+             zapping con el motor Media3 (la SurfaceView conserva su último buffer hasta que llega un
+             frame nuevo). Se muestra al pedir la reproducción del canal nuevo y se oculta al primer
+             frame válido (PlayerEvent.FirstFrameRendered). Por encima de la SurfaceView pero por debajo
+             del loader / OSD / overlay de error. No afecta a LibVLC (usa su propio zapFrameHold). -->
+        <View
+            android:id="@+id/media3ZapBlackout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/black"
+            android:visibility="gone" />
+
+        <!-- SUB-1: subtítulos del motor Media3. Por encima del vídeo y del blackout de zap, por debajo
+             del loader / OSD / overlay de error. LibVLC pinta los suyos en su superficie (esta vista
+             queda GONE con LibVLC). -->
+        <androidx.media3.ui.SubtitleView
+            android:id="@+id/media3Subtitles"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <com.trama.trama.ui.widgets.LoadingDotsView
+            android:id="@+id/loadingIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@android:color/transparent"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/reconnectOverlay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="#CC000000"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:visibility="gone">
+
+            <com.trama.trama.ui.widgets.LoadingDotsView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:id="@+id/reconnectText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@android:color/white"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+
+        <!-- CAMBIO 1 (auditoría "atasco en frío", 2026-09-15): ViewStub en vez de include; este
+             panel es un caso de error, casi nunca se usa en una sesión normal. No hay que pagar su
+             inflación completa (94 líneas de XML) en cada setContentView(). Ver PlaybackErrorOverlay,
+             que ahora infla el stub perezosamente en su primer show(). android:inflatedId conserva el
+             mismo id (@id/playbackErrorOverlay) que ya usan PlayerActivity/PlaybackErrorOverlay, así
+             que ningún findViewById existente necesita cambiar de destino. -->
+        <ViewStub
+            android:id="@+id/playbackErrorOverlayStub"
+            android:layout="@layout/player_playback_error_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:inflatedId="@+id/playbackErrorOverlay" />
+
+        <View
+            android:id="@+id/osdScrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#99000000"
+            android:clickable="true"
+            android:focusable="false"
+            android:visibility="gone" />
+
+        <!-- osd_bottom NO se convierte a ViewStub: se probó (2026-09-16) y se descartó con evidencia
+             directa. PlayerActivity.onCreate llama incondicionalmente a
+             overlay.showChannelInfoHintTv() en TV (líneas ~373-374), que muestra osdBottom casi de
+             inmediato como parte del propio diseño de producto (aviso de canal al abrir, antes de
+             cualquier pulsación). Convertirlo a ViewStub no cambia CUÁNDO se infla en la práctica
+             (sigue siendo durante onCreate, vía ese mismo método): solo añade riesgo sin beneficio
+             medible. Ver auditoría player-cold-start-forensics. -->
+        <include
+            android:id="@+id/osdBottomContainer"
+            layout="@layout/player_osd_bottom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/zapHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="48dp"
+            android:background="@drawable/bg_player_panel"
+            android:fontFamily="@font/fira_sans_medium"
+            android:paddingStart="20dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="10dp"
+            android:textColor="@color/text_light"
+            android:textSize="18sp"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnPortraitFullscreen"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_portrait_fullscreen"
+            android:contentDescription="@string/player_fullscreen"
+            android:padding="20dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ph_arrows_out"
+            android:visibility="gone"
+            app:tint="@android:color/white" />
+
+    </FrameLayout>
+
+    <!-- Panel gris del modo vertical: canal, programa y descripción. -->
+    <include
+        android:id="@+id/playerPortraitPanel"
+        layout="@layout/player_portrait_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- CAMBIO 1 completo (auditoría "atasco en frío", 2026-09-16): channel_panel solo se abre con
+         un botón/D-pad explícito; ver PlayerOverlay.channelPanel (getter perezoso) y
+         PlayerOverlay.setChannels() (Cambio 3, ya usa isChannelPanelInflated() para no forzar la
+         inflación solo por comprobar visibilidad). -->
+    <ViewStub
+        android:id="@+id/channelPanelContainerStub"
+        android:layout="@layout/player_channel_panel"
+        android:layout_width="320dp"
+        android:layout_height="match_parent"
+        android:inflatedId="@+id/channelPanelContainer" />
+
+
+
+    <!-- info_panel: solo se abre con DERECHA/Info (ver PlayerOverlay.showProgramInfoPanel /
+         bindProgramInfoPanel, ya gateado por activeMenu==PROGRAM_INFO). -->
+    <ViewStub
+        android:id="@+id/infoPanelContainerStub"
+        android:layout="@layout/player_info_panel"
+        android:layout_width="320dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:inflatedId="@+id/infoPanelContainer" />
+
+    <!-- track_menu: solo se abre desde los menús de audio/vídeo/subtítulos/aspecto/sleep timer
+         (ver PlayerOverlay.presentTrackMenu). -->
+    <ViewStub
+        android:id="@+id/trackMenuContainerStub"
+        android:layout="@layout/player_track_menu"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:inflatedId="@+id/trackMenuContainer" />
+
+    <!-- programInfoPanelContainer: el FrameLayout envolvente solo aportaba el tamaño 400dp/end
+         (player_program_info_panel.xml ya es match_parent/match_parent); el ViewStub reproduce
+         exactamente el mismo layout final sin el envoltorio intermedio. Nada en PlayerOverlay lo
+         usa hoy; PlayerInsetHelper ya lo consulta con findViewById(...)?.let{} (null-safe). -->
+    <ViewStub
+        android:id="@+id/programInfoPanelContainerStub"
+        android:layout="@layout/player_program_info_panel"
+        android:layout_width="400dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:inflatedId="@+id/programInfoPanelContainer" />
+
+    <!-- settings_panel: solo se abre desde el botón de Ajustes del OSD (ver
+         PlayerOverlay.showSettingsPanel). -->
+    <ViewStub
+        android:id="@+id/settingsPanelContainerStub"
+        android:layout="@layout/player_settings_panel"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:inflatedId="@+id/settingsPanelContainer" />
+
+    <!-- sync_delay_panel: solo se abre desde Ajustes > Audio/Subtítulos > Delay (ver
+         PlayerOverlay.showAudioDelayPanel/showSubtitleDelayPanel). -->
+    <ViewStub
+        android:id="@+id/syncDelayPanelContainerStub"
+        android:layout="@layout/player_sync_delay_panel"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:inflatedId="@+id/syncDelayPanelContainer" />
+
+</FrameLayout>

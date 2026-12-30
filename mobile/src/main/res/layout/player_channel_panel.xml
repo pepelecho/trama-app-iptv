@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/playerChannelPanel"
+    android:layout_width="320dp"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_player_panel"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/channelCategoryPrev"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="@dimen/player_channel_arrow_size"
+            android:minHeight="@dimen/player_channel_arrow_size"
+            android:fontFamily="@font/fira_sans_medium"
+            android:text="@string/tv_channel_panel_prev_glyph"
+            android:textColor="@color/text_light"
+            android:textSize="@dimen/player_channel_arrow_text"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/channelCategoryLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/fira_sans_medium"
+            android:gravity="center_horizontal"
+            android:maxLines="1"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="@string/tv_all_channels"
+            android:textColor="@color/text_light"
+            android:textSize="18sp"
+            tools:text="Todos los canales" />
+
+        <TextView
+            android:id="@+id/channelCategoryNext"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="@dimen/player_channel_arrow_size"
+            android:minHeight="@dimen/player_channel_arrow_size"
+            android:fontFamily="@font/fira_sans_medium"
+            android:text="@string/tv_channel_panel_next_glyph"
+            android:textColor="@color/text_light"
+            android:textSize="@dimen/player_channel_arrow_text"
+            android:gravity="center" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="8dp"
+        android:background="#33FFFFFF" />
+
+    <TextView
+        android:id="@+id/channelListSection"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_medium"
+        android:paddingBottom="8dp"
+        android:textColor="@color/clr_primary"
+        android:textSize="14sp"
+        android:visibility="gone"
+        tools:text="Inicio"
+        tools:visibility="visible" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/channelList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingBottom="8dp" />
+
+</LinearLayout>

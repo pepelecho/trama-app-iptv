@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_tv_dialog_surface"
+    android:minWidth="420dp"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvTvChoiceTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_semibold"
+        android:textColor="@color/text_light"
+        android:textSize="20sp"
+        tools:text="Destino del respaldo" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvTvChoiceOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        tools:itemCount="2"
+        tools:listitem="@layout/item_tv_settings_choice" />
+</LinearLayout>

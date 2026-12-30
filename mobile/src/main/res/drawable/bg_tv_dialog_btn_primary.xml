@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botón principal DENTRO de los diálogos de TV: siempre con el degradado verde de la Guía; con foco
+     lleva encima una capa blanca translúcida (tv_dialog_focus_veil). Mismas esquinas que el secundario. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <gradient android:angle="0" android:endColor="@color/epg_selection_gradient_end" android:startColor="@color/epg_selection_fill" />
+                    <corners android:radius="10dp" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/tv_dialog_focus_veil" />
+                    <corners android:radius="10dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="0" android:endColor="@color/epg_selection_gradient_end" android:startColor="@color/epg_selection_fill" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+</selector>

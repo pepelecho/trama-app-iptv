@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_tv_guide_dialog"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <ImageView
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center_horizontal"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_alarm_fill"
+        app:tint="@color/clr_primary" />
+
+    <TextView
+        android:id="@+id/tvReminderSetupTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/fira_sans_semibold"
+        android:gravity="center"
+        android:text="@string/reminder_reliability_title"
+        android:textColor="@color/text_light"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/tvReminderSetupIntro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/fira_sans_regular"
+        android:gravity="center"
+        android:lineSpacingExtra="3dp"
+        android:text="@string/reminder_reliability_intro"
+        android:textColor="@color/text_body"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tvReminderSetupPendingHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/fira_sans_medium"
+        android:text="@string/reminder_reliability_pending_header"
+        android:textColor="@color/text_light"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:id="@+id/issuesContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/issueNotifications"
+            layout="@layout/item_reminder_reliability_issue"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <include
+            android:id="@+id/issueExactAlarms"
+            layout="@layout/item_reminder_reliability_issue"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <include
+            android:id="@+id/issueBattery"
+            layout="@layout/item_reminder_reliability_issue"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <include
+            android:id="@+id/issueAutostart"
+            layout="@layout/item_reminder_reliability_issue"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvReminderSetupOemNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_warning_banner"
+        android:fontFamily="@font/fira_sans_regular"
+        android:lineSpacingExtra="3dp"
+        android:padding="12dp"
+        android:textColor="@color/warning_text"
+        android:textSize="13sp"
+        android:visibility="gone"
+        tools:text="En Xiaomi/Redmi conviene activar también el inicio automático."
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/tvReminderSetupProgress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/fira_sans_medium"
+        android:gravity="center"
+        android:textColor="@color/text_muted"
+        android:textSize="13sp"
+        tools:text="Paso 1 de 3" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnReminderSetupPrimary"
+        style="@style/Widget.Trama.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/reminder_reliability_notifications_button"
+        tools:ignore="TextContrastCheck" />
+
+    <TextView
+        android:id="@+id/btnReminderSetupLater"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/fira_sans_medium"
+        android:padding="8dp"
+        android:text="@string/reminder_reliability_later_button"
+        android:textColor="@color/text_muted"
+        android:textSize="14sp" />
+
+</LinearLayout>

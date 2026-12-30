@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capa base del scrim lateral del menú (la usa gradient_tv_rail_expanded.xml).
+     Gradiente lineal horizontal MULTI-PARADA para una transición cinematográfica: meseta
+     oscura casi plana tras los textos del menú y cola de desvanecimiento decelerada, sin
+     "corte" ni frontera vertical perceptible. El gradiente va de x=0 a x=300 dentro de un
+     viewport de 420; a partir de 300 queda fijado en transparente (misma ventana de 300dp
+     que antes — no se ensancha). Opacidad máxima 50% (#80): negro suave y translúcido; el desenfoque de cristal (TvMenuBackdropBlur) separa el texto del fondo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="420dp"
+    android:height="24dp"
+    android:viewportWidth="420"
+    android:viewportHeight="24">
+    <path android:pathData="M0,0 L420,0 L420,24 L0,24 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="330"
+                android:endY="0">
+                <item android:offset="0.0000" android:color="#80000000" />
+                <item android:offset="0.0500" android:color="#80000000" />
+                <item android:offset="0.1000" android:color="#80000000" />
+                <item android:offset="0.1500" android:color="#80000000" />
+                <item android:offset="0.2000" android:color="#80000000" />
+                <item android:offset="0.2500" android:color="#80000000" />
+                <item android:offset="0.3000" android:color="#80000000" />
+                <item android:offset="0.3500" android:color="#80000000" />
+                <item android:offset="0.4000" android:color="#7D000000" />
+                <item android:offset="0.4500" android:color="#77000000" />
+                <item android:offset="0.5000" android:color="#6D000000" />
+                <item android:offset="0.5500" android:color="#60000000" />
+                <item android:offset="0.6000" android:color="#51000000" />
+                <item android:offset="0.6500" android:color="#40000000" />
+                <item android:offset="0.7000" android:color="#2F000000" />
+                <item android:offset="0.7500" android:color="#20000000" />
+                <item android:offset="0.8000" android:color="#13000000" />
+                <item android:offset="0.8500" android:color="#09000000" />
+                <item android:offset="0.9000" android:color="#03000000" />
+                <item android:offset="0.9500" android:color="#00000000" />
+                <item android:offset="1.0000" android:color="#00000000" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

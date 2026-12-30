@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Continuar / Finalizar del asistente en TV: verde TRAMA en reposo; con el foco, fondo blanco liso
+     y texto oscuro (igual que el resto de botones verdes claros; ver tv_primary_btn_text). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/stream_button_tint" />
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+</selector>

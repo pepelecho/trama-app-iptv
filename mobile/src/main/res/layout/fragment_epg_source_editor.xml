@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/accordion_section_padding_horizontal"
+            android:paddingTop="12dp"
+            android:paddingBottom="16dp">
+
+            <TextView
+                style="@style/PlaylistForm.FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:labelFor="@id/etEpgName"
+                android:text="@string/editor_epg_name" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/form_field_spacing"
+                style="@style/TramaTextField.Container">
+
+                <EditText
+                    android:id="@+id/etEpgName"
+                    style="@style/TramaTextField.Input"
+                    android:hint="@string/editor_epg_name_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    tools:ignore="LabelFor,TouchTargetSizeCheck" />
+
+                <ImageView
+                    style="@style/TramaTextField.Icon"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_rename"
+                    app:tint="#D5D5D5" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/PlaylistForm.FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:labelFor="@id/etEpgUrl"
+                android:text="@string/editor_epg_url" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/form_field_spacing"
+                style="@style/TramaTextField.Container">
+
+                <EditText
+                    android:id="@+id/etEpgUrl"
+                    style="@style/TramaTextField.Input"
+                    android:hint="@string/form_epg_url_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="textUri"
+                    android:maxLines="2"
+                    tools:ignore="LabelFor,TouchTargetSizeCheck" />
+
+                <ImageView
+                    style="@style/TramaTextField.Icon"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_url"
+                    app:tint="#D5D5D5" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/PlaylistForm.FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:labelFor="@+id/spEpgUpdateInterval"
+                android:text="@string/editor_epg_update_interval" />
+
+            <Spinner
+                android:id="@+id/spEpgUpdateInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/form_field_spacing"
+                android:background="@null"
+                android:popupBackground="@color/spinner_dropdown_background_dark"
+                android:spinnerMode="dropdown"
+                app:backgroundTint="@null"
+                tools:ignore="TouchTargetSizeCheck" />
+
+            <TextView
+                style="@style/PlaylistForm.FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:labelFor="@+id/spEpgCacheRetention"
+                android:text="@string/editor_epg_cache_retention" />
+
+            <Spinner
+                android:id="@+id/spEpgCacheRetention"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/form_field_spacing"
+                android:background="@null"
+                android:popupBackground="@color/spinner_dropdown_background_dark"
+                android:spinnerMode="dropdown"
+                app:backgroundTint="@null"
+                tools:ignore="TouchTargetSizeCheck" />
+
+            <TextView
+                style="@style/PlaylistForm.FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:labelFor="@+id/spEpgTimeShift"
+                android:text="@string/editor_epg_timeshift" />
+
+            <Spinner
+                android:id="@+id/spEpgTimeShift"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/form_field_spacing"
+                android:background="@null"
+                android:popupBackground="@color/spinner_dropdown_background_dark"
+                android:spinnerMode="dropdown"
+                app:backgroundTint="@null"
+                tools:ignore="TouchTargetSizeCheck" />
+
+            <TextView
+                android:id="@+id/tvEpgError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_error_banner"
+                android:fontFamily="@font/fira_sans_regular"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="8dp"
+                android:textColor="#FF7070"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_editor_actions"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/tvDelete"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:fontFamily="@font/fira_sans_medium"
+            android:gravity="center"
+            android:paddingVertical="12dp"
+            android:text="@string/wizard_delete"
+            android:textAlignment="center"
+            android:textColor="@color/btn_danger"
+            android:textSize="15sp"
+            android:visibility="gone"
+            tools:ignore="TextContrastCheck"
+            tools:visibility="visible" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="3">
+
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_btn_primary"
+                android:fontFamily="@font/fira_sans_semibold"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:stateListAnimator="@null"
+                android:text="@string/wizard_save"
+                android:textAllCaps="false"
+                android:textColor="@color/tv_primary_btn_text"
+                android:textSize="14sp"
+                app:backgroundTint="@null"
+                tools:ignore="TextContrastCheck" />
+
+            <ProgressBar
+                android:id="@+id/saveProgress"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/white"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

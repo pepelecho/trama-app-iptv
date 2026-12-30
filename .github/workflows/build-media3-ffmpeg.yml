@@ -1,0 +1,162 @@
+# Compila `libffmpegJNI.so` para el módulo :media3-ffmpeg (extensión FFmpeg de Media3).
+# AUDIO (vendorizado del tag oficial 1.11.0) + VÍDEO H.264/HEVC (V-4) + MPEG-1/2 (V-5.2),
+# código propio de Trama.
+# FFmpeg release/6.0 ESTÁTICO, LGPL v2.1+ (SIN --enable-gpl, SIN --enable-nonfree).
+#
+# Se lanza a mano: Actions -> "Build media3-ffmpeg" -> Run workflow.
+# Salida: artefacto "media3-ffmpeg-jniLibs" con <abi>/libffmpegJNI.so
+#   -> copiar a  media3-ffmpeg/src/main/jniLibs/<abi>/  y anotar el run en
+#      media3-ffmpeg/src/main/jni/README-TRAMA.md.
+#
+# `ffmpeg_jni.cc` (audio) se usa VERBATIM del tag 1.11.0. `build_ffmpeg.sh` y `CMakeLists.txt`
+# llevan cambios V-4 de Trama (swscale + parsers/decoders de vídeo + ffmpeg_video_jni.cc).
+# Este workflow solo los orquesta en CI. No es soportado compilar esto en Windows.
+
+name: Build media3-ffmpeg
+
+on:
+  workflow_dispatch:
+    inputs:
+      arches:
+        description: "ABIs a compilar"
+        type: choice
+        default: "all"
+        options: ["all", "arm64"]
+
+env:
+  FFMPEG_REF: release/6.0
+  NDK_VERSION: "26.3.11579264"   # r26b — la versión con la que la extensión oficial está probada
+  ANDROID_ABI_LEVEL: "21"        # API mínima del build nativo (<= minSdk 26). Valor del README oficial.
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout Trama
+        uses: actions/checkout@v4
+
+      - name: Install host deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nasm yasm pkg-config ninja-build file
+
+      - name: Install NDK r26b
+        run: |
+          set -eux
+          yes | "${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --install "ndk;${NDK_VERSION}" >/dev/null
+          NDK="${ANDROID_SDK_ROOT}/ndk/${NDK_VERSION}"
+          test -d "$NDK"
+          echo "NDK_PATH=$NDK" >> "$GITHUB_ENV"
+          "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/clang" --version | head -1
+
+      - name: Fetch FFmpeg ${{ env.FFMPEG_REF }}
+        run: |
+          set -eux
+          DEST="media3-ffmpeg/src/main/jni/ffmpeg"
+          rm -rf "$DEST"
+          git clone --depth 1 --branch "$FFMPEG_REF" https://github.com/FFmpeg/FFmpeg.git "$DEST"
+          ( cd "$DEST" && git log -1 --oneline )
+
+      - name: Build FFmpeg static libs (build_ffmpeg.sh)
+        run: |
+          set -eux
+          FFMPEG_MODULE_PATH="$(pwd)/media3-ffmpeg/src/main"
+          case "${{ inputs.arches }}" in
+            arm64) EDIT_SINGLE_ABI=1 ;;
+            *)     EDIT_SINGLE_ABI=0 ;;
+          esac
+          # Decoders de AUDIO (mapeo de FfmpegLibrary.getCodecName para la cobertura IPTV pedida):
+          # AAC, MP3, AC3, E-AC3(+JOC=eac3), TrueHD, DTS/DTS-HD/DTS-Express(=dca), Vorbis, Opus,
+          # AMR-NB/WB, FLAC, ALAC, G.711 A-law/µ-law.
+          # + V-4:   decoders de VÍDEO h264 y hevc.
+          # + V-5.2: decoders de VÍDEO mpeg1video y mpeg2video (broadcast MPEG-1/2; el Pixel de
+          #          pruebas no tiene decoder MPEG-2 de MediaCodec). build_ffmpeg.sh añade el parser
+          #          mpegvideo automáticamente. MPEG-2 es 8-bit YUV420P → JNI actual sin cambios.
+          # + V-5.3: decoder de VÍDEO vp9 nativo de FFmpeg (Fase A: solo compilar/cablear; NO es
+          #          fallback automático de AUTO todavía — FfmpegVideoSupport sigue rechazando VP9).
+          #          build_ffmpeg.sh añade el parser vp9. VP9 Profile 0 es 8-bit YUV420P → JNI sin
+          #          cambios; Profile 2 (10-bit) lo rechaza el JNI, igual que HEVC Main10 (V-6).
+          ENABLED_DECODERS=(vorbis opus flac alac mp3 aac ac3 eac3 dca truehd amrnb amrwb pcm_mulaw pcm_alaw h264 hevc mpeg1video mpeg2video vp9)
+          chmod +x "${FFMPEG_MODULE_PATH}/jni/build_ffmpeg.sh"
+          cd "${FFMPEG_MODULE_PATH}/jni"
+          ./build_ffmpeg.sh \
+            "${FFMPEG_MODULE_PATH}" "${NDK_PATH}" "linux-x86_64" "${ANDROID_ABI_LEVEL}" \
+            "${ENABLED_DECODERS[@]}"
+          echo "--- static libs producidas ---"
+          find ffmpeg/android-libs -name '*.a' -printf '%p  %k KB\n'
+          echo "--- decoders de vídeo compilados ---"
+          # FFmpeg >= 5.1 mueve los CONFIG_*_DECODER / CONFIG_*_PARSER a config_components.h
+          # (config.h solo conserva la config general). Se comprueban ambos por robustez.
+          FFCONF="ffmpeg/config_components.h ffmpeg/config.h"
+          for d in H264 HEVC MPEG1VIDEO MPEG2VIDEO VP9; do
+            if grep -qhs "define CONFIG_${d}_DECODER 1" $FFCONF; then
+              echo "  ${d}_DECODER = 1"
+            else
+              echo "ERROR: decoder ${d} NO compilado"; exit 1
+            fi
+          done
+          for p in MPEGVIDEO VP9; do
+            grep -qhs "define CONFIG_${p}_PARSER 1" $FFCONF \
+              || { echo "ERROR: parser ${p} NO compilado"; exit 1; }
+          done
+
+      - name: Build libffmpegJNI.so (CMakeLists.txt VERBATIM)
+        run: |
+          set -eux
+          case "${{ inputs.arches }}" in
+            arm64) ABIS="arm64-v8a" ;;
+            *)     ABIS="arm64-v8a armeabi-v7a x86_64 x86" ;;
+          esac
+          JNI_DIR="$(pwd)/media3-ffmpeg/src/main/jni"
+          OUT="$(pwd)/out/jniLibs"
+          TOOLCHAIN="${NDK_PATH}/build/cmake/android.toolchain.cmake"
+          STRIP="${NDK_PATH}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
+          for ABI in $ABIS; do
+            cmake -S "$JNI_DIR" -B "build/$ABI" -G Ninja \
+              -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN" \
+              -DANDROID_ABI="$ABI" \
+              -DANDROID_PLATFORM="android-${ANDROID_ABI_LEVEL}" \
+              -DANDROID_STL=c++_static \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384"
+            cmake --build "build/$ABI"
+            mkdir -p "$OUT/$ABI"
+            cp "build/$ABI/libffmpegJNI.so" "$OUT/$ABI/libffmpegJNI.so"
+            "$STRIP" --strip-unneeded "$OUT/$ABI/libffmpegJNI.so"
+          done
+
+      - name: Verify
+        run: |
+          set -eux
+          READELF="${NDK_PATH}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          NM="${NDK_PATH}/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm"
+          FAIL=0
+          for f in $(find out/jniLibs -name 'libffmpegJNI.so'); do
+            echo "=== $f ==="
+            ls -la "$f"; file "$f"
+            "$READELF" -d "$f" | grep NEEDED || true
+            if "$READELF" -d "$f" | grep -qE 'NEEDED.*lib(av|sw)[a-z]+\.so'; then
+              echo "ERROR: $f enlaza FFmpeg dinámico (debe ser estático)"; FAIL=1
+            fi
+            N=$("$NM" -D "$f" 2>/dev/null | grep -c 'Java_androidx_media3_decoder_ffmpeg' || true)
+            echo "símbolos JNI androidx.media3.decoder.ffmpeg: $N (esperado > 0)"
+            [ "$N" -gt 0 ] || FAIL=1
+            NV=$("$NM" -D "$f" 2>/dev/null | grep -c 'FfmpegVideoDecoder' || true)
+            echo "símbolos JNI de vídeo (FfmpegVideoDecoder_*): $NV (esperado > 0 — V-4)"
+            [ "$NV" -gt 0 ] || FAIL=1
+            # 2026-10-02: modo de pintado RGBA para el emulador (gfxstream compone YV12 en verde).
+            if "$NM" -D "$f" 2>/dev/null | grep -q 'FfmpegVideoDecoder_ffmpegVideoSetRenderMode'; then
+              echo "símbolo ffmpegVideoSetRenderMode: OK"
+            else
+              echo "ERROR: falta ffmpegVideoSetRenderMode (ffmpeg_video_jni.cc desactualizado)"; FAIL=1
+            fi
+          done
+          [ "$FAIL" -eq 0 ] || exit 1
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: media3-ffmpeg-jniLibs
+          path: out/jniLibs/
+          if-no-files-found: error

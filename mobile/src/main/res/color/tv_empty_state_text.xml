@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texto de los estados vacíos enfocables de TV ("No hay eventos disponibles", "No hay
+     grabaciones aún"). El foco NO dibuja borde ni fondo: la única señal de que el cursor está
+     aquí es que el texto pasa de gris a blanco. Discreto, pero el cursor nunca "desaparece". -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/text_light" android:state_focused="true" />
+    <item android:color="#CCCCCC" />
+</selector>

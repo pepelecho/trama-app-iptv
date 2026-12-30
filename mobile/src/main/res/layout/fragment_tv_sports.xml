@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSports"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingTop="@dimen/tv_sports_list_top_padding"
+        android:paddingBottom="@dimen/tv_content_vertical_padding"
+        android:visibility="gone"
+        tools:listitem="@layout/item_tv_sports_row"
+        tools:visibility="visible" />
+
+    <com.trama.trama.ui.widgets.LoadingDotsView
+        android:id="@+id/sportsLoading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <!-- Estado vacío / aviso: mismo aspecto que el de Grabaciones (texto centrado enfocable; el foco
+         solo lo aclara, ver tv_empty_state_text). -->
+    <TextView
+        android:id="@+id/sportsMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginStart="48dp"
+        android:layout_marginEnd="48dp"
+        android:defaultFocusHighlightEnabled="false"
+        android:focusable="true"
+        android:fontFamily="@font/fira_sans_medium"
+        android:gravity="center"
+        android:paddingHorizontal="28dp"
+        android:paddingVertical="20dp"
+        android:textColor="@color/tv_empty_state_text"
+        android:textSize="16sp"
+        android:visibility="gone"
+        tools:text="@string/sports_disabled"
+        tools:visibility="visible" />
+
+    <!-- "Reintentar" cuando la carga de Deportes falla (solo visible en ese estado de error). -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/sportsRetryButton"
+        style="@style/Widget.MaterialComponents.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="150dp"
+        android:focusable="true"
+        android:text="@string/sports_retry"
+        android:visibility="gone" />
+
+</FrameLayout>

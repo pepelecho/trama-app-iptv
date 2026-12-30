@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Navegador genérico de carpetas/archivos (FileBrowserDialog): SMB y almacenamiento local, modo
+     "elegir carpeta" (botón Usar esta carpeta) o "elegir archivo" (OK sobre el archivo). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_tv_dialog_surface"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvFileBrowserTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_semibold"
+        android:textColor="@color/text_light"
+        android:textSize="18sp"
+        tools:text="Seleccionar carpeta" />
+
+    <TextView
+        android:id="@+id/tvFileBrowserPath"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/fira_sans_regular"
+        android:textColor="@color/text_muted"
+        android:textSize="13sp"
+        tools:text="/storage/emulated/0/Movies" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/fileBrowserList"
+        android:layout_width="match_parent"
+        android:layout_height="280dp"
+        android:layout_marginTop="12dp"
+        android:overScrollMode="never"
+        tools:listitem="@layout/item_smb_browse_entry" />
+
+    <TextView
+        android:id="@+id/tvFileBrowserEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/fira_sans_regular"
+        android:text="@string/dialog_smb_file_picker_empty"
+        android:textColor="@color/text_muted"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/fileBrowserLoading"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFileBrowserBack"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_smb_folder_picker_back"
+            android:textColor="@color/text_light" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFileBrowserCancel"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@android:string/cancel"
+            android:textColor="@color/text_light" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFileBrowserSelect"
+            style="@style/Widget.Trama.Button.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/dialog_smb_folder_picker_select" />
+    </LinearLayout>
+</LinearLayout>

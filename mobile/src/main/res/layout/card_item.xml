@@ -1,0 +1,46 @@
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_view"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="12dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="4dp">
+
+    <!-- Usamos un RelativeLayout para poder alinear los elementos -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="179dp"
+        android:padding="16dp">
+
+        <!-- Icono alineado a la esquina superior derecha -->
+        <ImageView
+            android:id="@+id/card_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentEnd="true"
+            android:contentDescription="@string/trophy_or_sport"
+            android:scaleType="fitCenter"
+            android:src="@drawable/trophy"
+            app:tint="#fff" /> <!-- Coloca el recurso de tu imagen aquí -->
+
+        <!-- Texto centrado -->
+        <TextView
+            android:id="@+id/card_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/card_icon"
+            android:layout_centerInParent="true"
+            android:layout_marginTop="25dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/card_text"
+            android:fontFamily="@font/fira_sans_extrabold"
+            android:textColor="@android:color/white"
+            android:textAllCaps="true"
+            android:textSize="22sp" />
+
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

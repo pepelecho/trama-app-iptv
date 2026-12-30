@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="back_press_exit_time" type="id" />
+    <item name="category_row_bound_key" type="id" />
+    <item name="tag_top_bar_scrim" type="id" />
+    <item name="tag_top_bar_scrim_on" type="id" />
+</resources>

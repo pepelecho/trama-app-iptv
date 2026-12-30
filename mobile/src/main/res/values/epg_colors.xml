@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guía EPG canvas (ui/androidtv/epg): lenguaje visual "negro puro" (fase de paleta 2026-09-10):
+     fondo #000000 en toda la guía (zona de canales, barra de horas y huecos incluidos), celdas
+     gris oscuro, en emisión gris más claro, seleccionada en el verde Trama (clr_primary) con
+     acento tv_options_focus, línea de "ahora" en el azul #007BFF ya usado en "seguir viendo",
+     texto blanco. Los logos no llevan baldosa (epg_channel_tile transparente). -->
+<resources>
+    <color name="epg_background">#000000</color>
+    <color name="epg_channel_column_background">#000000</color>
+    <color name="epg_channel_tile">#00000000</color>
+    <color name="epg_channel_text">#FFFFFF</color>
+    <color name="epg_time_bar_background">#000000</color>
+    <color name="epg_time_text">#E5E7EB</color>
+    <!-- Fecha en el hueco superior izquierdo (p. ej. "mié. 10 sept."): grisácea, discreta frente a
+         las horas en blanco; mismo gris "secundario" que el resto de la app (text_muted). -->
+    <color name="epg_date_label_text">@color/text_muted</color>
+    <color name="epg_time_divider">#00000000</color>
+    <!-- Celdas de programa: mismo tono #1d1d1d para futuros y pasados ("no actuales"), con texto
+         gris claro #bebebe; la que está en emisión usa un gris ligeramente más claro para
+         distinguirse sin ser llamativa. -->
+    <color name="epg_program_background">#161618</color>
+    <color name="epg_program_stroke">#26262A</color>
+    <color name="epg_program_past_background">#161618</color>
+    <color name="epg_program_text">#F1F5F9</color>
+    <color name="epg_program_past_text">#94A3B8</color>
+    <color name="epg_program_current_fill">#232327</color>
+    <color name="epg_program_current_border">#34343A</color>
+    <!-- Programa seleccionado (cursor encima): el relleno es el mismo verde de marca que la
+         botonera cuando tiene foco (epg_focus_fill/clr_primary); el texto normal #bebebe apenas se
+         distingue sobre ese verde (luminancia casi idéntica), así que la celda seleccionada usa su
+         propio texto blanco, igual que la botonera con foco. -->
+    <color name="epg_program_selected_text">#FFFFFF</color>
+    <color name="epg_gap_background">#000000</color>
+    <!-- Hueco "Sin información" (canal sin programas, o hueco vacío dentro de una fila con
+         programas): siempre con este gris medio, se lea o no el resto de la fila con datos reales. -->
+    <color name="epg_gap_text_no_info">@color/text_muted</color>
+    <color name="epg_now_indicator">#1D9BF0</color>
+    <color name="epg_now_badge_text">#FFFFFF</color>
+    <!-- Selección (foco lógico pintado por el canvas): relleno y borde eran verdes distintos
+         (relleno = clr_primary, borde = tv_options_focus, un acento más vivo); pruebas 2026-09-14
+         de esta sesión: primero relleno propio ya no ligado a clr_primary, luego borde propio ya
+         no ligado a tv_options_focus, y ahora borde = relleno (mismo color, a petición del
+         usuario) para que la celda seleccionada se vea como un bloque sólido sin contorno
+         diferenciado. -->
+    <color name="epg_selection_fill">#157341</color>
+    <!-- Relleno SÓLIDO de la celda seleccionada de la guía (solo canvas). Distinto de epg_selection_fill,
+         que sigue siendo el inicio del degradado del carril y de los diálogos. -->
+    <color name="epg_selection_solid">#1A8049</color>
+    <!-- Degradado VERTICAL de la celda seleccionada (opción 3: arriba claro, abajo oscuro; el texto blanco conserva 4,5:1 en todo el recorrido; la opción 4 se obtiene intercambiando los dos valores): el texto blanco
+         conserva 4,5:1 o más en todo el recorrido y la hora queda sobre el tono más oscuro. -->
+    <color name="epg_selection_top">#1F8A53</color>
+    <color name="epg_selection_bottom">#1F8A53</color>
+    <color name="epg_selection_border">#46A46A</color>
+    <color name="epg_selection_gap_border">#157341</color>
+    <!-- Panel superior (programa seleccionado e inputs). -->
+    <color name="epg_header_text">#FFFFFF</color>
+    <color name="epg_header_text_secondary">#E6FFFFFF</color>
+    <!-- Encabezado en Fira Sans (antes prueba de Roboto, 2026-09-14; descripción #CCC desde 2026-12-05): fecha/hora en verde, duración y
+         descripción en un gris claro uniforme; colores propios, NO reutilizan
+         epg_header_text_secondary (la usa también popup_epg_program_description.xml, fuera del
+         encabezado) ni epg_header_text (el nombre de canal/programa no cambia de color, solo de
+         fuente). -->
+    <color name="epg_header_meta_datetime_text">#2FBF71</color>
+    <color name="epg_header_meta_duration_text">#D1D5DB</color>
+    <color name="epg_header_channel_text">#8FB8E8</color>
+    <color name="epg_header_description_text">#CCCCCC</color>
+    <color name="epg_input_text">#FFFFFF</color>
+    <!-- Botonera de categorías (EpgCategoryAdapter): gris claro para la categoría activa, gris
+         oscuro para el resto; el foco D-pad (el botón sobre el que estás navegando ahora mismo)
+         se marca con relleno verde y texto blanco, SIN borde, independientemente de si esa
+         categoría está también activa. -->
+    <color name="epg_category_pill_activated_bg">#5A5E62</color>
+    <color name="epg_category_pill_inactive_bg">#141416</color>
+    <color name="epg_focus_fill">#1DB872</color>
+    <color name="epg_category_pill_focused_bg">#17804D</color>
+    <color name="epg_category_pill_text_activated">#E5E7EB</color>
+    <color name="epg_category_pill_text_inactive">#9AA7BA</color>
+    <color name="epg_category_pill_text_focused">#FFFFFF</color>
+    <!-- Popups anclados de la guía (menú de programa futuro): gris azulado discreto, sombra en vez
+         de borde (ver EpgProgramActionsMenu, PopupWindow.elevation); el foco de cada fila usa un
+         gris azulado más claro que el fondo (no el verde de marca, que desentonaba con esta
+         paleta), mismo criterio de "el foco cambia el fondo, no lo rodea" que la botonera. -->
+    <color name="epg_popup_background">#2B2F38</color>
+    <color name="epg_popup_row_focused_bg">#3E4550</color>
+    <!-- Velo oscuro translúcido detrás de un panel a pantalla completa (descripción de programa,
+         programar grabación): atenúa el resto de la guía sin ocultarla del todo. -->
+    <color name="epg_scrim">#B3000000</color>
+    <!-- Panel "Programar grabación" (EpgScheduleRecordingMenu): filas de formulario, no opciones de
+         menú, así que el foco se marca en claro (como un campo de formulario seleccionado) en vez
+         del verde habitual; la etiqueta de canal arriba usa un tono intermedio entre el fondo del
+         panel y el de una fila con foco. -->
+    <color name="epg_schedule_row_focused_bg">#E8E8EA</color>
+    <color name="epg_schedule_row_label_focused_text">#1A1A1A</color>
+    <color name="epg_schedule_row_value_focused_text">#4A4A4A</color>
+    <color name="epg_schedule_channel_chip_bg">#3A3F4A</color>
+    <!-- Pulido visual 2026-12-03 -->
+    <color name="epg_program_time_text">#94A3B8</color>
+    <color name="epg_selection_gradient_end">#2EC17B</color>
+    <color name="epg_now_line">#801D9BF0</color>
+    <color name="epg_category_pill_stroke">#1F2124</color>
+    <color name="epg_time_tick">#4B5563</color>
+</resources>

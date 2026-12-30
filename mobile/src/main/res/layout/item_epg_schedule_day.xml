@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de un día de la semana en el editor "Repetir" del panel TV de "Programar grabación"
+     (EpgScheduleRecordingMenu): CheckedTextView con la marca de sistema, toggle manual en Kotlin
+     (fuera de un ListView de choice mode no se alterna sola al pulsar). Un CheckedTextView por
+     día, inflado 7 veces en epgScheduleRepeatDaysContainer. -->
+<CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/epgScheduleDayCheckbox"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="3dp"
+    android:background="@drawable/epg_schedule_row_background"
+    android:checkMark="?android:attr/listChoiceIndicatorMultiple"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:fontFamily="@font/fira_sans_regular"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="9dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="9dp"
+    android:textColor="@color/epg_schedule_row_value_text"
+    android:textSize="15sp" />

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grabaciones en Android TV: carril de días a la izquierda (mismo aspecto que Opciones y Mi lista)
+     y la lista de grabaciones a la derecha. La primera entrada del carril muestra todas; las demás,
+     un día cada una. OK sobre una fila abre sus acciones (reproducir / detener / eliminar). -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:paddingStart="@dimen/tv_content_start_inset"
+    android:paddingTop="20dp"
+    android:paddingEnd="28dp">
+
+    <TextView
+        android:id="@+id/recordingsTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_extrabold"
+        android:text="@string/grabaciones"
+        android:textColor="@color/text_light"
+        android:textSize="@dimen/tv_section_title_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ScrollView
+        android:id="@+id/recordingsDayRailScroll"
+        android:layout_width="240dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        android:clipToPadding="false"
+        android:fillViewport="false"
+        android:paddingBottom="32dp"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/recordingsTitle">
+
+        <LinearLayout
+            android:id="@+id/recordingsDayRail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/recordingsDayRailScroll"
+        app:layout_constraintTop_toBottomOf="@id/recordingsTitle">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRecordings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="24dp"
+            tools:listitem="@layout/item_tv_schedule_row" />
+    </FrameLayout>
+
+    <!-- Mensaje de "sin grabaciones": centrado en toda la pantalla de contenido (no solo en la zona
+         de la lista, que deja fuera el título y el carril y lo hacía verse descentrado). Va fuera
+         del FrameLayout de la lista para no alterar su estructura cuando sí hay grabaciones. -->
+    <TextView
+        android:id="@+id/recordingsEmpty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:defaultFocusHighlightEnabled="false"
+        android:focusable="true"
+        android:fontFamily="@font/fira_sans_medium"
+        android:gravity="center"
+        android:paddingHorizontal="28dp"
+        android:paddingVertical="20dp"
+        android:text="@string/recordings_empty"
+        android:textColor="@color/tv_empty_state_text"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
+</androidx.constraintlayout.widget.ConstraintLayout>

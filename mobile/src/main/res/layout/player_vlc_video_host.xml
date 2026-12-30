@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- V-6.x FASE 2E — árbol de vídeo de LibVLC, inflado por el ViewStub de activity_player.xml SOLO
+     cuando el motor activo es LibVLC. Con Media3 no se infla (VLCVideoLayout crea SurfaceViews
+     nativas al inflarse -> coste evitado). -->
+<org.videolan.libvlc.util.VLCVideoLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/videoLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="false" />

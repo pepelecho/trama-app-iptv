@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indicador "grabando" de las filas TV: anillo con punto central (mismo motivo que el icono de
+     Grabaciones del menú), en rojo. Más ligero que el disco macizo: ocupa 2/3 del recuadro. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#E5484D"
+        android:fillType="evenOdd"
+        android:pathData="M12,4A8,8 0,1 1,12 20A8,8 0,1 1,12 4M12,5.6A6.4,6.4 0,1 0,12 18.4A6.4,6.4 0,1 0,12 5.6Z" />
+    <path
+        android:fillColor="#E5484D"
+        android:pathData="M12,8.4A3.6,3.6 0,1 1,12 15.6A3.6,3.6 0,1 1,12 8.4Z" />
+</vector>

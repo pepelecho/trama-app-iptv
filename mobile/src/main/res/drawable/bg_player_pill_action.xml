@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo del grupo «reiniciar / volver a directo»: gris casi negro con toque azulado. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#14161A" />
+    <stroke android:width="1dp" android:color="#1F2124" />
+    <corners android:radius="28dp" />
+</shape>

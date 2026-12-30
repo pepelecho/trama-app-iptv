@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila deportes TV: superficie amplia + delete focusable (no sólo icono pequeño). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_tv_settings_section_selector"
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:orientation="horizontal"
+    android:paddingStart="4dp"
+    android:paddingEnd="8dp"
+    android:paddingVertical="4dp">
+
+    <FrameLayout
+        android:id="@+id/dragHandle"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/sports_settings_drag"
+        android:focusable="false">
+
+        <ImageView
+            android:id="@+id/iconDrag"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_drag"
+            tools:ignore="ContentDescription" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvRowTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:fontFamily="@font/fira_sans_medium"
+        android:textColor="@color/text_light"
+        android:textSize="16sp"
+        tools:text="Fútbol, Atlético de Madrid" />
+
+    <ImageView
+        android:id="@+id/iconDelete"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_tv_settings_section_selector"
+        android:contentDescription="@string/wizard_delete"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:padding="16dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_close" />
+</LinearLayout>

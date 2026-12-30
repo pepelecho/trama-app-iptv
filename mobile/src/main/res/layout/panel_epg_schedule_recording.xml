@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Programar grabación" adaptado a TV (EpgScheduleRecordingMenu): velo oscuro a pantalla
+     completa (epgScheduleRoot) + panel anclado al borde derecho, mismos campos y misma
+     funcionalidad que el formulario de móvil (dialog_schedule_recording.xml): fecha por
+     calendario, hora por selector, duración por horas/minutos y repetición por día de la semana;
+     pero con controles D-pad (CalendarView, TimePicker en modo spinner, NumberPicker, filas
+     CheckedTextView) en vez de los diálogos táctiles de móvil. Cada fila de la lista principal
+     (epgScheduleMainView) abre su editor correspondiente (epgScheduleDateEditor/TimeEditor/
+     DurationEditor/RepeatEditor); solo uno está visible a la vez, EpgScheduleRecordingMenu
+     alterna la visibilidad. "Nombre" sigue siendo un EditText de texto libre, como en móvil.
+     Las etiquetas/valores de cada fila usan `duplicateParentState` para heredar el foco de su fila
+     (ellos mismos no son focusables) y así cambiar de color cuando el fondo pasa a claro. -->
+<com.trama.trama.ui.androidtv.epg.EpgPopupRootLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/epgScheduleRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/epg_scrim">
+
+    <LinearLayout
+        android:id="@+id/epgSchedulePanel"
+        android:layout_width="460dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|end"
+        android:background="@drawable/epg_schedule_panel_background"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/epgScheduleChannelChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/epg_schedule_channel_chip_background"
+            android:ellipsize="end"
+            android:fontFamily="@font/fira_sans_bold"
+            android:maxLines="1"
+            android:paddingStart="14dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="6dp"
+            android:textColor="@color/epg_input_text"
+            android:textSize="15sp"
+            tools:text="La 1" />
+
+        <!-- ============================== Lista principal ============================== -->
+        <ScrollView
+            android:id="@+id/epgScheduleScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fadeScrollbars="false"
+            android:scrollbarStyle="insideOverlay"
+            android:scrollbars="vertical">
+
+            <LinearLayout
+                android:id="@+id/epgScheduleMainView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Fecha de inicio: OK abre epgScheduleDateEditor. -->
+                <LinearLayout
+                    android:id="@+id/epgScheduleDateRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/epg_schedule_row_background"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="9dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:duplicateParentState="true"
+                        android:fontFamily="@font/fira_sans_bold"
+                        android:text="@string/epg_schedule_start_date"
+                        android:textColor="@color/epg_schedule_row_label_text"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/epgScheduleDateValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:duplicateParentState="true"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:textColor="@color/epg_schedule_row_value_text"
+                        android:textSize="15sp"
+                        tools:text="11 sept. 2026" />
+                </LinearLayout>
+
+                <!-- Hora de inicio: OK abre epgScheduleTimeEditor. -->
+                <LinearLayout
+                    android:id="@+id/epgScheduleTimeRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/epg_schedule_row_background"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="9dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:duplicateParentState="true"
+                        android:fontFamily="@font/fira_sans_bold"
+                        android:text="@string/epg_schedule_start_time"
+                        android:textColor="@color/epg_schedule_row_label_text"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/epgScheduleTimeValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:duplicateParentState="true"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:textColor="@color/epg_schedule_row_value_text"
+                        android:textSize="15sp"
+                        tools:text="18:35" />
+                </LinearLayout>
+
+                <!-- Duración: OK abre epgScheduleDurationEditor. -->
+                <LinearLayout
+                    android:id="@+id/epgScheduleDurationRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/epg_schedule_row_background"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="9dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:duplicateParentState="true"
+                        android:fontFamily="@font/fira_sans_bold"
+                        android:text="@string/epg_schedule_duration"
+                        android:textColor="@color/epg_schedule_row_label_text"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/epgScheduleDurationValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:duplicateParentState="true"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:textColor="@color/epg_schedule_row_value_text"
+                        android:textSize="15sp"
+                        tools:text="1:00" />
+                </LinearLayout>
+
+                <!-- Repetir: OK abre epgScheduleRepeatEditor. -->
+                <LinearLayout
+                    android:id="@+id/epgScheduleRepeatRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/epg_schedule_row_background"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="9dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:duplicateParentState="true"
+                        android:fontFamily="@font/fira_sans_bold"
+                        android:text="@string/dialog_schedule_recording_repeat"
+                        android:textColor="@color/epg_schedule_row_label_text"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/epgScheduleRepeatValue"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:duplicateParentState="true"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:textColor="@color/epg_schedule_row_value_text"
+                        android:textSize="15sp"
+                        tools:text="Desactivado" />
+                </LinearLayout>
+
+                <!-- Nombre: campo de texto libre, igual que móvil (EditText real, teclado del sistema). -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="2dp">
+
+                    <TextView
+                        android:id="@+id/epgScheduleNameLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_bold"
+                        android:labelFor="@id/epgScheduleNameInput"
+                        android:text="@string/dialog_schedule_recording_name"
+                        android:textColor="@color/epg_input_text"
+                        android:textSize="15sp" />
+
+                    <EditText
+                        android:id="@+id/epgScheduleNameInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/epg_schedule_row_background"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:paddingStart="0dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="0dp"
+                        android:paddingBottom="4dp"
+                        android:textColor="@color/epg_schedule_row_value_text"
+                        android:textColorHint="@color/text_muted"
+                        android:textCursorDrawable="@null"
+                        android:textSize="15sp"
+                        tools:text="La Promesa 11/9/26 18:35" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/epgScheduleSubmit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/epg_schedule_row_background"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:fontFamily="@font/fira_sans_bold"
+                    android:gravity="center"
+                    android:paddingTop="11dp"
+                    android:paddingBottom="11dp"
+                    android:text="@string/tv_schedule_recording"
+                    android:textColor="@color/epg_schedule_submit_text"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ============================== Editor: fecha (calendario) ============================== -->
+        <LinearLayout
+            android:id="@+id/epgScheduleDateEditor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="@font/fira_sans_bold"
+                android:text="@string/epg_schedule_start_date"
+                android:textColor="@color/epg_input_text"
+                android:textSize="16sp" />
+
+            <CalendarView
+                android:id="@+id/epgScheduleCalendar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:theme="@style/EpgSchedulePickerTheme" />
+
+        </LinearLayout>
+
+        <!-- ============================== Editor: hora ============================== -->
+        <LinearLayout
+            android:id="@+id/epgScheduleTimeEditor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="@font/fira_sans_bold"
+                android:text="@string/epg_schedule_start_time"
+                android:textColor="@color/epg_input_text"
+                android:textSize="16sp" />
+
+            <TimePicker
+                android:id="@+id/epgScheduleTimePicker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:datePickerMode="spinner"
+                android:theme="@style/EpgSchedulePickerTheme"
+                android:timePickerMode="spinner" />
+
+        </LinearLayout>
+
+        <!-- ============================== Editor: duración ============================== -->
+        <LinearLayout
+            android:id="@+id/epgScheduleDurationEditor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="@font/fira_sans_bold"
+                android:text="@string/epg_schedule_duration"
+                android:textColor="@color/epg_input_text"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <NumberPicker
+                    android:id="@+id/epgScheduleDurationHours"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:theme="@style/EpgSchedulePickerTheme" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/fira_sans_bold"
+                    android:text="@string/epg_schedule_duration_hours_suffix"
+                    android:textColor="@color/epg_input_text"
+                    android:textSize="15sp" />
+
+                <NumberPicker
+                    android:id="@+id/epgScheduleDurationMinutes"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:theme="@style/EpgSchedulePickerTheme" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/fira_sans_bold"
+                    android:text="@string/epg_schedule_duration_minutes_suffix"
+                    android:textColor="@color/epg_input_text"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ============================== Editor: repetir (días de la semana) ============================== -->
+        <LinearLayout
+            android:id="@+id/epgScheduleRepeatEditor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="@font/fira_sans_bold"
+                android:text="@string/dialog_schedule_recording_repeat"
+                android:textColor="@color/epg_input_text"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:id="@+id/epgScheduleRepeatDaysContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+    </LinearLayout>
+</com.trama.trama.ui.androidtv.epg.EpgPopupRootLayout>

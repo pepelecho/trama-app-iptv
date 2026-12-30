@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Degradado izquierda→derecha del Hero TV: oscurece progresivamente el lado izquierdo
+     (donde va el texto) para que sea legible sobre el backdrop. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="0"
+        android:startColor="#CC000000"
+        android:centerColor="#66000000"
+        android:endColor="#00000000"
+        android:type="linear" />
+</shape>

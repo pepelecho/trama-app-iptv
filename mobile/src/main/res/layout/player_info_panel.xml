@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/playerInfoPanel"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/bg_player_dark_translucent"
+    android:clipToPadding="false"
+    android:overScrollMode="never"
+    android:padding="20dp"
+    android:fadeScrollbars="false"
+    android:scrollbars="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/infoChannelName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_medium"
+            android:letterSpacing="0.05"
+            android:textAllCaps="true"
+            android:textColor="@color/player_osd_label"
+            android:textSize="11sp"
+            tools:text="LA 1 HD" />
+
+        <TextView
+            android:id="@+id/infoProgramTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:lineSpacingExtra="2dp"
+            android:textColor="@color/player_osd_title"
+            android:textSize="20sp"
+            tools:text="Telediario" />
+
+        <TextView
+            android:id="@+id/infoProgramTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:textColor="@color/player_osd_meta"
+            android:textSize="13sp"
+            tools:text="21:00 – 21:45" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="12dp"
+            android:background="@color/player_osd_divider" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_regular"
+            android:letterSpacing="0.05"
+            android:text="@string/player_program_description_label"
+            android:textAllCaps="true"
+            android:textColor="@color/player_osd_label"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/infoProgramDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:lineSpacingExtra="6dp"
+            android:textColor="@color/player_osd_body"
+            android:textSize="15sp"
+            tools:text="Descripción completa del programa con scroll cuando el texto es largo." />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

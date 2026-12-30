@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_schedule_dialog"
+    android:overScrollMode="never"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_schedule_day_circle_selected"
+                android:contentDescription="@null"
+                android:padding="8dp"
+                android:src="@drawable/ic_schedule_record"
+                app:tint="@color/clr_primary" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/fira_sans_extrabold"
+                    android:text="@string/dialog_schedule_recording_title"
+                    android:textColor="@color/text_light"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:text="@string/dialog_schedule_recording_subtitle"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvScheduleRecordingChannel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_schedule_channel_pill"
+            android:fontFamily="@font/fira_sans_medium"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:textColor="@color/clr_primary"
+            android:textSize="13sp"
+            tools:text="Antena 3" />
+
+        <TextView
+            style="@style/PlaylistForm.FieldLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/dialog_schedule_recording_name" />
+
+        <EditText
+            android:id="@+id/etScheduleRecordingName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_schedule_field"
+            android:fontFamily="@font/fira_sans_regular"
+            android:hint="@string/dialog_schedule_recording_name_hint"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences"
+            android:minHeight="52dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            android:textColor="@color/text_light"
+            android:textColorHint="@color/text_muted"
+            android:textSize="16sp"
+            tools:ignore="TouchTargetSizeCheck" />
+
+        <TextView
+            style="@style/PlaylistForm.FieldLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/dialog_schedule_recording_start_section" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnScheduleRecordingDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_schedule_field"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fira_sans_medium"
+                android:gravity="center"
+                android:minHeight="52dp"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="14dp"
+                android:textColor="@color/text_light"
+                android:textSize="15sp"
+                tools:text="04/07/2026" />
+
+            <TextView
+                android:id="@+id/btnScheduleRecordingTime"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_schedule_field"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fira_sans_medium"
+                android:gravity="center"
+                android:minHeight="52dp"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="14dp"
+                android:textColor="@color/clr_primary"
+                android:textSize="15sp"
+                tools:text="20:30" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/PlaylistForm.FieldLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/dialog_schedule_recording_duration" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_schedule_field"
+            android:baselineAligned="false"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <Spinner
+                    android:id="@+id/spScheduleRecordingHours"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:gravity="center"
+                    android:popupBackground="@drawable/spinner_dropdown_background"
+                    android:spinnerMode="dropdown"
+                    tools:ignore="TouchTargetSizeCheck" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:gravity="center"
+                    android:text="@string/dialog_schedule_recording_duration_hours"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginHorizontal="12dp"
+                android:fontFamily="@font/fira_sans_medium"
+                android:gravity="center"
+                android:text=":"
+                android:textColor="@color/text_muted"
+                android:textSize="28sp"
+                tools:ignore="HardcodedText" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <Spinner
+                    android:id="@+id/spScheduleRecordingMinutes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@android:color/transparent"
+                    android:gravity="center"
+                    android:popupBackground="@drawable/spinner_dropdown_background"
+                    android:spinnerMode="dropdown"
+                    tools:ignore="TouchTargetSizeCheck" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:gravity="center"
+                    android:text="@string/dialog_schedule_recording_duration_minutes"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/PlaylistForm.FieldLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="10dp"
+            android:text="@string/dialog_schedule_recording_repeat" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvRepeatMon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_schedule_day_circle"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fira_sans_medium"
+                android:gravity="center"
+                android:text="@string/dialog_schedule_recording_repeat_mon"
+                android:textColor="@color/text_light"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvRepeatTue"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_schedule_day_circle"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fira_sans_medium"
+                android:gravity="center"
+                android:text="@string/dialog_schedule_recording_repeat_tue"
+                android:textColor="@color/text_light"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvRepeatWed"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_schedule_day_circle"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fira_sans_medium"
+                android:gravity="center"
+                android:text="@string/dialog_schedule_recording_repeat_wed"
+                android:textColor="@color/text_light"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvRepeatThu"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_schedule_day_circle"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fira_sans_medium"
+                android:gravity="center"
+                android:text="@string/dialog_schedule_recording_repeat_thu"
+                android:textColor="@color/text_light"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvRepeatFri"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_schedule_day_circle"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fira_sans_medium"
+                android:gravity="center"
+                android:text="@string/dialog_schedule_recording_repeat_fri"
+                android:textColor="@color/text_light"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvRepeatSat"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_schedule_day_circle"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fira_sans_medium"
+                android:gravity="center"
+                android:text="@string/dialog_schedule_recording_repeat_sat"
+                android:textColor="@color/text_light"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvRepeatSun"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_schedule_day_circle"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fira_sans_medium"
+                android:gravity="center"
+                android:text="@string/dialog_schedule_recording_repeat_sun"
+                android:textColor="@color/text_light"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnScheduleRecordingSubmit"
+            style="@style/Widget.Trama.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:minHeight="52dp"
+            android:text="@string/dialog_schedule_recording_submit" />
+    </LinearLayout>
+</ScrollView>

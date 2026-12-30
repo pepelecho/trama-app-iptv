@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de categoría del asistente de listas en Android TV (TvCategoryAccordion): la fila entera es
+     el nodo de foco y la casilla solo refleja el estado, como el interruptor de item_tv_options_row. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/tv_wizard_category_row_spacing"
+    android:background="@drawable/bg_tv_options_row"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/tv_wizard_category_row_min_height"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingTop="@dimen/tv_wizard_category_row_padding_vertical"
+    android:paddingEnd="20dp"
+    android:paddingBottom="@dimen/tv_wizard_category_row_padding_vertical">
+
+    <CheckBox
+        android:id="@+id/cbTvWizardCategory"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:buttonTint="@color/clr_primary"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:minWidth="0dp"
+        android:minHeight="0dp" />
+
+    <TextView
+        android:id="@+id/tvTvWizardCategoryName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:fontFamily="@font/fira_sans_medium"
+        android:maxLines="1"
+        android:textColor="@color/text_light"
+        android:textSize="16sp"
+        tools:text="ES | DEPORTES" />
+</LinearLayout>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pastilla de Widget.Trama.Button.Primary (bg_btn_pill) para TV: con foco D-pad añade el borde
+     blanco de foco (mismo que "Ver ahora" del Inicio TV). Se aplica por código solo en TV. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/stream_button_tint" />
+            <stroke
+                android:width="@dimen/tv_menu_focus_border_width"
+                android:color="@color/text_light" />
+            <corners android:radius="50dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/stream_button_tint" />
+            <corners android:radius="50dp" />
+        </shape>
+    </item>
+</selector>

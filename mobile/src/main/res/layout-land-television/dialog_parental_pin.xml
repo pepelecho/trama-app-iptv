@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Variante horizontal TV: texto+dígitos a la izquierda, teclado a la derecha.
+    Teclado con LinearLayout (no GridLayout) para que las teclas midan bien.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_tv_dialog_surface"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_password"
+            app:tint="@color/clr_primary" />
+
+        <TextView
+            android:id="@+id/tvParentalPinTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/fira_sans_semibold"
+            android:gravity="center"
+            android:textColor="@color/text_light"
+            android:textSize="18sp"
+            tools:text="Control parental" />
+
+        <TextView
+            android:id="@+id/tvParentalPinMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:textColor="@color/text_body"
+            android:textSize="13sp"
+            tools:text="Introduce tu código de 4 dígitos." />
+
+        <LinearLayout
+            android:id="@+id/parentalPinDigitsRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/pinDigit1"
+                style="@style/ParentalPinDigitCell"
+                tools:text="•" />
+
+            <TextView
+                android:id="@+id/pinDigit2"
+                style="@style/ParentalPinDigitCell"
+                android:layout_marginStart="10dp" />
+
+            <TextView
+                android:id="@+id/pinDigit3"
+                style="@style/ParentalPinDigitCell"
+                android:layout_marginStart="10dp" />
+
+            <TextView
+                android:id="@+id/pinDigit4"
+                style="@style/ParentalPinDigitCell"
+                android:layout_marginStart="10dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvParentalPinError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:gravity="center"
+            android:textColor="@color/btn_danger"
+            android:textSize="12sp"
+            android:visibility="gone"
+            tools:text="Código incorrecto"
+            tools:visibility="visible" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnParentalPinCancel"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:text="@string/parental_pin_cancel"
+            android:textAllCaps="false"
+            android:textColor="@color/text_muted" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/parentalPinKeypad"
+        android:layout_width="260dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnPin1"
+                style="@style/ParentalPinKey"
+                android:text="1"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/btnPin2"
+                style="@style/ParentalPinKey"
+                android:text="2"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/btnPin3"
+                style="@style/ParentalPinKey"
+                android:text="3"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnPin4"
+                style="@style/ParentalPinKey"
+                android:text="4"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/btnPin5"
+                style="@style/ParentalPinKey"
+                android:text="5"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/btnPin6"
+                style="@style/ParentalPinKey"
+                android:text="6"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnPin7"
+                style="@style/ParentalPinKey"
+                android:text="7"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/btnPin8"
+                style="@style/ParentalPinKey"
+                android:text="8"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/btnPin9"
+                style="@style/ParentalPinKey"
+                android:text="9"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_margin="4dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/btnPin0"
+                style="@style/ParentalPinKey"
+                android:text="0"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/btnPinDelete"
+                style="@style/ParentalPinKey"
+                android:fontFamily="@font/fira_sans_medium"
+                android:text="⌫"
+                android:textSize="22sp"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

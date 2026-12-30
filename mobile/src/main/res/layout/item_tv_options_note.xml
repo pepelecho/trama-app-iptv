@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nota aclaratoria de un bloque de Opciones TV (TvOptionsRows.note): tarjeta informativa con el
+     mismo lenguaje que los avisos del asistente de listas (tarjeta + ic_info) pero en azul, del ancho de
+     las filas y con su mismo radio, para que se lea como parte del bloque y no como un texto suelto.
+     No es focusable: no interrumpe la navegación arriba/abajo. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_tv_options_note"
+    android:focusable="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingTop="11dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="11dp">
+
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_info"
+        app:tint="@color/tv_options_note_icon" />
+
+    <TextView
+        android:id="@+id/tvOptionsNoteText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:fontFamily="@font/fira_sans_regular"
+        android:lineSpacingExtra="2dp"
+        android:textColor="@color/tv_options_note_text"
+        android:textSize="14sp"
+        tools:text="Ajusta el margen de tiempo antes y después de cada programa." />
+</LinearLayout>

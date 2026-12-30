@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@android:color/transparent"
+    android:ellipsize="end"
+    android:fontFamily="@font/fira_sans_medium"
+    android:gravity="center"
+    android:maxLines="1"
+    android:minHeight="44dp"
+    android:paddingHorizontal="8dp"
+    android:paddingVertical="4dp"
+    android:textColor="@color/clr_primary"
+    android:textSize="28sp" />

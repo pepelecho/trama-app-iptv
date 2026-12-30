@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Campo del formulario de servidor en móvil: mismo aspecto que los campos de los formularios de listas. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tvFmFieldLabel"
+        style="@style/PlaylistForm.FieldLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp" />
+
+    <LinearLayout
+        android:id="@+id/fmFieldBox"
+        style="@style/TramaTextField.Container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/form_field_spacing">
+
+        <EditText
+            android:id="@+id/etFmFieldValue"
+            style="@style/TramaTextField.Input"
+            android:minHeight="@dimen/form_input_min_height"
+            android:gravity="center_vertical"
+            android:importantForAutofill="no"
+            tools:ignore="TouchTargetSizeCheck"
+            xmlns:tools="http://schemas.android.com/tools" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingBottom="@dimen/accordion_section_spacing">
+
+    <FrameLayout
+        android:id="@+id/categoryHeaderContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/categoryCarousel"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/home_poster_row_height"
+        android:nestedScrollingEnabled="false" />
+
+</LinearLayout>

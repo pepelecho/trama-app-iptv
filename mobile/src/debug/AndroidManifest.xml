@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Solo se fusiona en builds DEBUG. La release nunca contiene esta Activity ni el harness de
+  `player/iptv/debug/` (viven en src/debug/). Fase 3: probar IptvPlaybackEngine de forma aislada.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <!-- Harness de depuración: orientación fija a propósito, no una app real que deba
+             adaptarse a cualquier forma de pantalla. -->
+        <activity
+            android:name="com.trama.trama.player.iptv.debug.IptvPlaybackDebugActivity"
+            android:exported="true"
+            android:label="IPTV debug (Media3, Fase 3)"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"
+            tools:ignore="DiscouragedApi" />
+
+        <!-- Guía EPG canvas, Fase 1 (solo DEBUG, PROVISIONAL): harness del renderer con datos ficticios. -->
+        <activity
+            android:name="com.trama.trama.ui.androidtv.epg.debug.EpgCanvasDebugActivity"
+            android:exported="true"
+            android:label="EPG canvas debug (Fase 1)"
+            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+
+        <!-- Guía EPG canvas, Fase 4 (solo DEBUG, PROVISIONAL): ingesta EPG forzada por broadcast para
+             probar swaps con la guía real abierta. -->
+        <!-- Sin permiso a propósito: se dispara a mano con `adb shell am broadcast` durante el
+             desarrollo; nunca se fusiona en release (ver el comentario de cabecera). -->
+        <receiver
+            android:name="com.trama.trama.ui.androidtv.epg.debug.EpgDebugReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="com.trama.trama.debug.EPG_REFRESH" />
+            </intent-filter>
+        </receiver>
+
+        <!-- V-6 (solo DEBUG): alias exportados para lanzar los reproductores reales con `adb am start`
+             y probar la integración del motor Media3. PlayerActivity/VodPlayerActivity son
+             exported=false en producción; esto NO cambia eso (la release no fusiona este manifest). -->
+        <activity-alias
+            android:name=".ui.player.PlayerActivityDebugLauncher"
+            android:targetActivity="com.trama.trama.ui.player.PlayerActivity"
+            android:exported="true" />
+        <activity-alias
+            android:name=".ui.player.VodPlayerActivityDebugLauncher"
+            android:targetActivity="com.trama.trama.ui.player.VodPlayerActivity"
+            android:exported="true" />
+    </application>
+
+</manifest>

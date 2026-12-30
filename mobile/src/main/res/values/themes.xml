@@ -1,0 +1,291 @@
+<resources>
+
+    <style name="Theme.Trama" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="colorPrimary">#50c878</item>
+    </style>
+
+    <style name="Theme.Trama.TV" parent="Theme.Trama" />
+
+    <!-- Aviso de recordatorio de TV cuando Trama NO está en primer plano (TvReminderAlertActivity):
+         ventana transparente, solo se ve la franja superior sobre lo que hubiera en pantalla. -->
+    <style name="Theme.Trama.TV.ReminderAlert" parent="Theme.Trama">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Trama.Dialog</item>
+    </style>
+
+    <!-- El mismo aviso como diálogo encima de la pantalla actual de Trama (TvReminderPresenter):
+         sin oscurecer el fondo, para no tapar el canal que se esté viendo. -->
+    <style name="Theme.Trama.TV.ReminderBannerDialog" parent="Theme.Trama.Dialog">
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowMinWidthMajor">100%</item>
+        <item name="android:windowMinWidthMinor">100%</item>
+    </style>
+
+    <style name="TvReminderBannerButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_tv_reminder_banner_button</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:fontFamily">@font/fira_sans_regular</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/tv_reminder_banner_button_text</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Widgets del sistema (CalendarView/TimePicker/NumberPicker) del panel "Programar
+         grabación" TV (EpgScheduleRecordingMenu): mismo tema oscuro de la app, para que no
+         aparezcan con los colores claros por defecto de Android sobre el panel oscuro. -->
+    <style name="EpgSchedulePickerTheme" parent="Theme.Trama" />
+
+    <style name="TvRailItem">
+        <item name="android:layout_width">@dimen/tv_rail_item_size</item>
+        <item name="android:layout_height">@dimen/tv_rail_item_size</item>
+        <item name="android:layout_marginBottom">@dimen/tv_rail_item_spacing</item>
+        <item name="android:background">@drawable/bg_tv_rail_item_focus_selector</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="TvRailItemIcon">
+        <item name="android:layout_width">@dimen/tv_rail_icon_size</item>
+        <item name="android:layout_height">@dimen/tv_rail_icon_size</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:tint">@color/tv_rail_icon_tint</item>
+        <item name="android:duplicateParentState">true</item>
+    </style>
+
+    <style name="Theme.Trama.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#000000</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.Trama</item>
+    </style>
+
+    <style name="Theme.Trama.Dialog" parent="Theme.Material3.Dark.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Trama.Dialog</item>
+    </style>
+
+    <style name="Animation.Trama.Dialog" parent="">
+        <item name="android:windowEnterAnimation">@anim/dialog_fade_in</item>
+        <item name="android:windowExitAnimation">@anim/dialog_fade_out</item>
+    </style>
+
+    <style name="PlaylistForm" />
+
+    <style name="PlaylistForm.SectionTitle">
+        <item name="android:fontFamily">@font/fira_sans_medium</item>
+        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="PlaylistForm.FieldLabel">
+        <item name="android:fontFamily">@font/fira_sans_regular</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- Conmutador "Seleccionar todo / Deseleccionar todo" a la derecha del título de cada
+         grupo de categorías (asistente y editor de listas, móvil). -->
+    <style name="PlaylistForm.ToggleAll">
+        <item name="android:fontFamily">@font/fira_sans_medium</item>
+        <item name="android:textColor">@color/clr_primary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="PlaylistForm.Input">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:fontFamily">@font/fira_sans_regular</item>
+        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">@dimen/form_input_min_height</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+    </style>
+
+    <style name="TramaTextField" />
+
+    <style name="TramaTextField.Container">
+        <item name="android:background">@drawable/rounded_corners</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:minHeight">@dimen/form_input_min_height</item>
+    </style>
+
+    <style name="TramaTextField.Input">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:fontFamily">@font/fira_sans_regular</item>
+        <item name="android:textColor">#D5D5D5</item>
+        <item name="android:textColorHint">#D5D5D5</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+    </style>
+
+    <style name="TramaTextField.SearchInput" parent="TramaTextField.Input">
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="TramaTextField.Icon">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:layout_marginStart">10dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Widget.Trama.Spinner" parent="Widget.AppCompat.Spinner">
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+    </style>
+
+    <style name="Widget.Trama.Button.Primary" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/bg_btn_pill_ripple</item>
+        <item name="android:textColor">@color/tv_primary_btn_text</item>
+        <item name="android:fontFamily">@font/fira_sans_medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+    </style>
+
+    <style name="Widget.Trama.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/btn_login</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="Widget.Trama.IconButton" parent="Widget.AppCompat.ImageButton">
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:padding">@dimen/icon_button_padding</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    </style>
+
+    <style name="Widget.Trama.PlayerPlayPauseButton" parent="Widget.Trama.IconButton">
+        <item name="android:minWidth">@dimen/player_play_pause_size</item>
+        <item name="android:minHeight">@dimen/player_play_pause_size</item>
+        <item name="android:padding">@dimen/player_play_pause_padding</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="SettingsSection" />
+
+    <style name="SettingsSection.Subheader">
+        <item name="android:fontFamily">@font/fira_sans_medium</item>
+        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="SettingsSection.SubheaderDescription">
+        <item name="android:fontFamily">@font/fira_sans_regular</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="SettingsSection.ItemTitle">
+        <item name="android:fontFamily">@font/fira_sans_semibold</item>
+        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="SettingsSection.InnerTitle">
+        <item name="android:fontFamily">@font/fira_sans_medium</item>
+        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="SettingsSection.Status">
+        <item name="android:background">@drawable/bg_settings_status</item>
+        <item name="android:fontFamily">@font/fira_sans_regular</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="SettingsSection.Note">
+        <item name="android:fontFamily">@font/fira_sans_regular</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="ParentalPinDigitCell">
+        <item name="android:layout_width">52dp</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:background">@drawable/bg_parental_pin_cell</item>
+        <item name="android:fontFamily">@font/fira_sans_semibold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+
+    <style name="ParentalPinKey">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:background">@drawable/bg_parental_pin_key</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:fontFamily">@font/fira_sans_medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+
+    <!-- Botones del gestor de archivos (móvil): primario verde claro de siempre, secundario de texto.
+         En TV los sustituye values-television/button_styles.xml. -->
+    <style name="Widget.Trama.FileManagerButton" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:fontFamily">@font/fira_sans_semibold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">88dp</item>
+        <item name="android:paddingHorizontal">18dp</item>
+        <item name="android:paddingVertical">10dp</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Widget.Trama.FileManagerButton.Secondary" parent="Widget.Trama.FileManagerButton">
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:textColor">@color/text_light</item>
+    </style>
+    <style name="Widget.Trama.FileManagerButton.Primary" parent="Widget.Trama.FileManagerButton">
+        <item name="android:background">@drawable/bg_btn_pill_ripple</item>
+        <item name="android:textColor">@color/tv_primary_btn_text</item>
+    </style>
+</resources>

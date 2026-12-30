@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guía EPG canvas (Fase 4): panel superior con título, programa seleccionado (canal | título),
+     metadatos, descripción, imagen del programa (reservada) y dos inputs desplegables; debajo,
+     la rejilla = UN solo View (EpgCanvasView). El inset izquierdo deja sitio al rail, como el
+     resto de secciones. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/epgRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/epg_background"
+    android:paddingStart="@dimen/tv_content_start_inset"
+    android:paddingEnd="0dp">
+
+    <!-- Imagen del programa (referencia): arriba a la derecha, desvanecida hacia el fondo.
+         Sin datos de imagen en la EPG actual queda oculta; el hueco no se reserva. -->
+    <ImageView
+        android:id="@+id/epgHeaderImage"
+        android:layout_width="@dimen/epg_header_image_width"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/epgCanvas"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
+
+    <View
+        android:id="@+id/epgHeaderImageScrim"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/epg_header_image_scrim"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/epgHeaderImage"
+        app:layout_constraintEnd_toEndOf="@id/epgHeaderImage"
+        app:layout_constraintStart_toStartOf="@id/epgHeaderImage"
+        app:layout_constraintTop_toTopOf="@id/epgHeaderImage"
+        tools:visibility="visible" />
+
+    <!-- Encabezado de sección (mismo texto/rol que TvFragment.tvGuideTitle en móvil): Fira Sans
+         extrabold, como el resto de títulos de sección del apartado TV (p. ej. "Opciones"). -->
+    <TextView
+        android:id="@+id/epgHeaderTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/epg_header_padding_start"
+        android:layout_marginTop="@dimen/epg_header_padding_top"
+        android:fontFamily="@font/fira_sans_extrabold"
+        android:text="@string/tv_guide_title"
+        android:textColor="@color/text_light"
+        android:textSize="@dimen/tv_section_title_text_size"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/epgHeaderChannel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/epg_header_padding_start"
+        android:background="@drawable/bg_epg_header_channel_pill"
+        android:fontFamily="@font/fira_sans_medium"
+        android:maxLines="1"
+        android:paddingStart="12dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="4dp"
+        android:textColor="@color/epg_header_channel_text"
+        android:textSize="@dimen/epg_header_channel_text_size"
+        app:layout_constraintBottom_toBottomOf="@id/epgHeaderProgram"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/epgHeaderProgram"
+        tools:text="Eurosport 1" />
+
+    <TextView
+        android:id="@+id/epgHeaderProgram"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/epg_header_program_height"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="48dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/fira_sans_medium"
+        android:lines="1"
+        android:maxLines="1"
+        android:textColor="@color/epg_header_text"
+        android:textSize="@dimen/epg_header_program_text_size"
+        app:layout_goneMarginStart="@dimen/epg_header_padding_start"
+        app:layout_constraintEnd_toStartOf="@id/epgHeaderImage"
+        app:layout_constraintStart_toEndOf="@id/epgHeaderChannel"
+        app:layout_constraintTop_toBottomOf="@id/epgHeaderTitle"
+        tools:text="La 1 | Telediario 1" />
+
+    <TextView
+        android:id="@+id/epgHeaderMeta"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/epg_header_meta_height"
+        android:layout_marginStart="@dimen/epg_header_padding_start"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="48dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/fira_sans_regular"
+        android:lines="1"
+        android:maxLines="1"
+        android:textColor="@color/epg_header_meta_duration_text"
+        android:textSize="@dimen/epg_header_meta_text_size"
+        app:layout_constraintEnd_toStartOf="@id/epgHeaderImage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/epgHeaderProgram"
+        tools:text="10.09.2026 15:00 | 60 min. | 10 sept, 15:00 - 16:00" />
+
+    <TextView
+        android:id="@+id/epgHeaderDescription"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/epg_header_description_height"
+        android:layout_marginStart="@dimen/epg_header_padding_start"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="48dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/fira_sans_regular"
+        android:lineSpacingMultiplier="1.15"
+        android:lines="2"
+        android:maxLines="2"
+        android:textColor="@color/epg_header_description_text"
+        android:textSize="@dimen/epg_header_description_text_size"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintWidth_percent="0.68"
+        app:layout_constraintEnd_toStartOf="@id/epgHeaderImage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/epgHeaderMeta"
+        tools:text="Descripción del programa en dos líneas como máximo, recortada con puntos suspensivos al final." />
+
+    <!-- Botonera de categorías (único selector superior: se eliminó el de día). Una pill por
+         categoría, sin flechas ni desplegable: botones planos, fieles a la foto de referencia
+         del usuario. Recortada al borde de la pantalla, navegable/desplazable con D-pad
+         (RecyclerView + LinearLayoutManager horizontal, ver EpgGuideFragment.setUpCategoryList). -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/epgCategoryList"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/epg_category_pill_height"
+        android:layout_marginStart="@dimen/epg_header_padding_start"
+        android:layout_marginTop="@dimen/epg_input_margin_top"
+        android:clipToPadding="false"
+        android:paddingEnd="20dp"
+        android:overScrollMode="never"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/epgHeaderDescription"
+        tools:itemCount="4"
+        tools:listitem="@layout/item_epg_category_pill" />
+
+    <com.trama.trama.ui.androidtv.epg.render.EpgCanvasView
+        android:id="@+id/epgCanvas"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/epg_input_margin_bottom"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/epgCategoryList" />
+
+    <!-- Guía con canales: encabezado, botonera de categorías y rejilla. Se oculta entera cuando
+         la guía está en su estado vacío (ver EpgGuideFragment.applyEmptyState). La imagen del
+         programa y su degradado no entran: su visibilidad es independiente. -->
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/epgContentGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:constraint_referenced_ids="epgHeaderTitle,epgHeaderProgram,epgHeaderMeta,epgHeaderDescription,epgCategoryList,epgCanvas" />
+
+    <!-- Estado vacío (no hay ningún canal): lo único visible en ese caso. Mismo aspecto que el de
+         Grabaciones: texto centrado enfocable; el foco solo lo aclara (ver tv_empty_state_text). -->
+    <TextView
+        android:id="@+id/epgEmptyState"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:defaultFocusHighlightEnabled="false"
+        android:focusable="true"
+        android:fontFamily="@font/fira_sans_medium"
+        android:gravity="center"
+        android:paddingHorizontal="28dp"
+        android:paddingVertical="20dp"
+        android:text="@string/tv_guide_empty"
+        android:textColor="@color/tv_empty_state_text"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

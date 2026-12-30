@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_channel_options_dialog"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/fira_sans_semibold"
+                    android:text="@string/channel_options_title"
+                    android:textColor="@color/text_light"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/tvChannelOptionsChannel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:maxLines="1"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    tools:text="Antena 3" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnChannelOptionsClose"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_dialog_close_button"
+                android:contentDescription="@string/tv_dialog_close"
+                android:padding="7dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_close"
+                app:tint="@color/icon_muted" />
+        </LinearLayout>
+
+        <!-- Motor de reproducción: primero, ya que determina qué decodificadores hay disponibles. -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:text="@string/channel_options_player_engine_label"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:id="@+id/groupChannelOptionsPlayerEngine"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_channel_option_segment_group"
+            android:orientation="horizontal"
+            android:padding="3dp" />
+
+        <!-- Decodificador de vídeo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:text="@string/channel_options_video_decoder_label"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:id="@+id/groupChannelOptionsVideoDecoder"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_channel_option_segment_group"
+            android:orientation="horizontal"
+            android:padding="3dp" />
+
+        <!-- Decodificador de audio -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:text="@string/channel_options_audio_decoder_label"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:id="@+id/groupChannelOptionsAudioDecoder"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_channel_option_segment_group"
+            android:orientation="horizontal"
+            android:padding="3dp" />
+
+        <!-- Reproductor externo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:text="@string/channel_options_external_player_label"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:id="@+id/groupChannelOptionsExternalPlayer"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_channel_option_segment_group"
+            android:orientation="horizontal"
+            android:padding="3dp" />
+
+        <!-- Sección «Guía TV»: separada de las opciones de reproducción. -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="22dp"
+            android:background="@color/fm_divider" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/fira_sans_semibold"
+            android:text="@string/playback_section_guide_tv"
+            android:textColor="@color/text_light"
+            android:textSize="15sp" />
+
+        <!-- Desplazamiento EPG -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:text="@string/channel_options_epg_offset_label"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_channel_option_segment_group"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp">
+
+            <ImageButton
+                android:id="@+id/btnChannelOptionsEpgOffsetMinus"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_channel_options_stepper_button"
+                android:contentDescription="@null"
+                android:padding="9dp"
+                android:src="@drawable/ic_channel_options_minus" />
+
+            <TextView
+                android:id="@+id/tvChannelOptionsEpgOffsetValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/fira_sans_semibold"
+                android:gravity="center"
+                android:textColor="@color/text_light"
+                android:textSize="15sp"
+                tools:text="Sin desplazamiento" />
+
+            <ImageButton
+                android:id="@+id/btnChannelOptionsEpgOffsetPlus"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_channel_options_stepper_button"
+                android:contentDescription="@null"
+                android:padding="9dp"
+                android:src="@drawable/ic_channel_options_plus" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

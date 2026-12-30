@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/tvOptionsSectionLabel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="6dp"
+    android:background="@drawable/bg_tv_options_section"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:fontFamily="@font/fira_sans_medium"
+    android:gravity="center_vertical"
+    android:minHeight="52dp"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp"
+    android:textColor="@color/tv_section_text"
+    android:textSize="16sp"
+    tools:text="General" />

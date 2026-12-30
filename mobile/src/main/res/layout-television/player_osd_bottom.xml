@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/playerOsdBottom"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_player_osd_bottom"
+    android:orientation="vertical"
+    android:paddingStart="0dp"
+    android:paddingTop="18dp"
+    android:paddingEnd="0dp"
+    android:paddingBottom="16dp">
+
+    <LinearLayout
+        android:id="@+id/osdInfoSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="16dp">
+
+        <ImageView
+            android:id="@+id/osdChannelLogo"
+            android:layout_width="@dimen/player_osd_channel_logo_size"
+            android:layout_height="@dimen/player_osd_channel_logo_size"
+            android:layout_marginEnd="12dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:visibility="gone"
+            tools:src="@drawable/image_not_found"
+            tools:visibility="visible" />
+
+        <LinearLayout
+            android:id="@+id/osdProgramInfoBlock"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/osdChannelName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/fira_sans_medium"
+                android:letterSpacing="0.08"
+                android:maxLines="1"
+                android:textAllCaps="true"
+                android:textColor="#B8BDC4"
+                android:textSize="13sp"
+                tools:text="LA 1 HD" />
+
+            <TextView
+                android:id="@+id/osdProgramTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/fira_sans_medium"
+                android:maxLines="1"
+                android:textColor="@color/player_osd_title"
+                android:textSize="24sp"
+                tools:text="Telediario" />
+
+            <TextView
+                android:id="@+id/osdProgramTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/ic_osd_clock"
+                android:drawablePadding="8dp"
+                android:gravity="center_vertical"
+                android:layout_marginTop="3dp"
+                android:fontFamily="@font/fira_sans_regular"
+                android:textColor="@color/player_osd_meta"
+                android:textSize="15sp"
+                android:visibility="gone"
+                tools:text="21:00 – 21:45"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/osdProgramDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/fira_sans_regular"
+                android:lineSpacingExtra="2dp"
+                android:maxLines="2"
+                android:textColor="@color/player_osd_body"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:text="Breve resumen del programa actual que se muestra recortado en dos líneas como previsualización."
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/osdNextProgramContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_player_next_label"
+                    android:fontFamily="@font/fira_sans_medium"
+                    android:letterSpacing="0.04"
+                    android:paddingStart="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="3dp"
+                    android:text="@string/player_next_program_label"
+                    android:textAllCaps="true"
+                    android:textColor="#46A46A"
+                    android:textSize="9sp"
+                    tools:ignore="SmallSp" />
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="12dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:id="@+id/osdNextProgramTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/fira_sans_medium"
+                    android:textColor="#9AA0A6"
+                    android:textSize="11sp"
+                    tools:text="22:00" />
+
+                <TextView
+                    android:id="@+id/osdNextProgramTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:maxLines="1"
+                    android:textColor="#C4C7CC"
+                    android:textSize="11sp"
+                    tools:text="El tiempo" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end|center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/osdClock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/fira_sans_regular"
+                android:textColor="@color/player_osd_title"
+                android:textSize="22sp"
+                tools:text="21:32" />
+
+            <TextView
+                android:id="@+id/osdLiveBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_player_live_badge"
+                android:fontFamily="@font/fira_sans_regular"
+                android:letterSpacing="0.04"
+                android:paddingStart="7dp"
+                android:paddingTop="2dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="2dp"
+                android:text="@string/player_live_badge"
+                android:textColor="@color/player_osd_title"
+                android:textSize="10sp"
+                tools:ignore="SmallSp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/osdControlsSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="16dp"
+        android:orientation="vertical"
+        android:paddingTop="0dp"
+        android:paddingBottom="10dp">
+
+
+
+    <LinearLayout
+        android:id="@+id/osdCatchupProgressSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageButton
+            android:id="@+id/btnCatchupPrevProgram"
+            style="@style/Widget.Trama.IconButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_player_pill_icon_focus"
+            android:contentDescription="@string/player_prev_program"
+            android:focusable="true"
+            android:src="@drawable/ph_skip_back"
+            android:visibility="gone"
+            app:tint="@color/csl_player_pill_icon"
+            tools:ignore="TouchTargetSizeCheck"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/osdCatchupPosition"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:minWidth="64dp"
+            android:textColor="#B8BDC4"
+            android:textSize="15sp"
+            tools:text="00:12" />
+
+        <com.trama.trama.ui.player.osd.CatchupProgramSeekBar
+            android:id="@+id/osdCatchupSeekBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingHorizontal="8dp"
+            android:background="@drawable/osd_seek_ripple"
+            android:progressDrawable="@drawable/osd_progress"
+            android:tag="modernBar"
+            android:thumb="@drawable/osd_thumb"
+            android:thumbOffset="0dp" />
+
+        <TextView
+            android:id="@+id/osdCatchupDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_regular"
+            android:gravity="end"
+            android:minWidth="64dp"
+            android:textColor="#B8BDC4"
+            android:textSize="15sp"
+            tools:text="45:00" />
+
+        <ImageButton
+            android:id="@+id/btnCatchupNextProgram"
+            style="@style/Widget.Trama.IconButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_player_pill_icon_focus"
+            android:contentDescription="@string/player_next_program"
+            android:focusable="true"
+            android:src="@drawable/ph_skip_forward"
+            android:visibility="gone"
+            app:tint="@color/csl_player_pill_icon"
+            tools:ignore="TouchTargetSizeCheck"
+            tools:visibility="visible" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="24dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnRewind"
+                    style="@style/Widget.Trama.IconButton"
+                    android:background="@drawable/bg_player_pill_icon_focus"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:focusable="true"
+                    android:contentDescription="@string/player_rewind"
+                    android:src="@drawable/ph_rewind"
+                    android:visibility="gone"
+                    app:tint="@color/csl_player_pill_icon"
+                    tools:visibility="visible" />
+
+                <ImageButton
+                    android:id="@+id/btnPrevChannel"
+                    style="@style/Widget.Trama.IconButton"
+                    android:background="@drawable/bg_player_pill_icon_focus"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="4dp"
+                    android:focusable="true"
+                    android:contentDescription="@string/player_prev_channel"
+                    android:src="@drawable/ph_caret_down"
+                    app:tint="@color/csl_player_pill_icon" />
+
+                <ImageButton
+                    android:id="@+id/btnPlayPause"
+                    style="@style/Widget.Trama.PlayerPlayPauseButton"
+                    android:background="@android:color/transparent"
+                    android:layout_width="48dp"
+                android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:focusable="true"
+                    android:contentDescription="@string/player_play_pause"
+                    android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ph_pause_btn" />
+
+                <ImageButton
+                    android:id="@+id/btnNextChannel"
+                    style="@style/Widget.Trama.IconButton"
+                    android:background="@drawable/bg_player_pill_icon_focus"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:focusable="true"
+                    android:contentDescription="@string/player_next_channel"
+                    android:src="@drawable/ph_caret_up"
+                    app:tint="@color/csl_player_pill_icon" />
+
+                <ImageButton
+                    android:id="@+id/btnForward"
+                    style="@style/Widget.Trama.IconButton"
+                    android:background="@drawable/bg_player_pill_icon_focus"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="4dp"
+                    android:focusable="true"
+                    android:contentDescription="@string/player_forward"
+                    android:src="@drawable/ph_fast_forward"
+                    android:visibility="gone"
+                    app:tint="@color/csl_player_pill_icon"
+                    tools:visibility="visible" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnInfo"
+                    style="@style/Widget.Trama.IconButton"
+                    android:background="@drawable/bg_player_pill_icon_focus"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:focusable="true"
+                    android:contentDescription="@string/player_program_info"
+                    android:src="@drawable/ph_info"
+                    app:tint="@color/csl_player_pill_icon" />
+
+                <ImageButton
+                    android:id="@+id/btnRecord"
+                    style="@style/Widget.Trama.IconButton"
+                    android:background="@drawable/bg_player_pill_icon_focus"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:focusable="true"
+                    android:contentDescription="@string/player_record"
+                    android:src="@drawable/ph_record_ring"
+                    android:visibility="gone"
+                    tools:ignore="TouchTargetSizeCheck"
+                    tools:visibility="visible" 
+                    app:tint="@color/csl_player_record_icon" />
+
+                <ImageButton
+                    android:id="@+id/btnSubtitles"
+                    style="@style/Widget.Trama.IconButton"
+                    android:background="@drawable/bg_player_pill_icon_focus"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:focusable="true"
+                    android:contentDescription="@string/player_subtitles"
+                    android:src="@drawable/ph_closed_captioning"
+                    app:tint="@color/csl_player_pill_icon" />
+
+                <ImageButton
+                    android:id="@+id/btnChannelList"
+                    style="@style/Widget.Trama.IconButton"
+                    android:background="@drawable/bg_player_pill_icon_focus"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:focusable="true"
+                    android:contentDescription="@string/player_channel_list"
+                    android:src="@drawable/ic_television_guide"
+                    app:tint="@color/csl_player_pill_icon_green"
+                    tools:ignore="TouchTargetSizeCheck" />
+
+                <ImageButton
+                    android:id="@+id/btnSettings"
+                    style="@style/Widget.Trama.IconButton"
+                    android:background="@drawable/bg_player_pill_icon_focus"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:focusable="true"
+                    android:contentDescription="@string/player_settings"
+                    android:src="@drawable/ph_gear"
+                    app:tint="@color/csl_player_pill_icon" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/osdCatchupActions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_player_pill_action"
+            android:orientation="horizontal"
+            android:paddingHorizontal="4dp"
+            android:paddingVertical="4dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <FrameLayout
+                android:id="@+id/btnRestartProgram"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_margin="2dp"
+                android:background="@drawable/bg_player_pill_icon_focus"
+                android:clickable="true"
+                android:contentDescription="@string/player_restart_program"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:duplicateParentState="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ph_restart"
+                    app:tint="@color/csl_player_pill_icon" />
+
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/btnBackToLive"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_margin="2dp"
+                android:background="@drawable/bg_player_pill_icon_focus"
+                android:clickable="true"
+                android:contentDescription="@string/player_back_to_live"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:duplicateParentState="true"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ph_broadcast"
+                    app:tint="@color/csl_player_pill_icon" />
+
+            </FrameLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

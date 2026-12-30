@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cada ítem es icono (índice 0) + separador (índice 1, oculto salvo enfocado/seleccionado) +
+     etiqueta (índice 2, oculta salvo rail expandido). TvMenuHandler alterna la visibilidad de la
+     etiqueta y el fondo del rail según el foco — el icono nunca cambia de posición porque el rail
+     siempre mide tv_rail_expanded_width y los ítems están alineados a la izquierda
+     (gravity="start"), no centrados. El grupo de iconos sí se centra verticalmente en la pantalla
+     (gravity="center_vertical"). -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_tv_rail_bar"
+    android:gravity="center_vertical|start"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/tv_rail_icon_start_padding"
+    android:paddingEnd="0dp">
+
+    <LinearLayout
+        android:id="@+id/tvMenuSearch"
+        style="@style/TvRailItem">
+
+        <ImageView
+            style="@style/TvRailItemIcon"
+            android:contentDescription="@string/buscar"
+            android:src="@drawable/ic_rail_search" />
+
+        <View style="@style/TvRailItemSeparator" />
+
+        <TextView style="@style/TvRailItemLabel" android:text="@string/buscar" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tvMenuHome"
+        style="@style/TvRailItem">
+
+        <ImageView
+            style="@style/TvRailItemIcon"
+            android:contentDescription="@string/inicio"
+            android:src="@drawable/ic_rail_home" />
+
+        <View style="@style/TvRailItemSeparator" />
+
+        <TextView style="@style/TvRailItemLabel" android:text="@string/inicio" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tvMenuTv"
+        style="@style/TvRailItem">
+
+        <ImageView
+            style="@style/TvRailItemIcon"
+            android:contentDescription="@string/tv"
+            android:src="@drawable/ic_rail_tv" />
+
+        <View style="@style/TvRailItemSeparator" />
+
+        <TextView style="@style/TvRailItemLabel" android:text="@string/tv" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tvMenuMovies"
+        style="@style/TvRailItem">
+
+        <ImageView
+            style="@style/TvRailItemIcon"
+            android:contentDescription="@string/cine"
+            android:src="@drawable/ic_rail_movies" />
+
+        <View style="@style/TvRailItemSeparator" />
+
+        <TextView style="@style/TvRailItemLabel" android:text="@string/cine" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tvMenuSeries"
+        style="@style/TvRailItem">
+
+        <ImageView
+            style="@style/TvRailItemIcon"
+            android:contentDescription="@string/series"
+            android:src="@drawable/ic_rail_series" />
+
+        <View style="@style/TvRailItemSeparator" />
+
+        <TextView style="@style/TvRailItemLabel" android:text="@string/series" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tvMenuSports"
+        style="@style/TvRailItem">
+
+        <ImageView
+            style="@style/TvRailItemIcon"
+            android:contentDescription="@string/deportes"
+            android:src="@drawable/ic_rail_sports" />
+
+        <View style="@style/TvRailItemSeparator" />
+
+        <TextView style="@style/TvRailItemLabel" android:text="@string/deportes" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tvMenuRecordings"
+        style="@style/TvRailItem">
+
+        <ImageView
+            style="@style/TvRailItemIcon"
+            android:contentDescription="@string/grabaciones"
+            android:src="@drawable/ic_rail_recordings" />
+
+        <View style="@style/TvRailItemSeparator" />
+
+        <TextView style="@style/TvRailItemLabel" android:text="@string/grabaciones" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tvMenuMyList"
+        style="@style/TvRailItem">
+
+        <ImageView
+            style="@style/TvRailItemIcon"
+            android:contentDescription="@string/mi_lista_menu"
+            android:src="@drawable/ic_rail_favorites" />
+
+        <View style="@style/TvRailItemSeparator" />
+
+        <TextView style="@style/TvRailItemLabel" android:text="@string/mi_lista_menu" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tvMenuSettings"
+        style="@style/TvRailItem"
+        android:layout_marginTop="@dimen/tv_rail_group_gap">
+
+        <ImageView
+            style="@style/TvRailItemIcon"
+            android:contentDescription="@string/opciones"
+            android:src="@drawable/ic_rail_settings" />
+
+        <View style="@style/TvRailItemSeparator" />
+
+        <TextView style="@style/TvRailItemLabel" android:text="@string/opciones" />
+    </LinearLayout>
+
+</LinearLayout>

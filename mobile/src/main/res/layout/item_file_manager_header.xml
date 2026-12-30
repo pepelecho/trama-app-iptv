@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cabecera de grupo en la lista de ubicaciones del gestor de archivos (no enfocable). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fontFamily="@font/fira_sans_semibold"
+    android:paddingTop="16dp"
+    android:paddingBottom="8dp"
+    android:paddingHorizontal="4dp"
+    android:textColor="@color/fm_text_secondary"
+    android:textSize="15sp" />

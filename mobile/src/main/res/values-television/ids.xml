@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tag_tv_settings_card" type="id" />
+    <item name="tag_tv_ok_to_edit" type="id" />
+    <item name="tag_tv_ok_to_edit_prev_key" type="id" />
+    <item name="tag_tv_ok_to_edit_focus_chain" type="id" />
+    <item name="tag_tv_options_row_key" type="id" />
+    <item name="tag_tv_options_left_key" type="id" />
+    <item name="tag_tv_options_toggle_state" type="id" />
+    <item name="tag_tv_options_focus_seq" type="id" />
+    <item name="tag_tv_options_focus_enter" type="id" />
+</resources>

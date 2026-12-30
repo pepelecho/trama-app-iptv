@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila TV de un programa / recordatorio / grabación, en versión COMPACTA (densidad alta: espacios
+     de 8/12/16 dp, título 16 sp, resto 12/14 sp): tarjeta con degradado, logo, pastilla de fecha,
+     título en negrita, hora, estado en pastilla (texto + color) y descripción a una línea. En
+     grabaciones, icono de la acción principal. SIEMPRE desplegada y una sola superficie
+     enfocable: OK abre las acciones en un menú flotante. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_tv_schedule_row"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="88dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="16dp">
+
+    <FrameLayout
+        android:layout_width="88dp"
+        android:layout_height="52dp"
+        android:padding="2dp">
+
+        <ImageView
+            android:id="@+id/scheduleLogo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/scheduleDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tv_row_pill_date"
+                android:fontFamily="@font/fira_sans_bold"
+                android:letterSpacing="0.06"
+                android:maxLines="1"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="2dp"
+                android:textAllCaps="true"
+                android:textColor="@color/tv_row_date_text"
+                android:textSize="12sp"
+                tools:text="Hoy" />
+
+            <TextView
+                android:id="@+id/scheduleTime"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="@font/fira_sans_medium"
+                android:maxLines="1"
+                android:textColor="@color/tv_row_time_text"
+                android:textSize="14sp"
+                tools:text="21:45h - 23:00h · Antena 3" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/scheduleTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/fira_sans_extrabold"
+            android:maxLines="1"
+            android:textColor="@color/text_light"
+            android:textSize="18sp"
+            tools:text="El hormiguero" />
+
+        <TextView
+            android:id="@+id/scheduleDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/fira_sans_regular"
+            android:maxLines="1"
+            android:textColor="@color/tv_row_time_text"
+            android:textSize="14sp"
+            tools:text="Programa de entretenimiento presentado por..." />
+        <TextView
+            android:id="@+id/scheduleStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_tv_row_pill_status"
+            android:duplicateParentState="true"
+            android:ellipsize="end"
+            android:fontFamily="@font/fira_sans_bold"
+            android:maxLines="1"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="2dp"
+            android:textColor="@color/tv_options_focus"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="Pospuesto · avisará a las 21:35"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- Acción principal de la grabación (reproducir / grabando). Solo indicador: el OK de la fila
+         abre el menú con todas las acciones. -->
+    <ImageView
+        android:id="@+id/scheduleActionIcon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="12dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:visibility="gone"
+        tools:src="@drawable/ic_play_circle"
+        tools:visibility="visible" />
+</LinearLayout>

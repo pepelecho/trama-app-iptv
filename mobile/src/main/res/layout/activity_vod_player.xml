@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No se convierte a <merge>: vodPlayerRoot se referencia por id en VodPlayerActivity.kt
+     (PlayerInsetHelper, PlaybackErrorOverlay) — un <merge> no tiene vista propia que referenciar. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/vodPlayerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:ignore="MergeRootFrame">
+
+    <!-- Area del vídeo: a pantalla completa en horizontal; en vertical se reduce a 16:9 arriba y debajo
+         aparece vodPortraitPanel (ver VodPlayerActivity.applyLayoutMode). -->
+    <FrameLayout
+        android:id="@+id/vodVideoArea"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="top">
+
+        <org.videolan.libvlc.util.VLCVideoLayout
+            android:id="@+id/videoLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:keepScreenOn="false" />
+
+        <!-- V-6: salida de vídeo del motor Media3 (IptvPlaybackEngine). Oculta salvo que el motor
+             activo sea MEDIA3; LibVLC sigue usando videoLayout. La AspectRatioFrameLayout (media3-ui)
+             mantiene la relación de aspecto del contenido: IptvPlaybackEngine ajusta su resizeMode y
+             aspectRatio según AspectRatioMode. -->
+        <androidx.media3.ui.AspectRatioFrameLayout
+            android:id="@+id/media3AspectFrame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:visibility="gone">
+
+            <SurfaceView
+                android:id="@+id/media3Surface"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+        </androidx.media3.ui.AspectRatioFrameLayout>
+
+        <!-- SUB-1: subtítulos del motor Media3 (VOD). GONE con LibVLC, que pinta los suyos. -->
+        <androidx.media3.ui.SubtitleView
+            android:id="@+id/media3Subtitles"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <com.trama.trama.ui.widgets.LoadingDotsView
+            android:id="@+id/loadingIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@android:color/transparent"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/playbackErrorOverlay"
+            layout="@layout/player_playback_error_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/osdScrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#99000000"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/osdBottomContainer"
+            layout="@layout/player_vod_osd_bottom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNextEpisodePrompt"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/bg_player_next_episode_prompt"
+            android:fontFamily="@font/fira_sans_semibold"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="12dp"
+            android:text="@string/player_next_episode_prompt"
+            android:textAllCaps="false"
+            android:textColor="@color/player_next_episode_prompt_content"
+            android:textSize="14sp"
+            android:visibility="gone"
+            app:backgroundTint="@null"
+            app:icon="@drawable/ic_play_solid"
+            app:iconGravity="textStart"
+            app:iconPadding="10dp"
+            app:iconSize="18dp"
+            app:iconTint="@color/player_next_episode_prompt_content"
+            app:rippleColor="@android:color/transparent"
+            tools:visibility="visible" />
+
+        <ImageButton
+            android:id="@+id/btnPortraitFullscreen"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_portrait_fullscreen"
+            android:contentDescription="@string/player_fullscreen"
+            android:padding="20dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ph_arrows_out"
+            android:visibility="gone"
+            app:tint="@android:color/white" />
+
+    </FrameLayout>
+
+    <include
+        android:id="@+id/vodPortraitPanel"
+        layout="@layout/vod_portrait_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/infoPanelContainer"
+        layout="@layout/player_info_panel"
+        android:layout_width="340dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/trackMenuContainer"
+        layout="@layout/player_track_menu"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/settingsPanelContainer"
+        layout="@layout/player_settings_panel"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/syncDelayPanelContainer"
+        layout="@layout/player_sync_delay_panel"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+</FrameLayout>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:overScrollMode="never"
+    android:scrollbars="none"
+    tools:context="com.trama.trama.ui.fragments.SettingsFragment"
+    tools:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/settings_content_padding_horizontal"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="5dp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:paddingBottom="8dp"
+            android:text="@string/settings_section_legal"
+            android:textColor="@color/text_light"
+            android:textSize="18sp" />
+
+        <TextView
+            style="@style/SettingsSection.Subheader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/settings_subsection_header_margin_top"
+            android:layout_marginBottom="@dimen/settings_subsection_header_margin_bottom"
+            android:text="@string/legal_documents_header" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_form_section"
+            android:orientation="vertical"
+            android:padding="@dimen/form_section_padding">
+
+            <TextView
+                android:id="@+id/rowLegalTerms"
+                style="@style/SettingsSection.ItemTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/touch_target_min"
+                android:text="@string/terms_dialog_title" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="@dimen/settings_field_spacing"
+                android:background="@color/surface_stroke" />
+
+            <TextView
+                android:id="@+id/rowLegalPrivacy"
+                style="@style/SettingsSection.ItemTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/touch_target_min"
+                android:text="@string/legal_privacy_title" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="@dimen/settings_field_spacing"
+                android:background="@color/surface_stroke" />
+
+            <TextView
+                android:id="@+id/rowLegalLicenses"
+                style="@style/SettingsSection.ItemTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/touch_target_min"
+                android:text="@string/legal_licenses_title" />
+
+            <TextView
+                style="@style/SettingsSection.Note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/legal_licenses_description" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/SettingsSection.Subheader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/settings_subsection_header_margin_top"
+            android:layout_marginBottom="@dimen/settings_subsection_header_margin_bottom"
+            android:text="@string/legal_app_header" />
+
+        <TextView
+            android:id="@+id/tvLegalAppVersion"
+            style="@style/SettingsSection.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Trama · Versión 0.1" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

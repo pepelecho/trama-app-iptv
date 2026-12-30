@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ficha de detalle TV sin backdrop horizontal: fundido que se pone justo encima de la
+     carátula vertical (alineada a la derecha). Arranca en negro opaco, igual que el fondo de
+     la pantalla, para que el borde izquierdo de la carátula desaparezca, y se va aclarando
+     hacia la derecha sin llegar a dejarla "desnuda". -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="0"
+        android:startColor="#FF000000"
+        android:centerColor="#A6000000"
+        android:centerX="0.4"
+        android:endColor="#26000000"
+        android:type="linear" />
+</shape>

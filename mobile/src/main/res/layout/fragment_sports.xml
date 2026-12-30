@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Los @+id/sectionTitle, sectionSeeMore, sectionSeeMoreSeparator internos se repiten entre
+     los distintos <include> de esta pantalla (view_section_header*.xml), pero cada <include>
+     tiene su propio android:id, y el código (SportsFragment.kt) siempre accede a través del
+     binding anidado de ese include (p.ej. binding.headerLive.sectionTitle) — nunca por
+     findViewById plano — así que no hay ambigüedad real pese al aviso de lint. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    tools:ignore="DuplicateIncludedIds">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/sportsContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/settings_title_margin_with_menu"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:id="@+id/sportsChannelsTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:fontFamily="@font/fira_sans_extrabold"
+                android:text="@string/sports_channels_title"
+                android:textColor="@color/text_light"
+                android:textSize="19sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/channelsSlider"
+                android:layout_width="match_parent"
+                android:layout_height="170dp"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingVertical="10dp"
+                tools:listitem="@layout/item_slider" />
+
+            <include
+                android:id="@+id/headerLive"
+                layout="@layout/view_sports_live_section_header" />
+
+            <include
+                android:id="@+id/liveEmptyMessage"
+                layout="@layout/view_sports_empty_section"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/eventsRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp" />
+
+            <include
+                android:id="@+id/headerFeatured"
+                layout="@layout/view_section_header_with_more" />
+
+            <include
+                android:id="@+id/featuredEmptyMessage"
+                layout="@layout/view_sports_empty_section"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/eventsRecyclerView2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp" />
+
+            <include
+                android:id="@+id/headerTournaments"
+                layout="@layout/view_section_header" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/sliderTorneo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+            <include
+                android:id="@+id/headerSports"
+                layout="@layout/view_section_header" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/sliderDeporte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
+
+            <include
+                android:id="@+id/headerToday"
+                layout="@layout/view_section_header_with_more" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/eventsRecyclerView3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp" />
+
+            <include
+                android:id="@+id/headerTomorrow"
+                layout="@layout/view_section_header_with_more" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/eventsRecyclerView4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp" />
+
+            <include
+                android:id="@+id/headerMoreEvents"
+                layout="@layout/view_section_header_with_more" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/eventsRecyclerView5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp" />
+
+            <include
+                android:id="@+id/sportsLoadingMoreFooter"
+                layout="@layout/item_home_feed_loading_footer"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/home_feed_loading_footer_height"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.trama.trama.ui.widgets.LoadingDotsView
+        android:id="@+id/sportsLoading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <com.trama.trama.ui.components.NoticeBannerView
+        android:id="@+id/sportsDisabledBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="70dp"
+        android:layout_marginEnd="16dp"
+        android:visibility="gone" />
+
+    <com.trama.trama.ui.components.NoticeBannerView
+        android:id="@+id/sportsErrorBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="70dp"
+        android:layout_marginEnd="16dp"
+        android:visibility="gone" />
+
+    <!-- "Reintentar" bajo el aviso de error de carga (solo visible en ese estado). -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/sportsRetryButton"
+        style="@style/Widget.MaterialComponents.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="150dp"
+        android:text="@string/sports_retry"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/sportsListContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:visibility="gone" />
+
+</FrameLayout>

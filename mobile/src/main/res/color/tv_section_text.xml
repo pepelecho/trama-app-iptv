@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texto de las secciones del carril (Opciones, Mi lista): blanco con el foco (degradado completo),
+     verde claro en la sección actual (degradado suave). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:color="@color/text_light" />
+    <item android:state_selected="true" android:color="@color/tv_section_current_text" />
+    <item android:color="@color/text_light" />
+</selector>

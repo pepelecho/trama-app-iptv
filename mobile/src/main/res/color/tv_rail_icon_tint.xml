@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Prioridad: página actual (seleccionada) siempre en verde, tenga o no el foco encima;
+     cualquier otra página se pone blanca solo mientras el foco está encima; el resto,
+     translúcida. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="@color/tv_options_focus" />
+    <item android:state_focused="true" android:color="@android:color/white" />
+    <item android:color="#FF9B9B9B" />
+</selector>

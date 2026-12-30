@@ -1,0 +1,108 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="5dp"
+    android:layout_margin="4dp"
+    android:focusable="true"
+    android:foreground="@drawable/bg_poster_focus_selector">
+
+    <FrameLayout
+        android:id="@+id/poster_frame"
+        android:layout_width="161dp"
+        android:layout_height="226dp"
+        android:background="@android:color/transparent"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- Imagen de la película -->
+        <ImageView
+            android:id="@+id/movie_image"
+            android:layout_width="161dp"
+            android:layout_height="226dp"
+            android:layout_gravity="center_horizontal"
+            android:contentDescription="@string/movies_image"
+            android:scaleType="centerCrop"
+            tools:ignore="VisualLintBounds" />
+
+        <!-- Capa oscura cuando no hay coincidencia en el catálogo -->
+        <View
+            android:id="@+id/movie_unavailable_overlay"
+            android:layout_width="161dp"
+            android:layout_height="226dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@color/tmdb_unavailable_overlay"
+            android:visibility="gone"
+            tools:visibility="visible"
+            tools:ignore="VisualLintBounds" />
+
+        <!-- Número flotante en la esquina superior derecha -->
+        <TextView
+            android:id="@+id/movie_number"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="top|end"
+            android:gravity="center"
+            android:background="@drawable/circle_background"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnRemoveMovie"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="top|start"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/my_list_remove_item"
+            android:padding="8dp"
+            android:src="@drawable/ic_minus_fill"
+            app:tint="@color/text_light"
+            android:visibility="gone"/>
+
+        <LinearLayout
+            android:id="@+id/progress_bar_container"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:visibility="gone">
+
+            <!-- Barra de progreso -->
+            <View
+                android:id="@+id/progress_bar"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:background="@drawable/progress_fill" />
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- Título de la película -->
+    <TextView
+        android:id="@+id/movie_title"
+        android:layout_width="161dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/fira_sans_medium"
+        android:gravity="start|top"
+        android:includeFontPadding="true"
+        android:lineSpacingExtra="2dp"
+        android:maxLines="2"
+        android:minHeight="@dimen/catalog_poster_title_min_height"
+        android:text="@string/pel_cula"
+        android:textColor="#fff"
+        android:textSize="16sp"
+        android:layout_marginStart="4dp"
+        android:textStyle="bold"
+        android:shadowColor="#000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4" />
+
+</LinearLayout>

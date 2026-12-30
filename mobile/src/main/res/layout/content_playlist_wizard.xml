@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/wizard_horizontal_padding"
+    android:paddingEnd="@dimen/wizard_horizontal_padding">
+        <LinearLayout
+            android:id="@+id/stepIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <View
+                android:id="@+id/dotStep1"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_wizard_dot_active" />
+
+            <Space
+                android:layout_width="8dp"
+                android:layout_height="1dp" />
+
+            <View
+                android:id="@+id/dotStep2"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_wizard_dot_inactive" />
+
+            <Space
+                android:layout_width="8dp"
+                android:layout_height="1dp" />
+
+            <View
+                android:id="@+id/dotStep3"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_wizard_dot_inactive" />
+
+            <Space
+                android:layout_width="8dp"
+                android:layout_height="1dp" />
+
+            <View
+                android:id="@+id/dotStep4"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_wizard_dot_inactive"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scrollContent"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <FrameLayout
+                android:id="@+id/stepsHost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="200dp">
+
+                <!-- PASO 0 (solo móvil): elegir entre datos nuevos o importar un backup -->
+                <LinearLayout
+                    android:id="@+id/stepStartChoice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_bold"
+                        android:gravity="center"
+                        android:text="@string/wizard_start_title"
+                        android:textColor="@color/text_light"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="28dp"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:gravity="center"
+                        android:text="@string/wizard_start_subtitle"
+                        android:textColor="@color/text_muted"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:id="@+id/btnStartAddNew"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_wizard_choice_primary"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:minHeight="76dp"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="14dp">
+
+                        <ImageView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_wizard_choice_icon_primary"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_wizard_add"
+                            app:tint="@color/clr_primary" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/fira_sans_bold"
+                                android:text="@string/wizard_start_add_new"
+                                android:textColor="@color/text_light"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/fira_sans_regular"
+                                android:text="@string/wizard_start_add_new_desc"
+                                android:textColor="@color/text_muted"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnStartImportBackup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_wizard_choice_secondary"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:minHeight="76dp"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="14dp">
+
+                        <ImageView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_wizard_choice_icon_secondary"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_wizard_backup_restore"
+                            app:tint="@color/text_light" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/fira_sans_bold"
+                                android:text="@string/wizard_start_import_backup"
+                                android:textColor="@color/text_light"
+                                android:textSize="16sp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/fira_sans_regular"
+                                android:text="@string/wizard_start_import_backup_desc"
+                                android:textColor="@color/text_muted"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- PASO 1 -->
+                <LinearLayout
+                    android:id="@+id/stepPlaylistData"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_bold"
+                        android:gravity="center"
+                        android:text="@string/wizard_step1_title"
+                        android:textColor="@color/text_light"
+                        android:textSize="22sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="24dp"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:gravity="center"
+                        android:text="@string/wizard_step1_subtitle"
+                        android:textColor="@color/text_muted"
+                        android:textSize="14sp" />
+
+                    <com.trama.trama.ui.components.PlaylistNameFieldView
+                        android:id="@+id/playlistNameFieldView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_form_section"
+                        android:orientation="vertical"
+                        android:padding="@dimen/form_section_padding">
+
+                        <TextView
+                            style="@style/PlaylistForm.SectionTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/wizard_type_title" />
+
+                        <TextView
+                            style="@style/PlaylistForm.FieldLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="12dp"
+                            android:text="@string/wizard_type_subtitle" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/btnXtream"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/playlist_type_chip_height"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_wizard_choice_selected"
+                                android:fontFamily="@font/fira_sans_medium"
+                                android:stateListAnimator="@null"
+                                android:text="@string/playlist_type_xtream"
+                                android:textAllCaps="false"
+                                android:textColor="@color/text_light"
+                                android:textSize="@dimen/playlist_type_chip_text_size"
+                                app:backgroundTint="@null" />
+
+                            <Space
+                                android:layout_width="10dp"
+                                android:layout_height="1dp" />
+
+                            <Button
+                                android:id="@+id/btnM3u"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/playlist_type_chip_height"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_wizard_choice_unselected"
+                                android:fontFamily="@font/fira_sans_medium"
+                                android:stateListAnimator="@null"
+                                android:text="@string/playlist_type_m3u"
+                                android:textAllCaps="false"
+                                android:textColor="@color/text_light"
+                                android:textSize="@dimen/playlist_type_chip_text_size"
+                                app:backgroundTint="@null" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/m3uNoticeBanner"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/bg_info_banner"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="12dp"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_info" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/fira_sans_regular"
+                                android:lineSpacingExtra="2dp"
+                                android:text="@string/wizard_m3u_notice"
+                                android:textColor="@color/info_text"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- PASO 2 CONEXIÓN -->
+                <LinearLayout
+                    android:id="@+id/stepConnection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_bold"
+                        android:gravity="center"
+                        android:text="@string/wizard_step2_title"
+                        android:textColor="@color/text_light"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="20dp"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:gravity="center"
+                        android:text="@string/wizard_step2_subtitle"
+                        android:textColor="@color/text_muted"
+                        android:textSize="14sp" />
+
+                    <com.trama.trama.ui.components.PlaylistFormView
+                        android:id="@+id/playlistFormView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <!-- PASO 2 ANÁLISIS -->
+                <LinearLayout
+                    android:id="@+id/stepAnalysis"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="24dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_bold"
+                        android:gravity="center"
+                        android:text="@string/wizard_analyzing_title"
+                        android:textColor="@color/text_light"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:id="@+id/tvAnalysisStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="24dp"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:gravity="center"
+                        android:text="@string/wizard_analyzing_connecting"
+                        android:textColor="@color/text_muted"
+                        android:textSize="14sp" />
+
+                    <ProgressBar
+                        android:id="@+id/progressAnalysis"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:indeterminate="false"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressBackgroundTint="@color/input_stroke"
+                        android:progressTint="@color/clr_primary" />
+
+                    <TextView
+                        android:id="@+id/tvAnalysisProgress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:text="@string/wizard_progress_zero"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- PASO 3 CATEGORÍAS -->
+                <LinearLayout
+                    android:id="@+id/stepCategories"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_bold"
+                        android:gravity="center"
+                        android:text="@string/wizard_step3_title"
+                        android:textColor="@color/text_light"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="20dp"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:gravity="center"
+                        android:text="@string/wizard_step3_subtitle"
+                        android:textColor="@color/text_muted"
+                        android:textSize="14sp" />
+
+                    <com.trama.trama.ui.components.CategorySelectionView
+                        android:id="@+id/categorySelectionView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <!-- PASO 4 REGIÓN -->
+                <LinearLayout
+                    android:id="@+id/stepRegion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fira_sans_bold"
+                        android:gravity="center"
+                        android:text="@string/wizard_step4_title"
+                        android:textColor="@color/text_light"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="16dp"
+                        android:fontFamily="@font/fira_sans_regular"
+                        android:gravity="center"
+                        android:text="@string/wizard_step4_subtitle"
+                        android:textColor="@color/text_muted"
+                        android:textSize="14sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp"
+                        android:background="@drawable/bg_info_banner"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="12dp">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_info" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/fira_sans_light"
+                            android:lineSpacingExtra="3dp"
+                            android:text="@string/wizard_privacy_notice"
+                            android:textColor="@color/info_text"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_form_section"
+                        android:orientation="vertical"
+                        android:padding="@dimen/form_section_padding">
+
+                        <TextView
+                            style="@style/PlaylistForm.FieldLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="6dp"
+                            android:text="@string/opcionCountry" />
+
+                        <Spinner
+                            android:id="@+id/spCountry"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:minHeight="@dimen/form_input_min_height"
+                            android:popupBackground="@color/input_surface"
+                            android:spinnerMode="dropdown"
+                            app:backgroundTint="@null" />
+
+                        <TextView
+                            style="@style/PlaylistForm.FieldLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:layout_marginBottom="6dp"
+                            android:text="@string/opcionLanguage" />
+
+                        <Spinner
+                            android:id="@+id/spLanguage"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@null"
+                            android:minHeight="@dimen/form_input_min_height"
+                            android:popupBackground="@color/input_surface"
+                            android:spinnerMode="dropdown"
+                            app:backgroundTint="@null" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+        </androidx.core.widget.NestedScrollView>
+
+    <Button
+        android:id="@+id/btnContinue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/bg_btn_primary"
+        android:fontFamily="@font/fira_sans_medium"
+        android:minHeight="52dp"
+        android:stateListAnimator="@null"
+        android:text="@string/continueStep"
+        android:textAllCaps="false"
+        android:textColor="@color/tv_primary_btn_text"
+        app:backgroundTint="@null"
+        tools:ignore="TextContrastCheck" />
+
+    <LinearLayout
+        android:id="@+id/savingIndicatorRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="24dp"
+        android:background="@drawable/bg_btn_primary_loading"
+        android:gravity="center"
+        android:minHeight="52dp"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ProgressBar
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:indeterminateTint="@color/white" />
+
+        <TextView
+            android:id="@+id/tvSavingMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:text="@string/wizard_saving_message"
+            android:textColor="@color/white"
+            android:textSize="14sp" />
+    </LinearLayout>
+</LinearLayout>

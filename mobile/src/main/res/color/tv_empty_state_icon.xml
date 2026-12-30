@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono de los estados vacíos enfocables de TV: se aclara con el foco, igual que el texto
+     (ver tv_empty_state_text). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/text_light" android:state_focused="true" />
+    <item android:color="#777777" />
+</selector>

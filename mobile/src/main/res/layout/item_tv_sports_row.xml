@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/rowHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/tv_content_start_inset"
+        android:paddingEnd="@dimen/tv_content_horizontal_padding">
+
+        <TextView
+            android:id="@+id/rowTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_extrabold"
+            android:textColor="@color/text_light"
+            android:textSize="@dimen/tv_home_row_title_text_size"
+            tools:text="En directo" />
+
+        <!-- Aviso "horarios orientativos", solo en la fila "En directo" (ver TvSportsFragment
+             .buildSections). Mismo icono que SportsFragment (móvil, sectionInfoIcon), a la
+             derecha del título; en TV siempre visible (sin plegar/desplegar: no hay una
+             interacción de D-pad natural para un icono "info" dentro de la cabecera de la fila). -->
+        <ImageView
+            android:id="@+id/rowNoticeIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="8dp"
+            android:contentDescription="@string/sports_live_schedule_notice"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_info"
+            android:visibility="gone"
+            app:tint="#888888"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/rowNotice"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/fira_sans_regular"
+            android:maxLines="1"
+            android:textColor="@color/info_text"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="Los horarios de los eventos en directo son orientativos."
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- El «Más» de las filas de eventos NO va en esta cabecera: es el primer elemento del
+         carrusel (item_tv_sports_more_tile), a la izquierda del primer evento. -->
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rowRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/tv_content_start_inset"
+        android:paddingEnd="16dp" />
+
+</LinearLayout>

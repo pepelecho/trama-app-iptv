@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV: al enfocar, fondo blanco liso (sin anillo) y texto oscuro (ver tv_primary_btn_text). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <corners android:radius="50dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#2FB86E" />
+            <corners android:radius="50dp" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/bg_btn_pill" />
+</selector>

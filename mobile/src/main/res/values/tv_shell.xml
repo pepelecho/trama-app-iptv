@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Recursos del shell TV referenciados desde layout/ (activity_tv_*, fragment_tv_*, item_tv_*).
+  Archivo aparte para no modificar dimens.xml/themes.xml del HEAD (UI móvil intacta).
+  Nada de la UI móvil referencia estos nombres.
+-->
+<resources>
+    <dimen name="tv_rail_expanded_width">420dp</dimen>
+    <!-- Hueco extra sobre Opciones: separa la navegación de los ajustes. -->
+    <dimen name="tv_rail_group_gap">18dp</dimen>
+    <dimen name="tv_menu_logo_shift">58dp</dimen>
+    <dimen name="tv_brand_mono_width">28dp</dimen>
+    <dimen name="tv_brand_mono_start">42dp</dimen>
+    <dimen name="tv_brand_mono_top">30.5dp</dimen>
+    <dimen name="tv_rail_icon_start_padding">33dp</dimen>
+    <dimen name="tv_rail_label_margin_start">10dp</dimen>
+    <dimen name="tv_rail_label_text_size">16sp</dimen>
+    <dimen name="tv_hero_button_text_size">15sp</dimen>
+    <dimen name="tv_home_row_tmdb_logo_width">100dp</dimen>
+    <dimen name="tv_poster_card_number_size">36dp</dimen>
+
+    <style name="TvRailItemSeparator">
+        <item name="android:layout_width">2dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:background">@color/tv_rail_separator_tint</item>
+        <item name="android:visibility">gone</item>
+        <item name="android:duplicateParentState">true</item>
+    </style>
+
+    <style name="TvRailItemLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/tv_rail_label_margin_start</item>
+        <item name="android:fontFamily">@font/fira_sans_medium</item>
+        <item name="android:textColor">@color/tv_rail_label_text_tint</item>
+        <item name="android:textSize">@dimen/tv_rail_label_text_size</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:visibility">gone</item>
+        <item name="android:duplicateParentState">true</item>
+    </style>
+
+</resources>

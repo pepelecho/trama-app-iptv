@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texto de la pill de categoría: blanco mientras tiene el foco D-pad (fondo verde), gris oscuro
+     sobre la pill activa sin foco (fondo claro), gris claro en el resto. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:color="@color/epg_category_pill_text_focused" />
+    <item android:state_activated="true" android:color="@color/epg_category_pill_text_activated" />
+    <item android:color="@color/epg_category_pill_text_inactive" />
+</selector>

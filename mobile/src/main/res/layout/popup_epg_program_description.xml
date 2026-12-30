@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Descripción completa de un programa (mantener pulsado OK sobre la celda, EpgGuideFragment /
+     EpgProgramDescriptionPopup): panel a pantalla completa con velo oscuro translúcido
+     (epgDescriptionRoot) sobre el resto de la guía y la tarjeta anclada a la esquina superior
+     derecha. Ancho fijo para que el texto envuelva de forma legible; el cuerpo va dentro de un
+     ScrollView con barra visible para descripciones largas (EpgProgramDescriptionPopup acota su
+     alto si no cabe entera). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/epgDescriptionRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/epg_scrim">
+
+    <LinearLayout
+        android:id="@+id/epgDescriptionCard"
+        android:layout_width="@dimen/epg_description_popup_width"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="32dp"
+        android:background="@drawable/epg_day_popup_background"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/epgDescriptionTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/fira_sans_bold"
+            android:maxLines="2"
+            android:textColor="@color/epg_input_text"
+            android:textSize="@dimen/epg_description_popup_title_text_size"
+            tools:text="El verano se mueve - T1, E55: Episodio 55" />
+
+        <TextView
+            android:id="@+id/epgDescriptionMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/fira_sans_regular"
+            android:maxLines="1"
+            android:textColor="@color/clr_primary"
+            android:textSize="@dimen/epg_description_popup_meta_text_size"
+            tools:text="10 sept. 15:45 - 17:00 | 67 min" />
+
+        <ScrollView
+            android:id="@+id/epgDescriptionScroll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fadeScrollbars="false"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:scrollbarStyle="insideOverlay"
+            android:scrollbars="vertical">
+
+            <TextView
+                android:id="@+id/epgDescriptionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/fira_sans_regular"
+                android:lineSpacingExtra="4dp"
+                android:paddingStart="0dp"
+                android:paddingEnd="10dp"
+                android:textColor="@color/epg_header_text_secondary"
+                android:textSize="@dimen/epg_description_popup_body_text_size"
+                tools:text="Begoña Montes es una mujer atrapada en un matrimonio abusivo que busca la libertad para ella y su hijastra. Pero la España de 1958 no promete grandes oportunidades para una mujer sola." />
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>

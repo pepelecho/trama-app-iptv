@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estilos del shell TV. En televisión sustituyen/amplían los de values/themes.xml. -->
+<resources>
+    <!-- Ítem del rail con icono + etiqueta (el width fijo de values/ no cabe la label). -->
+    <style name="TvRailItem">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">@dimen/tv_rail_item_size</item>
+        <item name="android:layout_marginBottom">@dimen/tv_rail_item_spacing</item>
+        <item name="android:background">@drawable/bg_tv_rail_item_focus_selector</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingEnd">8dp</item>
+    </style>
+
+    <style name="TvRailItemIcon">
+        <item name="android:layout_width">@dimen/tv_rail_icon_size</item>
+        <item name="android:layout_height">@dimen/tv_rail_icon_size</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:layout_marginStart">9dp</item>
+        <item name="android:tint">@color/tv_rail_icon_tint</item>
+        <item name="android:duplicateParentState">true</item>
+    </style>
+
+    <!-- Separador entre icono y etiqueta: reserva su espacio siempre que el rail está
+         expandido (TvMenuHandler) para que el texto no se desplace; solo se PINTA (blanco) en
+         el overlay de foco sobre una página que no es la actual — ver tv_rail_separator_tint. -->
+    <style name="TvRailItemSeparator">
+        <item name="android:layout_width">2dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:background">@color/tv_rail_separator_tint</item>
+        <item name="android:visibility">gone</item>
+        <item name="android:duplicateParentState">true</item>
+    </style>
+
+    <style name="TvRailItemLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">@dimen/tv_rail_label_margin_start</item>
+        <item name="android:fontFamily">@font/fira_sans_regular</item>
+        <item name="android:textColor">@color/tv_rail_label_text_tint</item>
+        <item name="android:textSize">@dimen/tv_rail_label_text_size</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:visibility">gone</item>
+        <item name="android:duplicateParentState">true</item>
+    </style>
+
+    <!-- Formularios de listas (asistente, editor de fuentes EPG) vistos desde el sofá: las
+         etiquetas de 12sp de móvil no se leen a distancia. -->
+    <style name="PlaylistForm.SectionTitle">
+        <item name="android:fontFamily">@font/fira_sans_semibold</item>
+        <item name="android:textColor">@color/text_light</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="PlaylistForm.FieldLabel">
+        <item name="android:fontFamily">@font/fira_sans_regular</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_medium"
+        android:text="@string/editor_user_agent_hint_desc"
+        android:textColor="@color/text_muted"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        style="@style/TramaTextField.Container">
+
+        <EditText
+            android:id="@+id/etUserAgent"
+            style="@style/TramaTextField.Input"
+            android:hint="@string/editor_user_agent_hint"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLines="2"
+            tools:ignore="TouchTargetSizeCheck" />
+
+        <ImageView
+            style="@style/TramaTextField.Icon"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_user"
+            app:tint="#D5D5D5" />
+
+    </LinearLayout>
+
+</LinearLayout>

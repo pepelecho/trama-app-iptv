@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo de un desplegable anclado de la guía EPG (día, acciones de programa): gris azulado
+     discreto, sin borde. Se asigna directamente al PopupWindow (no al root del layout) para que su
+     `elevation` proyecte una sombra real usando este mismo contorno redondeado como sombra
+     "flotando" sobre el Canvas, en vez de un borde. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/epg_popup_background" />
+    <corners android:radius="@dimen/epg_input_radius" />
+</shape>

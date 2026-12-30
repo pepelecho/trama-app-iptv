@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Política de Privacidad a pantalla completa: Activity propia, no un diálogo sobre Opciones.
+     Solo TV por ahora (TvOptionsLegalSection); en móvil la Privacidad se abre en el navegador
+     del sistema (PrivacyPolicyLinks.open), ver LegalSettingsFragment. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white">
+
+    <WebView
+        android:id="@+id/webPrivacyPolicy"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ProgressBar
+        android:id="@+id/pbPrivacyLoading"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center" />
+
+    <TextView
+        android:id="@+id/tvPrivacyLoadError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:fontFamily="@font/fira_sans_regular"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="@string/legal_privacy_load_error"
+        android:textColor="#333333"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+</FrameLayout>

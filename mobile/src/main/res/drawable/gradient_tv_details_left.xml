@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Degradado izquierda→derecha de la ficha de detalle TV: más denso que el del Hero porque
+     aquí la columna de texto (sinopsis incluida) ocupa media pantalla sobre el backdrop. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="0"
+        android:startColor="#E6000000"
+        android:centerColor="#80000000"
+        android:endColor="#00000000"
+        android:type="linear" />
+</shape>

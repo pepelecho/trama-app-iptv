@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tecla del PIN: con foco (mando de TV) borde blanco; sin foco, solo el relleno. La onda del
+     ripple sigue funcionando al tocar en móvil. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/surface_stroke">
+    <item>
+        <selector>
+            <item android:state_focused="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/surface_elevated" />
+                    <stroke
+                        android:width="2dp"
+                        android:color="@android:color/white" />
+                    <corners android:radius="12dp" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/surface_elevated" />
+                    <corners android:radius="12dp" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

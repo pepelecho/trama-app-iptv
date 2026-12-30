@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso "Reproducir siguiente episodio" en móvil: siempre blanco (no hay selección con mando),
+     mismo radio que la versión TV (bg_player_next_episode_prompt). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/white" />
+    <corners android:radius="8dp" />
+</shape>

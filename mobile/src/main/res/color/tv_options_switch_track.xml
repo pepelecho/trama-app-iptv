@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pista del Switch en Opciones TV: verde cuando ON, gris oscuro cuando OFF. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:color="#FF50C878" />
+    <item android:color="#FF3A3E45" />
+</selector>

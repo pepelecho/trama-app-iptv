@@ -1,0 +1,46 @@
+Módulo :media3-ffmpeg de Trama
+==============================
+
+CÓDIGO JAVA / JNI VENDORIZADO
+----------------------------
+Los ficheros de:
+    src/main/java/androidx/media3/decoder/ffmpeg/{FfmpegAudioDecoder,FfmpegAudioRenderer,
+        FfmpegDecoderException,FfmpegLibrary}.java
+    src/main/jni/ffmpeg_jni.cc
+están vendorizados del proyecto AndroidX Media (androidx/media), tag 1.11.0,
+directorio libraries/decoder_ffmpeg/. Copyright The Android Open Source Project.
+Licencia: Apache License 2.0.
+
+Deviaciones respecto al original:
+  - No se incluye ExperimentalFfmpegVideoRenderer.java (stub no funcional; se reemplaza por la
+    implementación propia de Trama, ver abajo).
+  - No se incluye package-info.java (@NonNullApi; solo análisis estático).
+  - FfmpegLibrary.java: se elimina un enlace Javadoc a la clase omitida y se añaden los MIME de
+    vídeo (VIDEO_H264 -> "h264", VIDEO_H265 -> "hevc", VIDEO_MPEG2 -> "mpeg2video",
+    VIDEO_MPEG -> "mpeg1video", VIDEO_VP9 -> "vp9").
+  - src/main/jni/CMakeLists.txt y src/main/jni/build_ffmpeg.sh: modificados por Trama (V-4/V-5.2/
+    V-5.3) para habilitar swscale + decoders de vídeo h264/hevc/mpeg1video/mpeg2video/vp9
+    (+ parsers h264/hevc/mpegvideo/vp9) y enlazar ffmpeg_video_jni.cc.
+
+CÓDIGO PROPIO DE TRAMA (Apache-2.0, escrito desde cero, NO derivado de androidx/media ni de c2b4ef9)
+-------------------------------------------------------------------------------------------------
+  - src/main/java/androidx/media3/decoder/ffmpeg/{FfmpegVideoDecoder,FfmpegVideoRenderer,
+        FfmpegVideoColors}.java  — decoder/renderer de vídeo FFmpeg (V-4), siguiendo el contrato
+        público de androidx.media3 (DecoderVideoRenderer / SimpleDecoder / VideoDecoderOutputBuffer).
+  - src/main/jni/ffmpeg_video_jni.cc  — puente JNI de vídeo (avcodec_send_packet /
+        avcodec_receive_frame / ANativeWindow).
+
+LIBRERÍA NATIVA
+---------------
+src/main/jniLibs/<abi>/libffmpegJNI.so se construye a partir de:
+  - FFmpeg (https://ffmpeg.org), rama release/6.0, enlazada ESTÁTICAMENTE.
+    Licencia: LGPL v2.1 o posterior (build por defecto de build_ffmpeg.sh, SIN --enable-gpl,
+    SIN --enable-nonfree). No se habilitan codecs ni componentes GPL.
+  - ffmpeg_jni.cc (Apache-2.0, ver arriba).
+Producida por .github/workflows/build-media3-ffmpeg.yml.
+
+CUMPLIMIENTO LGPL
+-----------------
+Igual que LibVLC y :ffmpegmin en este proyecto: la app debe ofrecer la pantalla de licencias
+y la oferta de código fuente / posibilidad de reenlazar. La .so es un artefacto separado,
+reemplazable. Ver la nota de licencias de librerías nativas del proyecto.

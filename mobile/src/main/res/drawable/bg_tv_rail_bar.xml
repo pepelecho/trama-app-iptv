@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rail lateral TV: transparente puro. Flota sobre el contenido (Hero u otra pantalla),
+     que ahora se dibuja debajo y ocupa toda la pantalla. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@android:color/transparent" />
+</shape>

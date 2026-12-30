@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fm_divider">#FF2A3038</color>
+    <color name="fm_text_secondary">#FFA7AFB8</color>
+    <!-- TV: verde de la maqueta del reproductor. -->
+    <color name="player_accent">#46A46A</color>
+</resources>

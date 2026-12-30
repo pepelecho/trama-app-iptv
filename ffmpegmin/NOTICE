@@ -1,0 +1,33 @@
+ffmpegmin — FFmpeg mínimo para la grabación de Trama
+====================================================
+
+libtramaffmpeg.so contiene FFmpeg n9.0.1 enlazado ESTÁTICAMENTE, compilado con
+(la lista canónica y ejecutable está en .github/workflows/build-ffmpeg-min.yml):
+
+  --enable-version3            (LGPLv3; NO se pasa --enable-gpl)
+  --disable-everything
+  --disable-network
+  --disable-programs --disable-doc --disable-htmlpages --disable-manpages
+  --disable-avdevice --disable-avfilter --disable-swscale --disable-swresample --disable-postproc
+  --disable-debug --enable-small
+  --enable-static --disable-shared --enable-pic
+  --enable-demuxer=mpegts,mpegtsraw,h264,hevc,aac,mp3,ac3,eac3
+  --enable-muxer=mpegts
+  --enable-parser=h264,hevc,aac,aac_latm,ac3,mpegaudio,mpegvideo,mpeg4video,dvbsub
+  --enable-bsf=h264_mp4toannexb,hevc_mp4toannexb
+  --enable-protocol=file
+
+Sin decoders ni encoders: la grabación solo hace remux `-c copy` a MPEG-TS y sondeo de
+duración/formato de ficheros LOCALES. Los subtítulos DVB y el teletexto se copian tal cual
+por el (de)muxer mpegts (no hay parser de dvb_teletext en FFmpeg).
+
+LICENCIA
+--------
+FFmpeg — LGPL v3.0 (por --enable-version3 sin --enable-gpl).
+  https://www.ffmpeg.org/legal.html
+  Texto: https://www.gnu.org/licenses/lgpl-3.0.html
+El código fuente de FFmpeg n9.0.1 usado está disponible en https://ffmpeg.org/releases/
+(ffmpeg-9.0.1.tar.xz). La configuración exacta del build está arriba y en
+.github/workflows/build-ffmpeg-min.yml.
+
+tramaffmpeg.c / tramaffmpeg_jni.c — código propio de Trama.

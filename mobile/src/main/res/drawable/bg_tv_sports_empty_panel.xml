@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo del panel "No hay eventos disponibles" de Deportes en TV: negro, igual que la página
+     (en móvil sigue siendo el gris oscuro de sports_empty_background). Sin estado de foco a
+     propósito: el foco de este panel solo aclara su icono y su texto (tv_empty_state_text). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@android:color/black" />
+    <corners android:radius="12dp" />
+</shape>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- Ocupa toda la pantalla: el rail flota transparente por encima (declarado después, se
+         dibuja encima), así el contenido (p. ej. el backdrop del Hero) llega hasta el borde
+         real de la pantalla en vez de detenerse en el borde del rail. -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/tvContentContainer"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:descendantFocusability="afterDescendants"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:layout="@layout/fragment_tv_home" />
+
+    <!-- Atenúa muy sutilmente el contenido del hero bajo la columna del menú. En z-order queda
+         entre el contenido (debajo) y el rail (encima, por su elevation), así que no afecta a
+         la legibilidad del menú. Oculto salvo con el menú abierto (TvMenuHandler). -->
+    <View
+        android:id="@+id/tvMenuHeroScrim"
+        android:layout_width="@dimen/tv_rail_expanded_width"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_tv_menu_hero_scrim"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/tvMenuFragment"
+        android:name="com.trama.trama.ui.androidtv.fragment.TvMenuFragment"
+        android:layout_width="@dimen/tv_rail_expanded_width"
+        android:layout_height="match_parent"
+        android:elevation="@dimen/tv_menu_elevation"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:layout="@layout/fragment_tv_menu" />
+
+    <!-- Logo de marca único por encima del menú (ver TvMainActivity.updateBrandLogo): el completo
+         mientras el hero está a la vista y el monograma Tr. cuando no. El logo del propio hero
+         (heroLogo en item_tv_hero) va transparente para no duplicarlo. -->
+    <com.trama.trama.ui.androidtv.menu.TvBrandWordmarkView
+        android:id="@+id/tvMenuLogoOverlay"
+        android:layout_width="@dimen/tv_hero_logo_width"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/tv_brand_mono_start"
+        android:layout_marginTop="30.65dp"
+        android:contentDescription="@string/logo_aplicacion"
+        android:elevation="@dimen/tv_fullscreen_content_overlay_elevation"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Avisos de sincronización (lista / EPG, en curso o recién terminados). Una sola banda para
+         todas las secciones de TV: no tapa ni sustituye el contenido y no recibe foco. Se
+         alimenta sola de SyncNoticeCenter (solo trabajo pedido por el usuario). -->
+    <com.trama.trama.ui.components.SyncBannerView
+        android:id="@+id/tvSyncBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:elevation="@dimen/tv_fullscreen_content_overlay_elevation"
+        android:focusable="false"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:visibility="visible" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/red_dot.xml -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="10dp"
+    android:height="10dp"
+    android:viewportWidth="10"
+    android:viewportHeight="10">
+    <path
+        android:fillColor="#ff3c41"
+        android:pathData="M5,0 a5,5 0 1,0 0,10 a5,5 0 1,0 0,-10" />
+</vector>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de episodio TV: un contenedor que agrupa imagen y título (igual que item_episode en
+     móvil), con fondo translúcido. El foco se pinta en el propio contenedor. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="12dp"
+    android:background="@drawable/bg_tv_episode_card"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <FrameLayout
+        android:id="@+id/episodeFrame"
+        android:layout_width="@dimen/tv_episode_card_width"
+        android:layout_height="@dimen/tv_episode_card_height">
+
+        <ImageView
+            android:id="@+id/episodeImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/show_image"
+            android:scaleType="centerCrop" />
+
+        <LinearLayout
+            android:id="@+id/progressBarContainer"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_gravity="bottom"
+            android:visibility="gone">
+
+            <View
+                android:id="@+id/progressBar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/progress_fill" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/episodeTitle"
+        android:layout_width="@dimen/tv_episode_card_width"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/fira_sans_medium"
+        android:maxLines="1"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/tv_poster_card_title_text_size"
+        tools:text="E1: Título del episodio" />
+
+</LinearLayout>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aviso de recordatorio de Android TV (TvReminderBannerController): franja superior con el logo
+     del canal, el programa, su horario y los botones Ver / Posponer / Descartar. Se usa tal cual
+     en el diálogo que sale encima de la pantalla actual y en TvReminderAlertActivity.
+
+     FrameLayout + child NO se fusionan a propósito (falso positivo de lint): el padding grande
+     (zona segura de overscan TV) debe quedar FUERA del fondo `bg_tv_reminder_banner` de la
+     tarjeta; pasarlo como margin en vez de padding cambiaría el tipo de LayoutParams según el
+     contenedor real de cada uno de los dos sitios donde se infla esta vista, sin poder
+     verificar en dispositivo, no se toca. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="88dp"
+    android:paddingTop="24dp"
+    android:paddingEnd="88dp"
+    android:paddingBottom="12dp"
+    tools:ignore="UselessParent">
+
+    <LinearLayout
+        android:id="@+id/tvReminderBannerCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_tv_reminder_banner"
+        android:gravity="center_vertical"
+        android:minHeight="64dp"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="10dp">
+
+        <ImageView
+            android:id="@+id/ivReminderBannerLogo"
+            android:layout_width="76dp"
+            android:layout_height="42dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            tools:src="@drawable/image_not_found" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvReminderBannerTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/fira_sans_semibold"
+                android:maxLines="1"
+                android:textColor="@color/text_light"
+                android:textSize="18sp"
+                tools:text="Bakalá T26/27 E2" />
+
+            <TextView
+                android:id="@+id/tvReminderBannerMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/fira_sans_regular"
+                android:maxLines="1"
+                android:textColor="@color/text_muted"
+                android:textSize="14sp"
+                tools:text="16:14 — 16:42   En 2 minutos" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnReminderBannerView"
+            style="@style/TvReminderBannerButton"
+            tools:text="Ver (28)" />
+
+        <TextView
+            android:id="@+id/btnReminderBannerLater"
+            style="@style/TvReminderBannerButton"
+            android:layout_marginStart="4dp"
+            android:text="@string/tv_reminder_banner_later" />
+
+        <TextView
+            android:id="@+id/btnReminderBannerDismiss"
+            style="@style/TvReminderBannerButton"
+            android:layout_marginStart="4dp"
+            tools:text="Descartar" />
+    </LinearLayout>
+</FrameLayout>

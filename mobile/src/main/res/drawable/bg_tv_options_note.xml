@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de las notas aclaratorias de Opciones TV (item_tv_options_note): misma forma que
+     bg_info_banner pero en AZUL (la familia del #007BFF de "seguir viendo" y la línea de "ahora"
+     de la guía). El usuario la pidió así: con el foco, los interruptores y los botones ya hay
+     mucho verde en esa pantalla, y el azul además la distingue como información, no como acción. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/tv_options_note_fill" />
+    <corners android:radius="@dimen/form_section_radius" />
+    <stroke
+        android:width="1dp"
+        android:color="@color/tv_options_note_stroke" />
+</shape>

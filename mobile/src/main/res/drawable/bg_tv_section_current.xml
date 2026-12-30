@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sección actual del carril sin foco: el gris de la pill activa de la Guía TV (#5A5E62) al 60 % de
+     opacidad, con texto blanco (tv_section_current_text) para compensar el fondo más oscuro. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/tv_section_current_bg" />
+    <corners android:radius="8dp" />
+</shape>

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    Configuración General
+    Contenido desplazable bajo el menú flotante
+-->
+
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:overScrollMode="never"
+    android:scrollbars="none"
+    tools:context="com.trama.trama.ui.fragments.SettingsFragment"
+    tools:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="16dp">
+
+        <!-- ====================================================== -->
+        <!-- TÍTULO -->
+        <!-- ====================================================== -->
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="5dp"
+            android:layout_marginStart="5dp"
+            android:fontFamily="@font/fira_sans_medium"
+            android:paddingBottom="8dp"
+            android:text="@string/generalTitle"
+            android:textColor="@color/text_light"
+            android:textSize="18sp" />
+
+        <!-- ====================================================== -->
+        <!-- IDIOMA -->
+        <!-- ====================================================== -->
+
+        <LinearLayout
+            android:id="@+id/itemLanguage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/bg_rounded_4"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvLanguageTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/fira_sans_semibold"
+                android:text="@string/opcionLanguage"
+                android:textColor="@color/text_light" />
+
+            <Spinner
+                android:id="@+id/spLanguage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/spinner_background_dark"
+                android:popupBackground="@color/spinner_dropdown_background_dark"
+                android:spinnerMode="dropdown"
+                tools:ignore="TouchTargetSizeCheck" />
+
+        </LinearLayout>
+
+        <!-- ====================================================== -->
+        <!-- PAÍS -->
+        <!-- ====================================================== -->
+
+        <LinearLayout
+            android:id="@+id/itemCountry"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/bg_rounded_4"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvCountryTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/fira_sans_semibold"
+                android:text="@string/opcionCountry"
+                android:textColor="@color/text_light" />
+
+            <Spinner
+                android:id="@+id/spCountry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/spinner_background_dark"
+                android:popupBackground="@color/spinner_dropdown_background_dark"
+                android:spinnerMode="dropdown"
+                tools:ignore="TouchTargetSizeCheck" />
+
+        </LinearLayout>
+
+        <!-- ====================================================== -->
+        <!-- ÚLTIMO CANAL -->
+        <!-- ====================================================== -->
+
+        <LinearLayout
+            android:id="@+id/itemLastChannel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/bg_rounded_4"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvLastChannelTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/fira_sans_semibold"
+                android:text="@string/opcionGeneral3"
+                android:textColor="@color/text_light" />
+
+            <Switch
+                android:id="@+id/switchLastChannel"
+                android:layout_width="50dp"
+                android:minWidth="50dp"
+                android:layout_height="48dp"
+                android:minHeight="48dp"
+                android:thumbTint="@color/switch_thumb_dark"
+                android:trackTint="@color/switch_thumb_dark"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+        </LinearLayout>
+
+        <!-- ====================================================== -->
+        <!-- CONFIRMAR DOS VECES PARA SALIR DE LA APP -->
+        <!-- ====================================================== -->
+
+
+        <LinearLayout
+            android:id="@+id/itemDoubleConfirmation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/bg_rounded_4"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvDoubleConfirmationTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/fira_sans_semibold"
+                android:text="@string/opcionGeneral4"
+                android:textColor="@color/text_light" />
+
+            <Switch
+                android:id="@+id/switchDoubleConfirmation"
+                android:layout_width="50dp"
+                android:minWidth="50dp"
+                android:layout_height="48dp"
+                android:minHeight="48dp"
+                android:thumbTint="@color/switch_thumb_dark"
+                android:trackTint="@color/switch_thumb_dark"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+        </LinearLayout>
+
+        <!-- ====================================================== -->
+        <!-- RESPALDAR DATOS -->
+        <!-- ====================================================== -->
+
+        <LinearLayout
+            android:id="@+id/itemBackup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/bg_rounded_4"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvBackup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/fira_sans_semibold"
+                android:text="@string/opcionGeneral7"
+                android:textColor="@color/text_light" />
+
+        </LinearLayout>
+
+        <!-- ====================================================== -->
+        <!-- RESTABLECER DATOS -->
+        <!-- ====================================================== -->
+
+        <LinearLayout
+            android:id="@+id/itemReset"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:background="@drawable/bg_rounded_4"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvReset"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/fira_sans_semibold"
+                android:text="@string/opcionGeneral8"
+                android:textColor="@color/text_light" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

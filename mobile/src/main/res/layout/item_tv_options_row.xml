@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Una fila = una superficie interactiva. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_tv_options_row"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="20dp"
+    android:paddingVertical="14dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvOptionsRowTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_semibold"
+            android:textColor="@color/text_light"
+            android:textSize="17sp"
+            tools:text="Idioma" />
+
+        <TextView
+            android:id="@+id/tvOptionsRowSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:textColor="@color/text_body"
+            android:textSize="13sp"
+            android:visibility="gone"
+            tools:text="Español"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvOptionsRowTrailing"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:fontFamily="@font/fira_sans_medium"
+        android:textColor="@color/text_muted"
+        android:textSize="15sp"
+        android:visibility="gone"
+        tools:text="ON"
+        tools:visibility="visible" />
+
+    <Switch
+        android:id="@+id/tvOptionsRowSwitch"
+        android:layout_width="52dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:minWidth="52dp"
+        android:minHeight="48dp"
+        android:thumbTint="@color/tv_options_switch_thumb"
+        android:trackTint="@color/tv_options_switch_track"
+        android:visibility="gone"
+        tools:ignore="UseSwitchCompatOrMaterialXml,TouchTargetSizeCheck"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/ivOptionsRowChevron"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="10dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_settings_chevron"
+        android:visibility="gone"
+        tools:visibility="visible" />
+</LinearLayout>

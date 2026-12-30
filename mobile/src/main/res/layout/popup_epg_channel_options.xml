@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Editor de opciones del canal" en la guía TV (EpgChannelOptionsMenu): doble click sobre
+     cualquier programa, mismas 5 opciones y mismo almacenamiento (ChannelOptionsStore) que el
+     diálogo de móvil (ui/channel/ChannelOptionsDialog + dialog_channel_options.xml), adaptado a
+     filas D-pad ancladas sobre la celda: cada fila abre TvSettingsChoiceDialog en vez de un
+     control segmentado táctil. Fondo y sombra van en el PopupWindow, igual que
+     popup_epg_program_menu.xml. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/epgChannelOptionsMenuRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="6dp">
+
+    <TextView
+        android:id="@+id/epgChannelOptionsMenuTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="4dp"
+        android:fontFamily="@font/fira_sans_semibold"
+        android:textColor="@color/epg_input_text"
+        android:textSize="@dimen/epg_input_text_size"
+        tools:text="Antena 3" />
+
+    <LinearLayout
+        android:id="@+id/epgChannelOptionsRowPlayerEngine"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/epg_input_height"
+        android:background="@drawable/epg_day_popup_row_background"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/fira_sans_regular"
+            android:text="@string/channel_options_player_engine_label"
+            android:textColor="@color/epg_input_text"
+            android:textSize="@dimen/epg_input_text_size" />
+
+        <TextView
+            android:id="@+id/epgChannelOptionsValuePlayerEngine"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_regular"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/epg_input_text_size"
+            tools:text="Automático" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/epgChannelOptionsRowVideoDecoder"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/epg_input_height"
+        android:background="@drawable/epg_day_popup_row_background"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/fira_sans_regular"
+            android:text="@string/channel_options_video_decoder_label"
+            android:textColor="@color/epg_input_text"
+            android:textSize="@dimen/epg_input_text_size" />
+
+        <TextView
+            android:id="@+id/epgChannelOptionsValueVideoDecoder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_regular"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/epg_input_text_size"
+            tools:text="Automático" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/epgChannelOptionsRowAudioDecoder"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/epg_input_height"
+        android:background="@drawable/epg_day_popup_row_background"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/fira_sans_regular"
+            android:text="@string/channel_options_audio_decoder_label"
+            android:textColor="@color/epg_input_text"
+            android:textSize="@dimen/epg_input_text_size" />
+
+        <TextView
+            android:id="@+id/epgChannelOptionsValueAudioDecoder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_regular"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/epg_input_text_size"
+            tools:text="Automático" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/epgChannelOptionsRowExternalPlayer"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/epg_input_height"
+        android:background="@drawable/epg_day_popup_row_background"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/fira_sans_regular"
+            android:text="@string/channel_options_external_player_label"
+            android:textColor="@color/epg_input_text"
+            android:textSize="@dimen/epg_input_text_size" />
+
+        <TextView
+            android:id="@+id/epgChannelOptionsValueExternalPlayer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_regular"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/epg_input_text_size"
+            tools:text="Automático" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/epgChannelOptionsRowEpgOffset"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/epg_input_height"
+        android:background="@drawable/epg_day_popup_row_background"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/fira_sans_regular"
+            android:text="@string/channel_options_epg_offset_label"
+            android:textColor="@color/epg_input_text"
+            android:textSize="@dimen/epg_input_text_size" />
+
+        <TextView
+            android:id="@+id/epgChannelOptionsValueEpgOffset"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_regular"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/epg_input_text_size"
+            tools:text="Sin desplazamiento" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pulgar del Switch en Opciones TV. Mismo verde que en el móvil (@color/switch_thumb_dark
+     = #50C878) cuando ON; gris apagado cuando OFF para que el estado se distinga. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true" android:color="#FF50C878" />
+    <item android:color="#FF9AA0A6" />
+</selector>

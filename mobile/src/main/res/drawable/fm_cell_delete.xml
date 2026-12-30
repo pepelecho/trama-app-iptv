@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Celda de borrar (versión móvil: gris de los campos de formulario, sin degradado verde; en TV la sustituye drawable-television). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#FF4A2326" />
+            <corners android:topRightRadius="12dp" android:bottomRightRadius="12dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/input_surface" />
+            <corners android:topRightRadius="12dp" android:bottomRightRadius="12dp" />
+        </shape>
+    </item>
+</selector>

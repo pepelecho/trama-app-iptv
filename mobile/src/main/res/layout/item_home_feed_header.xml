@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/carousel"
+        android:layout_width="match_parent"
+        android:layout_height="650dp"
+        android:clipToPadding="false"
+        android:nestedScrollingEnabled="false"
+        android:visibility="gone"
+        tools:listitem="@layout/item_carousel"
+        tools:visibility="visible" />
+
+    <View
+        android:id="@+id/headerTopSpacer"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/home_live_section_top_margin_without_carousel"
+        android:visibility="gone" />
+
+    <com.trama.trama.ui.widgets.LoadingDotsView
+        android:id="@+id/headerCarouselLoadingIndicator"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:gravity="center_horizontal"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/liveSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="0dp">
+
+        <TextView
+            android:id="@+id/liveSectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_extrabold"
+            android:text="@string/home_now_on_air"
+            android:textColor="@android:color/white"
+            android:textSize="19sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/slider"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/home_live_slider_height"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="0dp"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:paddingTop="10dp"
+            android:paddingBottom="4dp"
+            tools:listitem="@layout/item_slider" />
+
+        <FrameLayout
+            android:id="@+id/sliderLoadingContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone">
+
+            <com.trama.trama.ui.widgets.LoadingDotsView
+                android:id="@+id/sliderLoadingIndicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/sections"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:id="@+id/topMoviesHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            tools:ignore="UseCompoundDrawables,VisualLintBounds">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:fontFamily="@font/fira_sans_extrabold"
+                android:gravity="center_vertical"
+                android:text="@string/home_top_movies"
+                android:textColor="@android:color/white"
+                android:textSize="21sp" />
+
+            <ImageView
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginTop="1dp"
+                android:contentDescription="@string/home_logo_tmdb"
+                android:src="@drawable/tmdb"
+                tools:ignore="VisualLintBounds" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/topMovies"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/home_poster_row_height"
+            android:layout_marginTop="-8dp"
+            android:layout_marginBottom="21dp"
+            android:background="@android:color/black"
+            android:nestedScrollingEnabled="false"
+            tools:listitem="@layout/movie_item" />
+
+        <LinearLayout
+            android:id="@+id/topSeriesHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            tools:ignore="UseCompoundDrawables,VisualLintBounds">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:fontFamily="@font/fira_sans_extrabold"
+                android:gravity="center_vertical"
+                android:text="@string/home_top_series"
+                android:textColor="@android:color/white"
+                android:textSize="21sp" />
+
+            <ImageView
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginTop="1dp"
+                android:contentDescription="@string/home_logo_tmdb"
+                android:src="@drawable/tmdb"
+                tools:ignore="VisualLintBounds" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/topSeries"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/home_poster_row_height"
+            android:layout_marginBottom="16dp"
+            android:nestedScrollingEnabled="false"
+            tools:listitem="@layout/movie_item" />
+
+        <TextView
+            android:id="@+id/continueWatchingTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/fira_sans_extrabold"
+            android:text="@string/home_continue_watching"
+            android:textColor="@android:color/white"
+            android:textSize="21sp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/continueWatching"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/home_poster_row_height"
+            android:layout_marginBottom="16dp"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone"
+            tools:listitem="@layout/movie_item" />
+
+        <TextView
+            android:id="@+id/myListTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/fira_sans_extrabold"
+            android:text="@string/home_my_list"
+            android:textColor="@android:color/white"
+            android:textSize="21sp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/myList"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/home_poster_row_height"
+            android:layout_marginBottom="16dp"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone"
+            tools:listitem="@layout/movie_item" />
+
+        <TextView
+            android:id="@+id/newReleasesTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="2dp"
+            android:fontFamily="@font/fira_sans_extrabold"
+            android:text="@string/home_new_movies"
+            android:textColor="@android:color/white"
+            android:textSize="21sp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/newReleases"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/home_poster_row_height"
+            android:layout_marginBottom="16dp"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone"
+            tools:listitem="@layout/movie_item" />
+
+        <TextView
+            android:id="@+id/newReleasesSeriesTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="2dp"
+            android:fontFamily="@font/fira_sans_extrabold"
+            android:text="@string/home_new_series"
+            android:textColor="@android:color/white"
+            android:textSize="21sp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/newReleasesSeries"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/home_poster_row_height"
+            android:layout_marginBottom="16dp"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone"
+            tools:listitem="@layout/movie_item" />
+
+    </LinearLayout>
+</LinearLayout>

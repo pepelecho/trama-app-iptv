@@ -1,0 +1,61 @@
+<h1>Licenses</h1>
+<h2>Trama License</h2>
+<b>Trama is free software.</b> It is released under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU Affero General Public License 3.0</a>: you may use, study, copy, modify and distribute it under the terms of that license. It comes with no warranty, to the extent permitted by law.
+<br/><br/>
+Source code: <a href="https://github.com/pepelecho/trama-app-iptv">https://github.com/pepelecho/trama-app-iptv</a>
+<br/><br/>
+The third-party components listed below remain subject to their own licenses.
+<br/><br/>
+<b>Trama © Julio Notario.</b>
+<br/><br/>
+<h2>Third-party components</h2>
+Trama uses a small number of libraries, fonts and icons developed by third parties, each remaining subject to its own license. For each component we state what Trama uses it for.
+<br/><br/>
+<h3>GNU LGPL libraries</h3>
+The following libraries are packaged as independent shared libraries (.so files) inside the application. LibVLC is included unmodified, as published by VideoLAN; the FFmpeg libraries are built by Trama from the original FFmpeg sources without enabling any GPL or non-free option. Where permitted under their license, you may replace them with your own compatible builds.
+<ul>
+<li><b>LibVLC for Android 3.7.4</b> — © VideoLAN and the VLC authors. GNU LGPL 2.1+. Used as the alternative playback engine (live TV, catch-up, on-demand video and recordings). <a href="https://www.videolan.org/vlc/libvlc.html">Project</a> · <a href="https://code.videolan.org/videolan/vlc-android">Source</a></li>
+<li><b>FFmpeg 6.0</b> — © the FFmpeg developers. GNU LGPL 2.1+. Used inside Trama's main playback engine (Media3) as a software decoder for audio (Vorbis, Opus, FLAC, ALAC, MP3, AAC, AC-3, E-AC-3, DTS, TrueHD, AMR, PCM) and for video (H.264, HEVC, MPEG-1, MPEG-2, VP9) when the device's hardware decoder cannot play a stream. Built statically into a shared library together with the JNI code from AndroidX Media and Trama's own video bridge. <a href="https://ffmpeg.org">Project</a></li>
+<li><b>FFmpeg 9.0.1</b> — © the FFmpeg developers. GNU LGPL 3+ (built with version 3 enabled, without GPL). Used only to record live TV (copy of the stream into an MPEG-TS file, with no decoding or re-encoding) and to read the duration and format of local recordings. Built statically into <i>libtramaffmpeg.so</i>, a small shared library that also contains Trama's own JNI code. <a href="https://ffmpeg.org">Project</a></li>
+</ul>
+License texts: <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">LGPL 2.1</a> · <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0</a> · <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL 3.0</a> (incorporated by LGPL 3.0)
+<br/><br/>
+<b>Source code offer:</b> the complete source code of the FFmpeg and LibVLC versions listed above, the sources of the glue code that is linked together with FFmpeg in Trama's shared libraries, and the build scripts and configuration used to produce the binaries included in this version, are available on request for at least three years from the distribution of this version, so that a modified version of these libraries can be rebuilt and relinked. Contact: <b><a href="mailto:contact.trama.app@gmail.com">contact.trama.app@gmail.com</a></b>.
+<br/><br/>
+<h3>Apache License 2.0</h3>
+<ul>
+<li><b>AndroidX Media3 1.11.0</b> (ExoPlayer, HLS, DASH, OkHttp data source, UI) — © The Android Open Source Project. Main playback engine. Trama includes adapted copies of some Media3 files, modified by Trama and marked as such in the source: the FFmpeg audio decoder extension, and the Matroska (MKV) and AVI extractors, which were adapted to tolerate the damaged or unusual files that are common in streaming playlists.</li>
+<li><b>AndroidX / Jetpack</b> (core, AppCompat, Activity, Fragment, ConstraintLayout, RecyclerView, CardView, DocumentFile, Lifecycle, Room, DataStore, WorkManager, Profile Installer, SplashScreen) — © The Android Open Source Project. Application framework, local database, settings storage and scheduled background updates.</li>
+<li><b>Material Components for Android 1.14.0</b> — © Google LLC. Interface components.</li>
+<li><b>OkHttp 4.12.0 and Okio</b> — © Square, Inc. Network requests to playlist, guide and catalog servers.</li>
+<li><b>Kotlin standard library and kotlinx.coroutines</b> — © JetBrains s.r.o. and contributors.</li>
+<li><b>SMBJ 0.13.0 and ASN-One</b> — © Hierynomus and contributors. Connection to network (SMB/Samba) servers for recordings and backups.</li>
+<li><b>Guava</b> — © Google LLC.</li>
+<li>Small annotation libraries: JSR-305, Error Prone, J2ObjC, JSpecify and JetBrains annotations.</li>
+<li><b>Roboto</b> font — © The Android Open Source Project.</li>
+</ul>
+<a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0 text</a>
+<br/><br/>
+<h3>BSD, MIT and other licenses</h3>
+<ul>
+<li><b>dcerpc 0.12.13</b> — © Rapid7, Inc. and contributors. BSD 3-Clause License. Used only to list the shared folders of a network (SMB) server when choosing where to store recordings and backups. <a href="https://opensource.org/license/bsd-3-clause">License text</a></li>
+<li><b>Glide 4.16.0</b> — © BumpTech, Google Inc. and contributors. BSD / MIT / Apache 2.0. Loading and caching of posters, logos and images. <a href="https://github.com/bumptech/glide/blob/master/LICENSE">Texts</a></li>
+<li><b>Bouncy Castle</b> and <b>MBassador</b> (MIT), <b>SLF4J API</b> (MIT) — dependencies of SMBJ.</li>
+<li><b>Checker Framework qualifiers</b> (MIT).</li>
+<li><b>Phosphor Icons</b> — © 2023 Phosphor Icons. MIT License. Menu, player and interface icons; some of them are modified or combined by Trama. <a href="https://phosphoricons.com">Project</a></li>
+<li><b>Fira Sans</b> font — © The Mozilla Foundation and Telefónica S.A., <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.</li>
+<li><b>Open Sans</b> font (TV guide) — © Steve Matteson, under the license of the release included (Apache License 2.0 or SIL Open Font License 1.1).</li>
+</ul>
+<b>MIT License</b> (Phosphor Icons, Bouncy Castle, MBassador, SLF4J, Checker Framework): permission is hereby granted, free of charge, to any person obtaining a copy of the software and associated documentation files, to deal in the software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to the inclusion of the copyright notice and this permission notice in all copies or substantial portions of the software. The software is provided "as is", without warranty of any kind.
+<br/><br/>
+<b>BSD 3-Clause License</b> (dcerpc): redistribution and use in source and binary forms, with or without modification, are permitted provided that the copyright notice, the list of conditions and the following disclaimer are kept, and that the names of the copyright holders or contributors are not used to endorse or promote products derived from the software without specific prior written permission. The software is provided by the copyright holders and contributors "as is", without any express or implied warranties.
+<br/><br/>
+<h3>Credits</h3>
+<b>TMDB:</b> this product uses the TMDB API but is not endorsed or certified by TMDB. Film and series information and images shown in Trama come from <a href="https://www.themoviedb.org">The Movie Database (TMDB)</a>.
+<br/><br/>
+The drawing model of the TV program guide was inspired by the MIT-licensed project android-tv-epg by Kristoffer Matsson. Trama's implementation is its own and does not include code from that project.
+<br/><br/>
+Certain interface details or technical concepts may also have been developed with reference to publicly available projects, without incorporating their code or implying any affiliation, sponsorship or endorsement.
+<br/><br/>
+<h2>Trademarks</h2>
+VLC, VideoLAN, FFmpeg, Android, Google Play, YouTube, TMDB and other trademarks mentioned belong to their respective owners and are used solely to identify the corresponding technologies or services.

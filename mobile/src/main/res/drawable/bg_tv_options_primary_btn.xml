@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botón primario (Añadir lista, Guardar, Continuar...): verde TRAMA sólido. Con foco, el MISMO
+     verde de fondo y solo se añade el anillo blanco: antes el fondo pasaba además a un verde más
+     brillante y el botón "cambiaba de color" al enfocarlo. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#2FB86E" />
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/stream_button_tint" />
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+</selector>

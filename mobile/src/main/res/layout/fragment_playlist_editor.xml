@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="12dp">
+
+            <com.trama.trama.ui.components.AccordionSectionView
+                android:id="@+id/sectionName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.trama.trama.ui.components.AccordionSectionView
+                android:id="@+id/sectionConnection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.trama.trama.ui.components.AccordionSectionView
+                android:id="@+id/sectionEpgSources"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.trama.trama.ui.components.AccordionSectionView
+                android:id="@+id/sectionLogoPriority"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.trama.trama.ui.components.AccordionSectionView
+                android:id="@+id/sectionCatchup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.trama.trama.ui.components.AccordionSectionView
+                android:id="@+id/sectionUserAgent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.trama.trama.ui.components.AccordionSectionView
+                android:id="@+id/sectionUpdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.trama.trama.ui.components.AccordionSectionView
+                android:id="@+id/sectionCategories"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <!-- Fila informativa al final del editor: mismo marco que la cabecera de las secciones
+                 del acordeón, pero no es una sección: sin click, sin foco, sin acción. -->
+            <LinearLayout
+                android:id="@+id/rowContentDiagnostics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/accordion_header_min_height"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/accordion_section_padding_horizontal"
+                android:paddingVertical="@dimen/accordion_header_padding_vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginEnd="12dp"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_info"
+                    app:tint="@color/text_muted" />
+
+                <TextView
+                    android:id="@+id/tvContentDiagnostics"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    tools:text="10 canales · 230 películas · 40 series" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_editor_actions"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/tvDelete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:fontFamily="@font/fira_sans_medium"
+            android:gravity="center"
+            android:paddingVertical="12dp"
+            android:text="@string/wizard_delete"
+            android:textAlignment="center"
+            android:textColor="#E53935"
+            android:textSize="15sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

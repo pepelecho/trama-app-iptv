@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scrim del rail al expandirse (foco dentro del rail): degradado negro de izquierda a
+     derecha para que las etiquetas del menú sean legibles sobre el hero.
+
+     Capa 1 (base): gradiente lineal horizontal MULTI-PARADA (bg_tv_rail_scrim_curve) —
+     transición cinematográfica: meseta oscura casi plana tras los textos del menú y cola de
+     desvanecimiento decelerada, sin corte ni frontera vertical. Ventana de 300dp (igual que
+     antes, no se ensancha); opacidad máxima 90% (igual que antes).
+
+     Capa 2 (refuerzo): degradado radial suave centrado en la franja vertical de "Deportes" y
+     "Grabaciones" (los ítems 6-7, algo por debajo del centro), que se difumina en todas
+     direcciones. Suma un poco de opacidad ahí y en las colas de esas etiquetas más largas sin
+     introducir bandas ni bordes.
+
+     No afecta al degradado inferior del hero. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_tv_rail_scrim_curve" />
+    <item>
+        <shape>
+            <gradient
+                android:type="radial"
+                android:centerX="0.34"
+                android:centerY="0.60"
+                android:gradientRadius="200dp"
+                android:startColor="#2A000000"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>

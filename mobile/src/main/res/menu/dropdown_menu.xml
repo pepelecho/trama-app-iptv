@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/option_alternate_engine"
+        android:title="@string/catalog_option_alternate_engine" />
+    <item
+        android:id="@+id/option_external_player"
+        android:title="@string/catalog_option_external_player" />
+    <item
+        android:id="@+id/option_trailer"
+        android:title="@string/catalog_option_trailer" />
+    <item
+        android:id="@+id/option_add_to_list"
+        android:title="@string/catalog_option_add_to_list" />
+    <item
+        android:id="@+id/option_remove_from_history"
+        android:title="@string/catalog_option_remove_from_history" />
+</menu>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menú de acciones de un programa FUTURO (EpgGuideFragment.showProgramActionsMenu /
+     EpgProgramActionsMenu), anclado sobre la celda del programa: mismas 4 opciones que la
+     versión móvil (TvGuideDialogHelper), mismos iconos. El fondo (epg_day_popup_background) y su
+     sombra van en el PopupWindow, no aquí (ver EpgProgramActionsMenu); el foco de cada fila usa
+     epg_day_popup_row_background. El icono de cada fila se fija en código según el estado real
+     (p. ej. ic_alarm/ic_alarm_fill); el de aquí es solo el valor inicial antes de resolverlo. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/epgProgramMenuRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="6dp">
+
+    <TextView
+        android:id="@+id/epgMenuReminder"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/epg_input_height"
+        android:background="@drawable/epg_day_popup_row_background"
+        android:drawableStart="@drawable/ic_alarm"
+        android:drawablePadding="12dp"
+        android:drawableTint="@color/epg_input_text"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:fontFamily="@font/fira_sans_regular"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="20dp"
+        android:text="@string/epg_menu_reminder"
+        android:textColor="@color/epg_input_text"
+        android:textSize="@dimen/epg_input_text_size" />
+
+    <TextView
+        android:id="@+id/epgMenuRecord"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/epg_input_height"
+        android:background="@drawable/epg_day_popup_row_background"
+        android:drawableStart="@drawable/ic_record"
+        android:drawablePadding="12dp"
+        android:drawableTint="@color/epg_input_text"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:fontFamily="@font/fira_sans_regular"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="20dp"
+        android:text="@string/epg_menu_record"
+        android:textColor="@color/epg_input_text"
+        android:textSize="@dimen/epg_input_text_size" />
+
+    <TextView
+        android:id="@+id/epgMenuScheduleRecording"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/epg_input_height"
+        android:background="@drawable/epg_day_popup_row_background"
+        android:drawableStart="@drawable/ic_clock_edit_outline"
+        android:drawablePadding="12dp"
+        android:drawableTint="@color/epg_input_text"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:fontFamily="@font/fira_sans_regular"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="20dp"
+        android:text="@string/tv_schedule_recording"
+        android:textColor="@color/epg_input_text"
+        android:textSize="@dimen/epg_input_text_size" />
+
+    <TextView
+        android:id="@+id/epgMenuMyList"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/epg_input_height"
+        android:background="@drawable/epg_day_popup_row_background"
+        android:drawableStart="@drawable/ic_bookmark"
+        android:drawablePadding="12dp"
+        android:drawableTint="@color/epg_input_text"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:fontFamily="@font/fira_sans_regular"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="20dp"
+        android:text="@string/tv_add_to_my_list"
+        android:textColor="@color/epg_input_text"
+        android:textSize="@dimen/epg_input_text_size" />
+</LinearLayout>

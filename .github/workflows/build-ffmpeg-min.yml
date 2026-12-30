@@ -1,0 +1,174 @@
+# Compila `libtramaffmpeg.so` para el módulo :ffmpegmin de Trama — FFmpeg n9.0.1 ESTÁTICO y
+# MÍNIMO (solo remux `-c copy` a MPEG-TS + sondeo de duración/formato de ficheros LOCALES).
+# Sustituye a ffmpeg-kit (~33 MB → ~3 MB). Ver ffmpegmin/BUILD.md y ffmpegmin/NOTICE.
+#
+# Se lanza a mano: Actions -> "Build ffmpeg-min" -> Run workflow.
+# Salida: artefacto "ffmpeg-min-jniLibs" con <abi>/libtramaffmpeg.so
+# → copiar a  ffmpegmin/src/main/jniLibs/  del proyecto.
+#
+# Sin dependencia de buildscripts de terceros: clona FFmpeg, cross-compila por ABI con el NDK
+# del runner, y enlaza nuestra .so contra las estáticas. FFmpeg va con --enable-version3 sin
+# --enable-gpl → LGPLv3.
+
+name: Build ffmpeg-min
+
+on:
+  workflow_dispatch:
+    inputs:
+      arches:
+        description: "ABIs a compilar"
+        type: choice
+        default: "all"
+        options: ["all", "all+x86", "arm64"]
+
+env:
+  FFMPEG_REF: n9.0.1
+  ANDROID_API: "26"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout Trama (cpp sources)
+        uses: actions/checkout@v4
+
+      - name: Install host deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends nasm yasm pkg-config file
+
+      - name: Resolve NDK
+        run: |
+          set -eux
+          NDK="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          test -d "$NDK"
+          echo "NDK=$NDK" >> "$GITHUB_ENV"
+          TOOLS="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          echo "TOOLS=$TOOLS" >> "$GITHUB_ENV"
+          echo "$TOOLS" >> "$GITHUB_PATH"
+          "$TOOLS/llvm-ar" --version | head -1
+          "$TOOLS/clang" --version | head -1
+
+      - name: Fetch FFmpeg ${{ env.FFMPEG_REF }}
+        run: |
+          set -eux
+          git clone --depth 1 --branch "$FFMPEG_REF" https://github.com/FFmpeg/FFmpeg.git ffmpeg-src
+          ( cd ffmpeg-src && git log -1 --oneline )
+
+      - name: Build per ABI
+        run: |
+          set -eux
+          case "${{ inputs.arches }}" in
+            arm64)     ABIS="arm64-v8a" ;;
+            "all+x86") ABIS="arm64-v8a armeabi-v7a x86_64 x86" ;;
+            *)         ABIS="arm64-v8a armeabi-v7a x86_64" ;;
+          esac
+
+          ROOT="$PWD"
+          OUT="$ROOT/out/jniLibs"
+          mkdir -p "$OUT"
+
+          # Config MÍNIMA de FFmpeg — solo contenedor, ni un decoder/encoder, sin red.
+          # Alcance: remux `-c copy` de MPEG-TS -> MPEG-TS + probe de duración/formato de
+          # ficheros LOCALES. Conservador para compatibilidad IPTV, sin componentes sin uso.
+          #
+          # Demuxers: mpegts (caso real) + mpegtsraw (paquetes 192/204 B) + audio "packed" que
+          #   HLS admite como segmento suelto (ADTS aac, mp3, ac3, eac3) + h264/hevc ES por si un
+          #   segmento llega como stream elemental crudo. NO mov/fMP4 (HlsStreamRecorder aún no
+          #   soporta EXT-X-MAP), NO matroska/mpjpeg/data.
+          # Parsers: para que find_stream_info caracterice los ES dentro del TS. ac3 = AC-3 y
+          #   E-AC-3; mpegaudio = MP1/MP2/MP3; aac_latm = AAC-LATM (habitual en DVB EU);
+          #   mpegvideo = MPEG-1/2 vídeo; mpeg4video = MPEG-4 ASP; dvbsub = subtítulos DVB.
+          #   (No existe parser 'dvb_teletext' en FFmpeg: el teletexto se copia tal cual por el
+          #   (de)muxer mpegts.)
+          # BSF: los dos que el muxer mpegts auto-aplica si el origen viniera length-prefixed.
+          # Ver ffmpegmin/NOTICE.
+          FF_COMMON=(
+            --disable-everything
+            --disable-network
+            --disable-programs --disable-doc --disable-htmlpages --disable-manpages
+            --disable-avdevice --disable-avfilter --disable-swscale --disable-swresample
+            --disable-debug --enable-small
+            --enable-version3
+            --enable-static --disable-shared --enable-pic
+            --enable-demuxer=mpegts,mpegtsraw,h264,hevc,aac,mp3,ac3,eac3
+            --enable-muxer=mpegts
+            --enable-parser=h264,hevc,aac,aac_latm,ac3,mpegaudio,mpegvideo,mpeg4video,dvbsub
+            --enable-bsf=h264_mp4toannexb,hevc_mp4toannexb
+            --enable-protocol=file
+          )
+
+          for ABI in $ABIS; do
+            case "$ABI" in
+              arm64-v8a)   FF_ARCH=aarch64; TRIPLE=aarch64-linux-android;      CLANG_TRIPLE=aarch64-linux-android ;;
+              armeabi-v7a) FF_ARCH=arm;     TRIPLE=arm-linux-androideabi;      CLANG_TRIPLE=armv7a-linux-androideabi ;;
+              x86_64)      FF_ARCH=x86_64;  TRIPLE=x86_64-linux-android;       CLANG_TRIPLE=x86_64-linux-android ;;
+              x86)         FF_ARCH=x86;     TRIPLE=i686-linux-android;         CLANG_TRIPLE=i686-linux-android ;;
+            esac
+            CC="$TOOLS/${CLANG_TRIPLE}${ANDROID_API}-clang"
+            PREFIX="$ROOT/prefix/$ABI"
+            BUILD="$ROOT/ffbuild/$ABI"
+            rm -rf "$BUILD"; mkdir -p "$BUILD"
+
+            EXTRA_CFG=""
+            if [ "$ABI" = "armeabi-v7a" ]; then EXTRA_CFG="--enable-thumb --cpu=armv7-a"; fi
+
+            ( cd "$BUILD" && "$ROOT/ffmpeg-src/configure" \
+                --prefix="$PREFIX" \
+                --target-os=android \
+                --arch="$FF_ARCH" \
+                --enable-cross-compile \
+                --cc="$CC" \
+                --cxx="$TOOLS/${CLANG_TRIPLE}${ANDROID_API}-clang++" \
+                --ar="$TOOLS/llvm-ar" \
+                --nm="$TOOLS/llvm-nm" \
+                --ranlib="$TOOLS/llvm-ranlib" \
+                --strip="$TOOLS/llvm-strip" \
+                --cross-prefix="$TOOLS/llvm-" \
+                --sysroot="$TOOLS/../sysroot" \
+                $EXTRA_CFG \
+                "${FF_COMMON[@]}" )
+            make -C "$BUILD" -j"$(nproc)"
+            make -C "$BUILD" install
+
+            # Enlazar nuestra .so contra las estáticas del prefix.
+            mkdir -p "$OUT/$ABI"
+            "$CC" -O2 -fPIC -shared -o "$OUT/$ABI/libtramaffmpeg.so" \
+              "$ROOT/ffmpegmin/src/main/cpp/tramaffmpeg.c" \
+              "$ROOT/ffmpegmin/src/main/cpp/tramaffmpeg_jni.c" \
+              -I"$PREFIX/include" \
+              -Wl,-Bsymbolic -Wl,--exclude-libs,ALL \
+              -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384 \
+              -Wl,--start-group \
+                "$PREFIX/lib/libavformat.a" "$PREFIX/lib/libavcodec.a" "$PREFIX/lib/libavutil.a" \
+              -Wl,--end-group \
+              -lm -lz
+
+            "$TOOLS/llvm-strip" --strip-unneeded "$OUT/$ABI/libtramaffmpeg.so"
+          done
+
+      - name: Verify
+        run: |
+          set -eux
+          FAIL=0
+          for f in $(find out/jniLibs -name 'libtramaffmpeg.so'); do
+            echo "=== $f ==="
+            ls -la "$f"
+            file "$f"
+            "$TOOLS/llvm-readelf" -d "$f" | grep NEEDED || true
+            if "$TOOLS/llvm-readelf" -d "$f" | grep -qE 'NEEDED.*lib(av|sw|postproc)'; then
+              echo "ERROR: $f depende de FFmpeg compartido"; FAIL=1
+            fi
+            # no debe llevar decoders
+            N=$("$TOOLS/llvm-nm" -D "$f" 2>/dev/null | grep -c 'ff_h264_decoder\|ff_hevc_decoder' || true)
+            echo "decoders h264/hevc en símbolos: $N (esperado 0)"
+          done
+          [ "$FAIL" -eq 0 ] || exit 1
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-min-jniLibs
+          path: out/jniLibs/
+          if-no-files-found: error

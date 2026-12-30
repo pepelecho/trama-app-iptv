@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sección de eventos vacía en Deportes (TV): mismo panel que móvil
+     (view_sports_empty_section: banda baja, esquinas redondeadas, icono gris y texto centrados,
+     mismo alto mínimo de 120dp), con su tamaño de siempre (tv_sports_empty_panel_width) y
+     CENTRADO en la pantalla. El contenedor ocupa el ancho del carrusel; como el carrusel empieza
+     tras el rail (tv_content_start_inset) y acaba a 16dp del borde, el paddingEnd compensa esa
+     diferencia para que el centro sea el de la pantalla y no el del carrusel. Fondo NEGRO como la
+     página (en móvil es gris oscuro): solo se ven el icono y el texto. El panel SIGUE siendo
+     focusable (la navegación D-pad entre filas enfoca elementos del carrusel: sin él no se podría
+     cruzar una sección vacía), pero sin borde de foco: al enfocarlo solo se aclaran icono y texto. -->
+<!-- FrameLayout + child centrado a propósito, NO redundante (falso positivo de lint): el hijo
+     tiene un ancho FIJO menor que el padre (tv_sports_empty_panel_width) y se centra con el
+     padding asimétrico de arriba para compensar el rail, ver el comentario de cabecera. Una
+     única vista no puede a la vez ser match_parent (para recibir ese padding) y tener un ancho
+     fijo centrado. -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingStart="0dp"
+    android:paddingEnd="@dimen/tv_sports_empty_tile_center_offset"
+    tools:ignore="UselessParent">
+
+    <LinearLayout
+        android:id="@+id/emptyPanel"
+        android:layout_width="@dimen/tv_sports_empty_panel_width"
+        android:layout_height="wrap_content"
+        android:minHeight="120dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_margin="@dimen/tv_sports_event_card_margin"
+        android:background="@drawable/bg_tv_sports_empty_panel"
+        android:defaultFocusHighlightEnabled="false"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- duplicateParentState: el foco lo tiene el panel; icono y texto heredan su estado para
+             aclararse (tv_empty_state_icon / tv_empty_state_text), única señal de foco. -->
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:duplicateParentState="true"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_error_outline"
+            app:tint="@color/tv_empty_state_icon" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:duplicateParentState="true"
+            android:fontFamily="@font/fira_sans_regular"
+            android:gravity="center"
+            android:paddingTop="8dp"
+            android:text="@string/no_hay_eventos_disponibles"
+            android:textColor="@color/tv_empty_state_text"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+</FrameLayout>

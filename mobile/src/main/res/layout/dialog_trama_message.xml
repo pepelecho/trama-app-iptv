@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Diálogo estándar del móvil (mensaje, confirmación, lista corta), mismo estilo que el gestor de archivos. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_tv_dialog_surface"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/fm_dialog_padding_h"
+    android:paddingVertical="20dp">
+
+    <TextView
+        android:id="@+id/tvDlgTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_semibold"
+        android:textColor="@color/text_light"
+        android:textSize="22sp"
+        tools:text="¿Restaurar copia de seguridad?" />
+
+    <TextView
+        android:id="@+id/tvDlgMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/fira_sans_regular"
+        android:lineSpacingMultiplier="1.1"
+        android:textColor="@color/text_muted"
+        android:textSize="15sp"
+        android:visibility="gone"
+        tools:text="Se reemplazarán los datos actuales." />
+
+    <LinearLayout
+        android:id="@+id/dlgOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="vertical"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/dlgDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="18dp"
+        android:background="@color/fm_divider" />
+
+    <TextView
+        android:id="@+id/btnDlgPrimary"
+        style="@style/Widget.Trama.FileManagerButton.Primary"
+        android:layout_width="match_parent"
+        android:layout_marginTop="14dp"
+        tools:text="Restaurar" />
+
+    <TextView
+        android:id="@+id/btnDlgSecondary"
+        style="@style/Widget.Trama.FileManagerButton.Secondary"
+        android:layout_gravity="end"
+        android:layout_marginTop="4dp"
+        tools:text="Cancelar" />
+</LinearLayout>

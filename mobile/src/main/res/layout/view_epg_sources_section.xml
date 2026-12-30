@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="4dp">
+
+    <TextView
+        android:id="@+id/tvEpgEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_regular"
+        android:paddingVertical="8dp"
+        android:text="@string/editor_epg_empty"
+        android:textColor="@color/text_muted"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvEpgSources"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never" />
+
+    <Button
+        android:id="@+id/btnAddEpgSource"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_btn_primary"
+        android:fontFamily="@font/fira_sans_semibold"
+        android:stateListAnimator="@null"
+        android:text="@string/editor_epg_add"
+        android:textAllCaps="false"
+        android:textColor="@color/tv_primary_btn_text"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/btnUpdateEpgNow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/form_field_spacing"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:fontFamily="@font/fira_sans_medium"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="4dp"
+        android:text="@string/editor_epg_update_now"
+        android:textColor="@color/clr_primary"
+        android:textSize="14sp" />
+
+    <ProgressBar
+        android:id="@+id/epgUpdateProgressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:indeterminate="false"
+        android:max="100"
+        android:progress="0"
+        android:progressBackgroundTint="@color/input_stroke"
+        android:progressTint="@color/clr_primary"
+        android:visibility="gone" />
+
+</LinearLayout>

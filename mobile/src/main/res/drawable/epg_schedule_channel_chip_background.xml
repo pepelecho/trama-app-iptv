@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Etiqueta del canal en la cabecera del panel "Programar grabación" (p. ej. "La 1"): chip claro
+     sobre el fondo del panel, solo informativo, sin foco. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/epg_schedule_channel_chip_bg" />
+    <corners android:radius="@dimen/epg_input_radius" />
+</shape>

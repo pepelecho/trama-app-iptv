@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila del panel "Programar grabación": sin foco, transparente (se ve el fondo del panel); con
+     foco D-pad, relleno claro: mismo criterio que el resto de la guía ("el foco cambia el fondo,
+     no lo rodea"), pero aquí en claro en vez de verde para que se lea como un campo seleccionado
+     de formulario, no como una opción de menú. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/epg_schedule_row_focused_bg" />
+            <corners android:radius="@dimen/epg_input_radius" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <corners android:radius="@dimen/epg_input_radius" />
+        </shape>
+    </item>
+</selector>

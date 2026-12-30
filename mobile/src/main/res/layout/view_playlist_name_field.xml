@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tvNameLabel"
+        style="@style/PlaylistForm.FieldLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
+        android:layout_marginBottom="6dp"
+        android:labelFor="@id/etPlaylistName"
+        android:text="@string/form_playlist_name_label" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_input_container"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/form_input_min_height"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp">
+
+        <EditText
+            android:id="@+id/etPlaylistName"
+            style="@style/PlaylistForm.Input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:autofillHints="name"
+            android:hint="@string/form_playlist_name_hint"
+            android:inputType="text"
+            android:maxLines="1"
+            tools:ignore="LabelFor" />
+
+        <ImageView
+            android:layout_width="@dimen/form_icon_size"
+            android:layout_height="@dimen/form_icon_size"
+            android:layout_marginStart="10dp"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_rename"
+            app:tint="@color/text_secondary" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvNameError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_error_banner"
+        android:fontFamily="@font/fira_sans_regular"
+        android:gravity="center"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        android:textColor="#FF7070"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+</LinearLayout>

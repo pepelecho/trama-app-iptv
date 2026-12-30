@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Opciones TV v2 — shell nuevo (no reutiliza fragment_tv_settings). -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:paddingStart="@dimen/tv_content_start_inset"
+    android:paddingTop="20dp"
+    android:paddingEnd="28dp"
+    android:paddingBottom="20dp">
+
+    <TextView
+        android:id="@+id/tvOptionsTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_extrabold"
+        android:text="@string/opciones"
+        android:textColor="@color/text_light"
+        android:textSize="@dimen/tv_section_title_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/tvOptionsSectionRail"
+        android:layout_width="220dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvOptionsTitle" />
+
+    <LinearLayout
+        android:id="@+id/tvOptionsContentHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="28dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvOptionsSectionRail"
+        app:layout_constraintTop_toTopOf="@id/tvOptionsSectionRail">
+
+        <ImageView
+            android:id="@+id/tvOptionsContentBack"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_tv_options_row"
+            android:contentDescription="@string/wizard_back"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:padding="7dp"
+            android:src="@drawable/ic_arrow_left"
+            android:visibility="gone"
+            app:tint="@color/text_light"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvOptionsContentTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_semibold"
+            android:textColor="@color/text_light"
+            android:textSize="20sp"
+            tools:text="Prueba de navegación" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/tvOptionsContentScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:descendantFocusability="afterDescendants"
+        android:fillViewport="true"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:overScrollMode="never"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvOptionsSectionRail"
+        app:layout_constraintTop_toBottomOf="@id/tvOptionsContentHeader">
+
+        <LinearLayout
+            android:id="@+id/tvOptionsContentRows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp" />
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Overlay fullscreen: wizard / editor de listas (y EPG anidado). -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/tvOptionsOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/black"
+        android:clickable="true"
+        android:descendantFocusability="afterDescendants"
+        android:elevation="@dimen/tv_fullscreen_content_overlay_elevation"
+        android:focusable="false"
+        android:paddingStart="@dimen/tv_content_start_inset"
+        android:paddingEnd="28dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:id="@+id/tvOptionsOverlayTitleContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="28dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="6dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/tvOptionsOverlayBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_tv_options_row"
+                android:contentDescription="@string/wizard_back"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:padding="8dp"
+                android:src="@drawable/ic_arrow_left"
+                app:tint="@color/text_light" />
+
+            <TextView
+                android:id="@+id/tvOptionsOverlayTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/fira_sans_extrabold"
+                android:textColor="@color/text_light"
+                android:textSize="22sp"
+                tools:text="Editar lista" />
+        </LinearLayout>
+
+        <!-- Mismo id que Settings: el editor EPG hace replace aquí. -->
+        <FrameLayout
+            android:id="@+id/overlayContainer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvOptionsOverlayTitleContainer" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

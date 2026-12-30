@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_gradient"
+        android:elevation="20dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingTop="15dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="8dp">
+
+            <!-- Logo -->
+            <ImageView
+                android:id="@+id/logo"
+                android:layout_width="90dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start"
+                android:contentDescription="@string/logo_aplicacion"
+                android:src="@drawable/logo_completo"
+                />
+
+            <!-- Espaciador para empujar el menú hacia la derecha -->
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Menú hamburguesa -->
+            <LinearLayout
+                android:id="@+id/menu_toggle"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:contentDescription="@string/menu_abierto"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <!-- Líneas del menú burguer -->
+
+                <View
+                    android:id="@+id/line1"
+                    android:layout_width="30dp"
+                    android:layout_height="3dp"
+                    android:layout_marginBottom="5dp"
+                    android:background="@android:color/white" />
+
+                <View
+                    android:id="@+id/line2"
+                    android:layout_width="30dp"
+                    android:layout_height="3dp"
+                    android:layout_marginBottom="5dp"
+                    android:background="@android:color/white" />
+
+                <View
+                    android:id="@+id/line3"
+                    android:layout_width="30dp"
+                    android:layout_height="3dp"
+                    android:background="@android:color/white" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/menu_overlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:elevation="10dp"
+        android:background="@drawable/bg_translucid"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Menú de navegación -->
+        <LinearLayout
+            android:id="@+id/menu"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="#70000000"
+            android:padding="40dp">
+
+            <!-- Elementos del menú -->
+            <!-- No se fusiona en un TextView con compound drawable: redPoint* es un indicador de
+                 "novedad" independiente (visibility se alterna en código, con margen negativo
+                 para su posición exacta), no un icono decorativo estático. -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                tools:ignore="UseCompoundDrawables">
+
+                <TextView
+                    android:id="@+id/menu_inicio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/inicio"
+                    android:textColor="@color/text_light"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:gravity="center"
+                    android:textSize="24sp"
+                    android:padding="10dp" />
+
+                <ImageView
+                    android:id="@+id/redPointInicio"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="-2dp"
+                    android:layout_marginStart="-2dp"
+                    android:contentDescription="@string/redDot"
+                    android:src="@drawable/ic_red_dot" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                tools:ignore="UseCompoundDrawables">
+
+                <TextView
+                    android:id="@+id/menu_buscar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/buscar"
+                    android:gravity="center"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:textColor="@color/text_light"
+                    android:textSize="24sp"
+                    android:padding="10dp" />
+
+                <ImageView
+                    android:id="@+id/redPointBuscar"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="-2dp"
+                    android:layout_marginStart="-2dp"
+                    android:importantForAccessibility="no"
+                    android:visibility="gone"
+                    android:contentDescription="@string/redDot"
+                    android:src="@drawable/ic_red_dot" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                tools:ignore="UseCompoundDrawables">
+
+                <TextView
+                    android:id="@+id/menu_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tv"
+                    android:gravity="center"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:textColor="@color/text_light"
+                    android:textSize="24sp"
+                    android:padding="10dp" />
+
+                <ImageView
+                    android:id="@+id/redPointTv"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="-2dp"
+                    android:layout_marginStart="-2dp"
+                    android:visibility="gone"
+                    android:contentDescription="@string/redDot"
+                    android:src="@drawable/ic_red_dot" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                tools:ignore="UseCompoundDrawables">
+
+                <TextView
+                    android:id="@+id/menu_cine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cine"
+                    android:gravity="center"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:textColor="@color/text_light"
+                    android:textSize="24sp"
+                    android:padding="10dp" />
+
+                <ImageView
+                    android:id="@+id/redPointCine"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="-2dp"
+                    android:layout_marginStart="-2dp"
+                    android:visibility="gone"
+                    android:contentDescription="@string/redDot"
+                    android:src="@drawable/ic_red_dot" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                tools:ignore="UseCompoundDrawables">
+
+                <TextView
+                    android:id="@+id/menu_series"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/series"
+                    android:gravity="center"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:textColor="@color/text_light"
+                    android:textSize="24sp"
+                    android:padding="10dp" />
+
+                <ImageView
+                    android:id="@+id/redPointSeries"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="-2dp"
+                    android:layout_marginStart="-2dp"
+                    android:visibility="gone"
+                    android:contentDescription="@string/redDot"
+                    android:src="@drawable/ic_red_dot" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                tools:ignore="UseCompoundDrawables">
+
+            <TextView
+                android:id="@+id/menu_deportes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/deportes"
+                android:gravity="center"
+                android:fontFamily="@font/fira_sans_regular"
+                android:textColor="@color/text_light"
+                android:textSize="24sp"
+                android:padding="10dp" />
+
+            <ImageView
+                android:id="@+id/redPointDeportes"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_marginTop="-2dp"
+                android:layout_marginStart="-2dp"
+                android:contentDescription="@string/redDot"
+                android:src="@drawable/ic_red_dot"
+                android:visibility="gone" />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            tools:ignore="UseCompoundDrawables">
+
+            <TextView
+                android:id="@+id/menu_grabaciones"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/grabaciones"
+                android:gravity="center"
+                android:fontFamily="@font/fira_sans_regular"
+                android:textColor="@color/text_light"
+                android:textSize="24sp"
+                android:padding="10dp" />
+
+            <ImageView
+                android:id="@+id/redPointGrabaciones"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_marginTop="-2dp"
+                android:layout_marginStart="-2dp"
+                android:visibility="gone"
+                android:contentDescription="@string/redDot"
+                android:src="@drawable/ic_red_dot" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            tools:ignore="UseCompoundDrawables">
+
+            <TextView
+                android:id="@+id/menu_mi_lista"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mi_lista_menu"
+                android:gravity="center"
+                android:fontFamily="@font/fira_sans_regular"
+                android:textColor="@color/text_light"
+                android:textSize="24sp"
+                android:padding="10dp" />
+
+            <ImageView
+                android:id="@+id/redPointMiLista"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_marginTop="-2dp"
+                android:layout_marginStart="-2dp"
+                android:visibility="gone"
+                android:contentDescription="@string/redDot"
+                android:src="@drawable/ic_red_dot" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            tools:ignore="UseCompoundDrawables">
+
+            <TextView
+                android:id="@+id/menu_opciones"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/opciones"
+                android:gravity="center"
+                android:fontFamily="@font/fira_sans_regular"
+                android:textColor="@color/text_light"
+                android:textSize="24sp"
+                android:padding="10dp" />
+
+            <ImageView
+                android:id="@+id/redPointOpciones"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:layout_marginTop="-2dp"
+                android:layout_marginStart="-2dp"
+                android:contentDescription="@string/redDot"
+                android:visibility="gone"
+                android:src="@drawable/ic_red_dot" />
+        </LinearLayout>
+
+    </LinearLayout>
+</FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_medium"
+        android:text="@string/editor_update_interval"
+        android:textColor="@color/text_light"
+        android:textSize="14sp" />
+
+    <Spinner
+        android:id="@+id/spUpdateInterval"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@null"
+        android:popupBackground="@color/spinner_dropdown_background_dark"
+        android:spinnerMode="dropdown"
+        app:backgroundTint="@null"
+        tools:ignore="TouchTargetSizeCheck" />
+
+    <TextView
+        android:id="@+id/btnUpdateNow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/form_field_spacing"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:fontFamily="@font/fira_sans_medium"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="4dp"
+        android:text="@string/editor_update_now"
+        android:textColor="@color/clr_primary"
+        android:textSize="14sp" />
+
+    <ProgressBar
+        android:id="@+id/updateProgressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:indeterminate="false"
+        android:max="100"
+        android:progress="0"
+        android:progressBackgroundTint="@color/input_stroke"
+        android:progressTint="@color/clr_primary"
+        android:visibility="gone" />
+
+</LinearLayout>

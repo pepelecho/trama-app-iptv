@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Atenuación MUY sutil del contenido del hero que queda bajo la columna del menú lateral,
+     visible SOLO mientras el menú está abierto (TvMenuHandler lo enciende/apaga). Es una capa
+     independiente: NO toca el scrim/degradado del propio menú (gradient_tv_rail_expanded).
+     Se difumina a transparente antes del borde derecho, así que no hay franja ni borde. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="0"
+        android:startColor="#2E000000"
+        android:centerColor="#1A000000"
+        android:endColor="#00000000"
+        android:type="linear" />
+</shape>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botón circular de icono de la ficha de detalle TV (Mi lista): contorno claro en reposo,
+     tinte oscuro + borde verde con foco. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/chip_selected_bg" />
+            <stroke
+                android:width="@dimen/tv_menu_focus_border_width"
+                android:color="@color/clr_primary" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#33000000" />
+            <stroke
+                android:width="1.5dp"
+                android:color="#CCFFFFFF" />
+        </shape>
+    </item>
+</selector>

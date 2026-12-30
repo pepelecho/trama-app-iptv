@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Botón «Más» de una fila de eventos de Deportes (TV). Es el PRIMER elemento del carrusel
+     horizontal (a la izquierda del primer evento), no un botón de cabecera ni un elemento final.
+     El contenedor ocupa el alto de la tarjeta de evento para centrar el botón (113x87, 1.299:1)
+     en vertical respecto a la fila. El botón es la imagen more_2 tal cual (tres puntos, sin
+     texto; ya trae sus esquinas redondeadas y la misma proporción); OK abre la lista completa de
+     la fila ("ver más"). -->
+<!-- FrameLayout + child centrado a propósito, NO redundante (falso positivo de lint): el hijo
+     (`moreButton`) tiene un tamaño fijo, más bajo que la fila, y se centra en vertical con
+     layout_gravity dentro de este contenedor del alto de la tarjeta, no se puede fusionar en
+     una sola vista sin perder ese centrado. -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/tv_sports_event_card_height"
+    android:layout_margin="@dimen/tv_sports_event_card_margin"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    tools:ignore="UselessParent">
+
+    <FrameLayout
+        android:id="@+id/moreButton"
+        android:layout_width="@dimen/tv_sports_more_tile_width"
+        android:layout_height="@dimen/tv_sports_more_tile_height"
+        android:layout_gravity="center_vertical"
+        android:contentDescription="@string/catalog_more"
+        android:focusable="true"
+        android:foreground="@drawable/bg_tv_sports_more_tile">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/more_2" />
+
+    </FrameLayout>
+
+</FrameLayout>

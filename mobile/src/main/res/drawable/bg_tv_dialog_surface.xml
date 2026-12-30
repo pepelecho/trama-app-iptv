@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Versión por defecto (móvil): idéntica al fondo plano de siempre. En TV la sustituye
+     drawable-television/bg_tv_dialog_surface.xml. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#121212" />
+    <corners android:radius="12dp" />
+</shape>

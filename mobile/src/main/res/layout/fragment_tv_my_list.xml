@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mi lista en Android TV: misma estructura que Opciones TV (fragment_tv_options): título,
+     columna de secciones a la izquierda (mismas 5 que el desplegable de móvil) y el contenido de
+     la sección elegida a la derecha. El contenido es una única lista/rejilla que cambia de
+     adapter según la sección (filas de programa, pósters o tarjetas de evento). -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:paddingStart="@dimen/tv_content_start_inset"
+    android:paddingTop="20dp"
+    android:paddingEnd="28dp">
+
+    <TextView
+        android:id="@+id/tvMyListTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/fira_sans_extrabold"
+        android:text="@string/mi_lista_menu"
+        android:textColor="@color/text_light"
+        android:textSize="@dimen/tv_section_title_text_size"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/tvMyListSectionRail"
+        android:layout_width="240dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvMyListTitle" />
+
+    <TextView
+        android:id="@+id/tvMyListContentTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="28dp"
+        android:fontFamily="@font/fira_sans_semibold"
+        android:textColor="@color/text_light"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvMyListSectionRail"
+        app:layout_constraintTop_toTopOf="@id/tvMyListSectionRail"
+        tools:text="Mis programas de TV" />
+
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tvMyListSectionRail"
+        app:layout_constraintTop_toBottomOf="@id/tvMyListContentTitle">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMyList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingHorizontal="6dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="24dp" />
+
+        <TextView
+            android:id="@+id/tvMyListEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/fira_sans_medium"
+            android:gravity="center"
+            android:textColor="@color/text_muted"
+            android:textSize="16sp"
+            android:visibility="gone"
+            tools:text="No tienes programas de TV en tu lista."
+            tools:visibility="visible" />
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

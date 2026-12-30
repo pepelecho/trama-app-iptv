@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:background="#000">
+
+    <!-- Fecha -->
+    <TextView
+        android:id="@+id/tvFecha"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/date"
+        android:textSize="15sp"
+        android:textColor="#89bfc4"
+        android:fontFamily="@font/fira_sans_medium" />
+
+    <!-- Contenedor principal (Título, hora y botón expandir) -->
+    <LinearLayout
+        android:id="@+id/headerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:paddingHorizontal="16dp">
+
+        <!-- Título y Hora -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/show_title"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:lineSpacingExtra="2dp"
+                android:fontFamily="@font/fira_sans_regular" />
+
+            <TextView
+                android:id="@+id/tvHora"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/show_hour"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:textColor="#AAAAAA"
+                android:textSize="14sp"
+                android:fontFamily="@font/fira_sans_medium" />
+
+            <TextView
+                android:id="@+id/tvEstado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/fira_sans_medium"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="@color/tv_options_focus"
+                android:textSize="14sp"
+                android:visibility="gone"
+                tools:text="En emisión"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <!-- Botón de expandir -->
+        <ImageButton
+            android:id="@+id/btnExpandir"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/my_list_expand"
+            android:src="@drawable/ic_arrow_down"
+            app:tint="#FFFFFF"
+            tools:ignore="TouchTargetSizeCheck" />
+    </LinearLayout>
+
+    <!-- Logo debajo de la información -->
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="80dp"
+        android:layout_height="40dp"
+        android:layout_gravity="start"
+        android:layout_marginTop="4dp"
+        android:layout_marginStart="16dp"
+        android:contentDescription="@string/logo_channel" />
+
+    <!-- Descripción expandible -->
+    <TextView
+        android:id="@+id/tvDescripcion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:padding="16dp"
+        android:text="@string/show_description"
+        android:textColor="#DDDDDD"
+        android:textSize="14sp"
+        android:lineSpacingExtra="2dp"
+        android:background="@drawable/rounded_background"
+        android:visibility="gone"
+        android:fontFamily="@font/fira_sans_regular" />
+
+    <LinearLayout
+        android:id="@+id/programActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="end"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ImageButton
+            android:id="@+id/btnAddToMyList"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/tv_add_to_my_list"
+            android:minWidth="52dp"
+            android:minHeight="52dp"
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_bookmark"
+            app:tint="@color/text_light" />
+
+        <ImageButton
+            android:id="@+id/btnSetReminder"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/tv_set_reminder"
+            android:minWidth="52dp"
+            android:minHeight="52dp"
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_alarm"
+            android:visibility="gone"
+            app:tint="@color/text_light"
+            tools:visibility="visible" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnPlayRecording"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/my_list_action_watch"
+            android:minWidth="44dp"
+            android:minHeight="44dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_play_circle"
+            android:visibility="gone"
+            app:tint="@color/text_light" />
+    
+        <ImageButton
+            android:id="@+id/btnRemoveItem"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/my_list_remove_item"
+            android:minWidth="44dp"
+            android:minHeight="44dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_minus_fill"
+            android:visibility="gone"
+            app:tint="@color/text_light" />
+    
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panel gris del reproductor VOD y grabaciones en vertical (solo móvil). Debajo del 16:9: barra de
+     progreso (la misma vista de la barra clásica), controles basicos y la ficha del contenido. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#15191F"
+    android:fillViewport="true"
+    android:overScrollMode="ifContentScrolls">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <!-- Barra de progreso: aquí se aloja la misma vista de la barra clásica (VodPlayerOverlay.hostProgress). -->
+        <LinearLayout
+            android:id="@+id/vodPortraitProgressHolder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <ImageButton
+                android:id="@+id/btnVodPortraitPrevEpisode"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_player_pill_icon_focus"
+                android:contentDescription="@string/player_prev_episode"
+                android:src="@drawable/ph_skip_back"
+                android:visibility="gone"
+                app:tint="@color/csl_player_pill_icon" />
+
+            <ImageButton
+                android:id="@+id/btnVodPortraitRewind"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_player_pill_icon_focus"
+                android:contentDescription="@string/player_rewind"
+                android:src="@drawable/ph_rewind"
+                app:tint="@color/csl_player_pill_icon" />
+
+            <ImageButton
+                android:id="@+id/btnVodPortraitPlayPause"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="14dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/player_play_pause"
+                android:padding="0dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ph_pause_btn" />
+
+            <ImageButton
+                android:id="@+id/btnVodPortraitForward"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_player_pill_icon_focus"
+                android:contentDescription="@string/player_forward"
+                android:src="@drawable/ph_fast_forward"
+                app:tint="@color/csl_player_pill_icon" />
+
+            <ImageButton
+                android:id="@+id/btnVodPortraitNextEpisode"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_player_pill_icon_focus"
+                android:contentDescription="@string/player_next_episode"
+                android:src="@drawable/ph_skip_forward"
+                android:visibility="gone"
+                app:tint="@color/csl_player_pill_icon" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <ImageButton
+                android:id="@+id/btnVodPortraitSubtitles"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_player_pill_icon_focus"
+                android:contentDescription="@string/player_subtitles"
+                android:src="@drawable/ph_closed_captioning"
+                app:tint="@color/csl_player_pill_icon" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/vodPortraitTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fira_sans_medium"
+            android:textColor="@color/text_light"
+            android:textSize="22sp"
+            tools:text="Macbeth" />
+
+        <TextView
+            android:id="@+id/vodPortraitMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:textColor="#9AA0A6"
+            android:textSize="14sp"
+            tools:text="2021  |  1h 45m  |  7,2  |  Drama" />
+
+        <TextView
+            android:id="@+id/vodPortraitPlot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:lineSpacingExtra="3dp"
+            android:textColor="#C4C7CC"
+            android:textSize="14sp"
+            tools:text="Sinopsis de la película." />
+
+        <TextView
+            android:id="@+id/vodPortraitDirector"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:lineSpacingExtra="2dp"
+            android:textColor="#B8BDC4"
+            android:textSize="13sp"
+            tools:text="Director: Joel Coen" />
+
+        <TextView
+            android:id="@+id/vodPortraitCast"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/fira_sans_regular"
+            android:lineSpacingExtra="2dp"
+            android:textColor="#B8BDC4"
+            android:textSize="13sp"
+            tools:text="Reparto: Denzel Washington, Frances McDormand" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- XTREAM -->
+    <LinearLayout
+        android:id="@+id/layoutXtream"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_form_section"
+        android:orientation="vertical"
+        android:padding="@dimen/form_section_padding">
+
+        <TextView
+            android:id="@+id/tvXtreamSectionTitle"
+            style="@style/PlaylistForm.SectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="@string/editor_connection_xtream" />
+
+        <TextView
+            style="@style/PlaylistForm.FieldLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="@string/form_server_url" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/form_field_spacing"
+            android:background="@drawable/bg_input_container"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/form_input_min_height"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp">
+
+            <EditText
+                android:id="@+id/etXtreamUrl"
+                style="@style/PlaylistForm.Input"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:autofillHints="url"
+                android:hint="@string/form_xtream_url_hint"
+                android:inputType="textUri" />
+
+            <ImageView
+                android:layout_width="@dimen/form_icon_size"
+                android:layout_height="@dimen/form_icon_size"
+                android:layout_marginStart="10dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_url"
+                app:tint="@color/text_secondary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/PlaylistForm.FieldLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/userProvider" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_input_container"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/form_input_min_height"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="10dp">
+
+                    <EditText
+                        android:id="@+id/etXtreamUsername"
+                        style="@style/PlaylistForm.Input"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:autofillHints="username"
+                        android:hint="@string/form_user_hint"
+                        android:inputType="text"
+                        android:maxLines="1" />
+
+                    <ImageView
+                        android:layout_width="@dimen/form_icon_size"
+                        android:layout_height="@dimen/form_icon_size"
+                        android:layout_marginStart="8dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_user"
+                        app:tint="@color/text_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/PlaylistForm.FieldLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/passwordProvider" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_input_container"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/form_input_min_height"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="10dp">
+
+                    <EditText
+                        android:id="@+id/etXtreamPassword"
+                        style="@style/PlaylistForm.Input"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:autofillHints="password"
+                        android:hint="@string/form_password_hint"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        tools:ignore="TextFields" />
+
+                    <ImageView
+                        android:layout_width="@dimen/form_icon_size"
+                        android:layout_height="@dimen/form_icon_size"
+                        android:layout_marginStart="8dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_password"
+                        app:tint="@color/text_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- M3U -->
+    <LinearLayout
+        android:id="@+id/layoutM3u"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_form_section"
+        android:orientation="vertical"
+        android:padding="@dimen/form_section_padding"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/tvM3uSectionTitle"
+            style="@style/PlaylistForm.SectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="@string/editor_connection_m3u" />
+
+        <TextView
+            style="@style/PlaylistForm.FieldLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="@string/form_m3u_url" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/form_field_spacing"
+            android:background="@drawable/bg_input_container"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/form_input_min_height"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp">
+
+            <EditText
+                android:id="@+id/etM3uUrl"
+                style="@style/PlaylistForm.Input"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:autofillHints="url"
+                android:hint="@string/form_m3u_file_hint"
+                android:inputType="textUri" />
+
+            <ImageView
+                android:layout_width="@dimen/form_icon_size"
+                android:layout_height="@dimen/form_icon_size"
+                android:layout_marginStart="10dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_url"
+                app:tint="@color/text_secondary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutM3uEpg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/PlaylistForm.FieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:text="@string/form_epg_url" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/form_field_spacing"
+                android:background="@drawable/bg_input_container"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/form_input_min_height"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="10dp">
+
+                <EditText
+                    android:id="@+id/etM3uEpg"
+                    style="@style/PlaylistForm.Input"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/form_epg_url_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="textUri" />
+
+                <ImageView
+                    android:layout_width="@dimen/form_icon_size"
+                    android:layout_height="@dimen/form_icon_size"
+                    android:layout_marginStart="10dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_television_guide"
+                    app:tint="@color/text_secondary" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- OPCIONES -->
+    <LinearLayout
+        android:id="@+id/layoutOptionsSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/form_field_spacing"
+        android:background="@drawable/bg_form_section"
+        android:orientation="vertical"
+        android:padding="@dimen/form_section_padding">
+
+        <TextView
+            android:id="@+id/tvOptionsSectionTitle"
+            style="@style/PlaylistForm.SectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/form_field_spacing"
+            android:text="@string/form_options" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/layoutOutputFormat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.2"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvFormatLabel"
+                    style="@style/PlaylistForm.FieldLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/form_output_format" />
+
+                <Spinner
+                    android:id="@+id/spOutputFormat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:minHeight="@dimen/form_input_min_height"
+                    android:popupBackground="@color/input_surface"
+                    android:spinnerMode="dropdown"
+                    app:backgroundTint="@null" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/PlaylistForm.FieldLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="2dp"
+                    android:text="@string/form_content" />
+
+                <CheckBox
+                    android:id="@+id/cbIncludeTv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/clr_primary"
+                    android:checked="true"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:minHeight="@dimen/touch_target_min"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:text="@string/form_include_tv"
+                    android:textColor="@color/text_light"
+                    android:textSize="14sp" />
+
+                <CheckBox
+                    android:id="@+id/cbIncludeVod"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="@color/clr_primary"
+                    android:checked="true"
+                    android:fontFamily="@font/fira_sans_regular"
+                    android:minHeight="36dp"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:text="@string/form_include_vod"
+                    android:textColor="@color/text_light"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_error_banner"
+        android:fontFamily="@font/fira_sans_regular"
+        android:gravity="center"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        android:textColor="#FF7070"
+        android:textSize="13sp"
+        android:visibility="gone"
+        tools:text="Rellena todos los campos"
+        tools:visibility="visible" />
+
+</LinearLayout>

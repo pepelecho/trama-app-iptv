@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="5dp"
+    android:layout_margin="4dp"
+    android:focusable="true">
+
+    <!-- El foco solo debe resaltar la carátula, no toda la tarjeta (título incluido) — el
+         selector va aquí, no en el root, y refleja el estado del root vía duplicateParentState
+         porque el que es focusable es el root (necesita todo el alto de la tarjeta como diana),
+         no este FrameLayout. -->
+    <FrameLayout
+        android:id="@+id/posterFrame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        android:duplicateParentState="true"
+        android:foreground="@drawable/bg_tv_poster_card_focus_selector">
+
+        <ImageView
+            android:id="@+id/posterImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/movies_image"
+            android:scaleType="centerCrop"
+            tools:ignore="VisualLintBounds" />
+
+        <View
+            android:id="@+id/posterUnavailableOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/tmdb_unavailable_overlay"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/posterNumber"
+            android:layout_width="@dimen/tv_poster_card_number_size"
+            android:layout_height="@dimen/tv_poster_card_number_size"
+            android:layout_gravity="top|end"
+            android:layout_margin="4dp"
+            android:background="@drawable/circle_background"
+            android:fontFamily="@font/fira_sans_medium"
+            android:gravity="center"
+            android:textColor="@android:color/white"
+            android:textSize="@dimen/tv_poster_card_number_text_size"
+            android:visibility="gone"
+            tools:text="1"
+            tools:visibility="visible" />
+
+        <LinearLayout
+            android:id="@+id/progressBarContainer"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_gravity="bottom|center_horizontal"
+            android:visibility="gone">
+
+            <View
+                android:id="@+id/progressBar"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:background="@drawable/progress_fill" />
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/posterTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/fira_sans_medium"
+        android:gravity="start|top"
+        android:includeFontPadding="true"
+        android:lineSpacingExtra="2dp"
+        android:maxLines="2"
+        android:minHeight="@dimen/catalog_poster_title_min_height"
+        android:shadowColor="#000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="4"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/tv_poster_card_title_text_size"
+        android:textStyle="bold"
+        tools:text="Título de ejemplo" />
+
+</LinearLayout>

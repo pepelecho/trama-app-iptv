@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Solo Android TV: abrir Trama sola (al encender / al despertar / aviso de recordatorio) exige
+         "Mostrar sobre otras apps" como excepción al bloqueo de lanzamientos en segundo plano, y el
+         servicio que vigila el modo suspensión es de tipo specialUse (TvWakeWatchService). -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Solo Android TV (TvReminderWaker): desde Android 14 un wake lock con ACQUIRE_CAUSES_WAKEUP
+         no enciende la pantalla si la app no declara este permiso. -->
+    <uses-permission android:name="android.permission.TURN_SCREEN_ON" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Solo Android TV (LocalStorageAccess): carpeta de grabación interna y respaldo/restauración
+         por rutas de archivo, porque en TV no hay selector de documentos del sistema (SAF). -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!-- Permite instalar el mismo APK en Android TV: ninguna de las dos características es
+         obligatoria, así que el móvil (sin leanback) y la TV (sin touchscreen) siguen
+         soportados por igual. -->
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <!-- CHANGE_WIFI_STATE hace que Android exija por defecto hardware WiFi (`uses-feature
+         android.hardware.wifi required=true` implícito); sin esto, Play Store descarta las TV
+         que solo tienen Ethernet, que Trama soporta igual. -->
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false" />
+
+    <queries>
+        <package android:name="com.miui.securitycenter" />
+        <package android:name="com.miui.powerkeeper" />
+        <package android:name="com.huawei.systemmanager" />
+        <package android:name="com.hihonor.systemmanager" />
+        <package android:name="com.coloros.safecenter" />
+        <package android:name="com.oppo.safe" />
+        <package android:name="com.oneplus.security" />
+        <package android:name="com.vivo.permissionmanager" />
+        <package android:name="com.iqoo.secure" />
+        <package android:name="com.samsung.android.lool" />
+
+        <intent>
+            <action android:name="miui.intent.action.OP_AUTO_START" />
+        </intent>
+        <intent>
+            <action android:name="miui.intent.action.POWER_HIDE_MODE_APP_LIST" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.REQUEST_SCHEDULE_EXACT_ALARM" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.APPLICATION_DETAILS_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".TramaApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Trama"
+        tools:targetApi="33">
+
+        <activity
+            android:name=".ui.login.WelcomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.playlist.wizard.PlaylistWizardActivity"
+            android:exported="false" />
+        <!-- La orientación fija es intencional: la UI de navegación está diseñada para móvil en
+             vertical; solo la reproducción (sensorLandscape) usa horizontal. No es un descuido. -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Trama.Splash"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.catalog.CatalogMoreActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity
+            android:name=".ui.androidtv.catalog.TvCatalogMoreActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.Trama.TV"
+            tools:ignore="DiscouragedApi" />
+        <activity
+            android:name=".ui.androidtv.catalog.TvCatalogDetailsActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.Trama.TV"
+            tools:ignore="DiscouragedApi" />
+        <!-- Política de Privacidad a pantalla completa (solo TV; en móvil se abre en el
+             navegador). Ver PrivacyPolicyActivity. -->
+        <activity
+            android:name=".ui.common.PrivacyPolicyActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.Trama.TV"
+            tools:ignore="DiscouragedApi" />
+        <activity
+            android:name=".ui.androidtv.sports.TvSportsMoreActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.Trama.TV"
+            tools:ignore="DiscouragedApi" />
+        <activity
+            android:name=".ui.catalog.CatalogDetailsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+        <activity
+            android:name=".ui.player.VodPlayerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+            android:exported="false"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/Theme.Trama"
+            tools:ignore="DiscouragedApi" />
+        <activity
+            android:name=".ui.player.PlayerActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+            android:exported="false"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/Theme.Trama" />
+
+        <!-- Activity launcher específica de Android TV (category LEANBACK_LAUNCHER). No lleva
+             category LAUNCHER para no aparecer duplicada en el launcher de móvil; el launcher de
+             Android TV la selecciona automáticamente por su categoría. -->
+        <activity
+            android:name=".ui.androidtv.activity.TvMainActivity"
+            android:banner="@drawable/tv_banner"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.Trama.TV"
+            tools:ignore="DiscouragedApi">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".reminders.ReminderLaunchActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <receiver
+            android:name=".reminders.ReminderAlarmReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".reminders.SportsSyncAlarmReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".reminders.ReminderActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".reminders.ReminderBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_CHANGED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".reminders.ReminderDeliveryService"
+            android:exported="false"
+            android:foregroundServiceType="shortService" />
+
+        <service
+            android:name=".recording.RecordingService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false" />
+
+        <!-- Solo Android TV (TvBootReceiver comprueba isTelevision): "Abrir al encender" y arranque
+             del vigilante del modo suspensión.
+             Prioridad alta: los avisos de arranque a receptores del manifiesto se reparten en
+             serie por prioridad; sin ella Trama esperaba a que pasaran todas las demás apps.
+             A propósito NO se usa LOCKED_BOOT_COMPLETED con directBootAware (llegaría algo antes):
+             arrancaría el proceso con el almacenamiento del usuario aún bloqueado, y
+             TramaApplication abre sus bases de datos nada más nacer. -->
+        <receiver
+            android:name=".tv.TvBootReceiver"
+            android:exported="false">
+            <intent-filter android:priority="999">
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".tv.TvWakeWatchService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Escucha el regreso del modo suspension del televisor para abrir la app (opcion del usuario)" />
+        </service>
+
+        <service
+            android:name=".ui.androidtv.reminders.TvReminderPendingService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Mantiene la app viva mientras un recordatorio espera a que el televisor se encienda" />
+        </service>
+
+        <!-- Solo Android TV: aviso de recordatorio con Trama en segundo plano. Tarea propia
+             (taskAffinity vacía) para no arrastrar al frente la tarea principal de Trama, con lo
+             que tuviera abierto, por debajo de esta ventana transparente. -->
+        <activity
+            android:name=".ui.androidtv.reminders.TvReminderAlertActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Trama.TV.ReminderAlert"
+            android:turnScreenOn="true" />
+
+        <!-- Solo Android TV: pantalla invisible que ENCIENDE el televisor cuando salta un
+             recordatorio en suspensión y acto seguido abre Trama (TvReminderWakeActivity). Es lo
+             único que despierta de forma fiable: turnScreenOn en una Activity recién lanzada. -->
+        <activity
+            android:name=".ui.androidtv.reminders.TvReminderWakeActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Trama.TV.ReminderAlert"
+            android:turnScreenOn="true" />
+
+        <!-- Solo Android TV: "Posponer" del aviso de recordatorio (TvReminderSnooze). -->
+        <receiver
+            android:name=".ui.androidtv.reminders.TvReminderSnooze$Receiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".recording.RecordingAlarmReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".recording.RecordingBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_CHANGED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
