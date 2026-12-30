@@ -1,6 +1,8 @@
-# Trama — IPTV player for Android and Android TV
+# Trama – Free open source IPTV player for Android TV and Android
 
-Trama is a free, open source media player for Android phones and Android TV / Google TV. It plays the playlists **you** provide (Xtream Codes or M3U).
+Trama is a free, open source **IPTV player** and media player for **Android TV, Google TV and Android phones**. It plays the playlists **you** provide (**Xtream Codes** or **M3U**), with TV guide (**XMLTV EPG**), catch-up and recordings. No ads, no purchases.
+
+**[⬇ Download the latest APK](https://github.com/pepelecho/trama-app-iptv/releases/latest)** · [Website](https://pepelecho.github.io/trama-app-iptv/)
 
 **Trama does not provide, sell or host any channels, movies, series or other content.** You are responsible for the sources you add and for having the right to use them.
 
@@ -12,6 +14,14 @@ Trama is a free, open source media player for Android phones and Android TV / Go
 - Sports event schedule
 - Parental control, backups, two playback engines (Media3 and LibVLC)
 - Interface in Spanish, English, German, French, Italian and Portuguese
+
+## Install
+
+Android 8.0 or later. Download the APK from [Releases](https://github.com/pepelecho/trama-app-iptv/releases/latest), open it on your phone or TV and allow installing from unknown sources.
+
+## En español
+
+Trama es un **reproductor IPTV gratis y de código abierto** para **Android TV, Google TV y móviles Android**. Reproduce tus propias listas Xtream Codes o M3U, con guía de TV, catch-up, grabaciones y control parental. No incluye canales ni contenidos. [Página en español](https://pepelecho.github.io/trama-app-iptv/es.html).
 
 ## Screenshots
 
