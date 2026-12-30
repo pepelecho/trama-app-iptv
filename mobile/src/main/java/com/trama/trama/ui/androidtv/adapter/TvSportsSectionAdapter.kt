@@ -30,6 +30,8 @@ class TvSportsSectionAdapter(
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private var sections: List<TvSportsSection> = emptyList()
+    private val eventPool = newTvSportsEventPool()
+    private val cardPool = newTvSportsCardPool()
     private var boundChannelRowHolder: TvChannelSliderRowViewHolder? = null
 
     /**
@@ -114,13 +116,15 @@ class TvSportsSectionAdapter(
                 reminderManager = reminderManager,
                 scope = scope,
                 onNavigateToMenu = onNavigateToMenu,
-                onSeeMore = onSeeMore
+                onSeeMore = onSeeMore,
+                cardPool = eventPool
             )
             else -> TvSportsCardRowViewHolder.from(
                 parent = parent,
                 onClick = onCardClick,
                 onSeeMore = onSeeMoreCards,
-                onNavigateToMenu = onNavigateToMenu
+                onNavigateToMenu = onNavigateToMenu,
+                cardPool = cardPool
             )
         }
 

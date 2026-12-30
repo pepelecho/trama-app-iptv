@@ -9,7 +9,6 @@ import com.trama.trama.databinding.ItemTvHomeCategoryRowBinding
 import com.trama.trama.ui.androidtv.adapter.TvHomeSection
 import com.trama.trama.ui.androidtv.adapter.TvHomeSectionAdapter
 import com.trama.trama.ui.androidtv.adapter.TvPosterRowAdapter
-import com.trama.trama.ui.androidtv.adapter.TvRowSharedPool
 
 /** Fila con título + carrusel horizontal de [com.trama.trama.ui.androidtv.viewholder.TvPosterCardViewHolder]. */
 class TvHomeRowViewHolder(
@@ -21,10 +20,9 @@ class TvHomeRowViewHolder(
     private val firstContentRowPosition: Int? = null,
     /** false = DERECHA en la última tarjeta se queda quieta, sin volver a la primera (buscador). */
     private val wrapAtEnd: Boolean = true,
-    /** false = las tarjetas de esta fila NO entran en el pool global: cada tarjeta lleva fijado
-     * al crearse su comportamiento (fin de fila, fila superior), así que una reciclada desde otra
-     * pantalla traería el de allí. El buscador lo desactiva. */
-    private val shareCardPool: Boolean = true
+    /** Pool que comparten las filas de ESTA pantalla. null = la fila recicla solo lo suyo
+     * (buscador: cada tarjeta lleva fijado al crearse su comportamiento). */
+    cardPool: RecyclerView.RecycledViewPool? = null
 ) : RecyclerView.ViewHolder(binding.root) {
 
     /** Solo la primera fila de contenido (justo debajo del Hero) debe devolver el foco al Hero
@@ -50,7 +48,7 @@ class TvHomeRowViewHolder(
             LinearLayoutManager.HORIZONTAL,
             false
         ).apply { initialPrefetchItemCount = ROW_PREFETCH_ITEM_COUNT }
-        if (shareCardPool) binding.rowRecycler.setRecycledViewPool(TvRowSharedPool.pool)
+        cardPool?.let(binding.rowRecycler::setRecycledViewPool)
         binding.rowRecycler.setItemViewCacheSize(ROW_PREFETCH_ITEM_COUNT)
     }
 
@@ -80,12 +78,12 @@ class TvHomeRowViewHolder(
             onNavigateToMenu: (() -> Unit)? = null,
             firstContentRowPosition: Int? = null,
             wrapAtEnd: Boolean = true,
-            shareCardPool: Boolean = true
+            cardPool: RecyclerView.RecycledViewPool? = null
         ): TvHomeRowViewHolder {
             val inflater = LayoutInflater.from(parent.context)
             val binding = ItemTvHomeCategoryRowBinding.inflate(inflater, parent, false)
             return TvHomeRowViewHolder(
-                binding, onNavigateToTop, onNavigateToMenu, firstContentRowPosition, wrapAtEnd, shareCardPool
+                binding, onNavigateToTop, onNavigateToMenu, firstContentRowPosition, wrapAtEnd, cardPool
             )
         }
     }

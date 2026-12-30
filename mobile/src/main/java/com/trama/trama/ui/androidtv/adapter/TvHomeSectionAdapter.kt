@@ -34,6 +34,8 @@ class TvHomeSectionAdapter(
     private val onLoadMoreChannels: (() -> Boolean)? = null
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
+    private val posterPool = newTvRowPool()
+
     private var heroItems: List<HomeCarouselItem> = emptyList()
     private var heroIndex: Int = 0
     private var sections: List<TvHomeSection> = emptyList()
@@ -249,7 +251,7 @@ class TvHomeSectionAdapter(
                 onNavigateToMenu,
                 onLoadMoreChannels
             )
-            else -> TvHomeRowViewHolder.from(parent, onNavigateToTop, onNavigateToMenu)
+            else -> TvHomeRowViewHolder.from(parent, onNavigateToTop, onNavigateToMenu, cardPool = posterPool)
         }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {

@@ -62,8 +62,7 @@ class TvSearchSectionAdapter(
                 onNavigateToTop = onNavigateToSearchField,
                 onNavigateToMenu = onNavigateToMenu,
                 firstContentRowPosition = 0,
-                wrapAtEnd = false,
-                shareCardPool = false
+                wrapAtEnd = false
             )
             VIEW_TYPE_PROGRAM_ROW -> TvSearchProgramRowViewHolder.from(
                 parent = parent,
@@ -77,8 +76,7 @@ class TvSearchSectionAdapter(
                 scope = scope,
                 onNavigateToMenu = onNavigateToMenu,
                 onNavigateAboveTop = onNavigateToSearchField,
-                wrapAtEnd = false,
-                shareCardPool = false
+                wrapAtEnd = false
             )
         }
 

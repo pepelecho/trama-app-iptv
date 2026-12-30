@@ -101,7 +101,7 @@ class TvSportsEventRowAdapter(
         if (item is SportsEvent) item.eventId ?: "${item.name}|${item.startTimeMs}" else item
 
     companion object {
-        /** 0 = tarjeta de evento: es el viewType que dimensiona [TvSportsRowSharedPool.eventPool]. */
+        /** 0 = tarjeta de evento: es el viewType que dimensiona [newTvSportsEventPool]. */
         private const val VIEW_TYPE_EVENT = 0
         const val VIEW_TYPE_MORE = 1
         const val VIEW_TYPE_EMPTY = 2

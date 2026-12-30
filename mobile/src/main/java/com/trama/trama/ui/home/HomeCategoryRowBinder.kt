@@ -35,7 +35,7 @@ object HomeCategoryRowBinder {
                 LinearLayoutManager.HORIZONTAL,
                 false
             ).apply { initialPrefetchItemCount = ROW_PREFETCH_ITEM_COUNT }
-            carousel.setRecycledViewPool(CategoryRowSharedPool.pool)
+            carousel.setRecycledViewPool(CategoryRowSharedPool.forContext(rowView.context))
             carousel.setItemViewCacheSize(ROW_PREFETCH_ITEM_COUNT)
         }
         HorizontalRecyclerViewHelper.prepare(carousel)

@@ -109,7 +109,7 @@ class CatalogCategoryRowsAdapter(
             // Pool compartido entre todas las filas de Catálogo (no el de Inicio: usan clases
             // de ViewHolder distintas para el mismo viewType, ver CatalogCarouselRowSharedPool),
             // en vez de un RecycledViewPool nuevo por cada fila.
-            carousel.setRecycledViewPool(CatalogCarouselRowSharedPool.pool)
+            carousel.setRecycledViewPool(CatalogCarouselRowSharedPool.forContext(itemView.context))
             carousel.setItemViewCacheSize(ROW_PREFETCH_ITEM_COUNT)
             HorizontalRecyclerViewHelper.prepare(carousel)
         }

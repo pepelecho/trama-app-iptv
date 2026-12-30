@@ -70,7 +70,7 @@ class TvSportsCardRowAdapter(
     private fun itemKey(item: Any): Any = if (item is SportsCardItem) item.type to item.text else item
 
     companion object {
-        /** 0 = pastilla: es el viewType que dimensiona [TvSportsRowSharedPool.cardPool]. */
+        /** 0 = pastilla: es el viewType que dimensiona [newTvSportsCardPool]. */
         private const val VIEW_TYPE_CARD = 0
         const val VIEW_TYPE_MORE = 1
         private const val MORE_MARKER = "more"

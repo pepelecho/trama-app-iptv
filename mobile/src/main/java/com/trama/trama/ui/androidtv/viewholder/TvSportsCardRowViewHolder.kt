@@ -6,7 +6,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.trama.trama.databinding.ItemTvSportsRowBinding
 import com.trama.trama.ui.androidtv.adapter.TvSportsCardRowAdapter
-import com.trama.trama.ui.androidtv.adapter.TvSportsRowSharedPool
 import com.trama.trama.ui.androidtv.adapter.TvSportsSection
 import com.trama.trama.ui.content.model.SportsCardItem
 
@@ -18,7 +17,9 @@ class TvSportsCardRowViewHolder(
     private val onNavigateToMenu: (() -> Unit)? = null,
     /** «Más» al principio de la fila (como en las filas de eventos): abre la rejilla con TODOS
      * los torneos/deportes. `null` = fila sin «Más». */
-    private val onSeeMore: ((TvSportsSection.CardRow) -> Unit)? = null
+    private val onSeeMore: ((TvSportsSection.CardRow) -> Unit)? = null,
+    /** Pool que comparten las filas de ESTA pantalla. */
+    cardPool: RecyclerView.RecycledViewPool? = null
 ) : RecyclerView.ViewHolder(binding.root) {
 
     /** Ver [TvSportsEventRowViewHolder.onCardNavigateToTop]: misma comprobación de posición 0. */
@@ -33,7 +34,7 @@ class TvSportsCardRowViewHolder(
             LinearLayoutManager.HORIZONTAL,
             false
         ).apply { initialPrefetchItemCount = ROW_PREFETCH_ITEM_COUNT }
-        binding.rowRecycler.setRecycledViewPool(TvSportsRowSharedPool.cardPool)
+        cardPool?.let(binding.rowRecycler::setRecycledViewPool)
     }
 
     private var boundSection: TvSportsSection.CardRow? = null
@@ -62,11 +63,12 @@ class TvSportsCardRowViewHolder(
             parent: ViewGroup,
             onClick: (SportsCardItem) -> Unit,
             onNavigateToMenu: (() -> Unit)? = null,
-            onSeeMore: ((TvSportsSection.CardRow) -> Unit)? = null
+            onSeeMore: ((TvSportsSection.CardRow) -> Unit)? = null,
+            cardPool: RecyclerView.RecycledViewPool? = null
         ): TvSportsCardRowViewHolder {
             val inflater = LayoutInflater.from(parent.context)
             val binding = ItemTvSportsRowBinding.inflate(inflater, parent, false)
-            return TvSportsCardRowViewHolder(binding, onClick, onNavigateToMenu, onSeeMore)
+            return TvSportsCardRowViewHolder(binding, onClick, onNavigateToMenu, onSeeMore, cardPool)
         }
     }
 }

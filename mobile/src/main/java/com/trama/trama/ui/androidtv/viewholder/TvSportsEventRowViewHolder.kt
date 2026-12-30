@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.trama.trama.data.repository.ReminderManager
 import com.trama.trama.databinding.ItemTvSportsRowBinding
 import com.trama.trama.ui.androidtv.adapter.TvSportsEventRowAdapter
-import com.trama.trama.ui.androidtv.adapter.TvSportsRowSharedPool
 import com.trama.trama.ui.androidtv.adapter.TvSportsSection
 import kotlinx.coroutines.CoroutineScope
 
@@ -25,10 +24,9 @@ class TvSportsEventRowViewHolder(
     private val onNavigateAboveTop: (() -> Unit)? = null,
     /** false = DERECHA en el último evento se queda quieto, sin volver al primero (buscador). */
     private val wrapAtEnd: Boolean = true,
-    /** false = las tarjetas de esta fila NO entran en el pool global: cada tarjeta lleva fijado
-     * al crearse su comportamiento (fin de fila, fila superior), así que una reciclada desde otra
-     * pantalla traería el de allí. El buscador lo desactiva. */
-    private val shareCardPool: Boolean = true
+    /** Pool que comparten las filas de ESTA pantalla. null = la fila recicla solo lo suyo
+     * (buscador: cada tarjeta lleva fijado al crearse su comportamiento). */
+    cardPool: RecyclerView.RecycledViewPool? = null
 ) : RecyclerView.ViewHolder(binding.root) {
 
     private var boundSection: TvSportsSection.EventRow? = null
@@ -51,7 +49,7 @@ class TvSportsEventRowViewHolder(
             LinearLayoutManager.HORIZONTAL,
             false
         ).apply { initialPrefetchItemCount = ROW_PREFETCH_ITEM_COUNT }
-        if (shareCardPool) binding.rowRecycler.setRecycledViewPool(TvSportsRowSharedPool.eventPool)
+        cardPool?.let(binding.rowRecycler::setRecycledViewPool)
     }
 
     fun bind(section: TvSportsSection.EventRow) {
@@ -88,12 +86,12 @@ class TvSportsEventRowViewHolder(
             onSeeMore: ((TvSportsSection.EventRow) -> Unit)? = null,
             onNavigateAboveTop: (() -> Unit)? = null,
             wrapAtEnd: Boolean = true,
-            shareCardPool: Boolean = true
+            cardPool: RecyclerView.RecycledViewPool? = null
         ): TvSportsEventRowViewHolder {
             val inflater = LayoutInflater.from(parent.context)
             val binding = ItemTvSportsRowBinding.inflate(inflater, parent, false)
             return TvSportsEventRowViewHolder(
-                binding, reminderManager, scope, onNavigateToMenu, onSeeMore, onNavigateAboveTop, wrapAtEnd, shareCardPool
+                binding, reminderManager, scope, onNavigateToMenu, onSeeMore, onNavigateAboveTop, wrapAtEnd, cardPool
             )
         }
     }

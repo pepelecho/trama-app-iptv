@@ -99,7 +99,7 @@ class TvPosterCardViewHolder(
         )
     }
 
-    /** Todas las filas de Home/Cine/Series en TV comparten [TvRowSharedPool]: la misma tarjeta
+    /** Todas las filas de Home/Cine/Series en TV comparten el pool de su pantalla: la misma tarjeta
      * física salta de una fila a otra al reciclarse. Sin cancelar aquí la carga Glide pendiente,
      * una respuesta tardía de la fila anterior podía pintar la carátula de otro título sobre una
      * tarjeta ya reasignada — mismo patrón corregido en [PosterCardBinder]/CatalogCarouselAdapter. */

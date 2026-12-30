@@ -1420,7 +1420,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     private fun preparePosterRow(recyclerView: RecyclerView) {
         recyclerView.layoutManager = horizontalLayoutManager()
-        recyclerView.setRecycledViewPool(CategoryRowSharedPool.pool)
+        recyclerView.setRecycledViewPool(CategoryRowSharedPool.forContext(recyclerView.context))
         HorizontalRecyclerViewHelper.prepare(recyclerView)
         recyclerView.adapter = HomePosterAdapter(
             watchHistoryRepository = appContainerOrNull()?.watchHistoryRepository

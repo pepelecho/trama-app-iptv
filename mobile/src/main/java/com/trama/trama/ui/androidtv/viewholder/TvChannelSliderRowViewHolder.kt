@@ -18,7 +18,7 @@ import com.trama.trama.ui.home.model.HomeSliderItem
 /** Fila de canales en vivo. Reutiliza el mismo layout de fila que las de pósters (título +
  * RecyclerView horizontal), solo cambia el adapter interno.
  *
- * No comparte [com.trama.trama.ui.androidtv.adapter.TvRowSharedPool] con las filas de pósters:
+ * No comparte [com.trama.trama.ui.androidtv.adapter.newTvRowPool] con las filas de pósters:
  * ese pool indexa por `viewType`, y ni este adapter ni [TvChannelRowAdapter] lo sobrescriben
  * (ambos son 0 por defecto) — compartir el pool entre dos ViewHolder distintos con el mismo
  * viewType implícito provocaba un `ClassCastException` al reciclar una vista de canal como si
